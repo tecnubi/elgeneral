@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Sitio web oficial de El General (Edgardo Franco), pionero del reggae latino. Descubre el legado musical de uno de los artistas más icónicos de los años 90." />
+  <meta name="keywords" content="El General, Edgardo Franco, reggae latino, música latina, legado musical" />
+  <meta property="og:title" content="El General Legacy — Sitio Web Oficial" />
+  <meta property="og:description" content="Pionero del reggae latino. El legado musical de Edgardo Franco." />
+  <meta property="og:type" content="website" />
+  <title>El General Legacy — Sitio Web Oficial | Edgardo Franco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lusitana:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+         HEADER
+    ═══════════════════════════════════════════ -->
+  <header class="site-header" id="site-header">
+    <div class="header-left">
+      <button class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="official-badge desktop-only">
+        <img src="./oficial.svg" alt="Sitio oficial" class="badge-icon" />
+        <span class="badge-text">Sitio Web Oficial | <em class="arkipelago accent">El General</em></span>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <a href="#" class="logo-link" aria-label="El General Legacy — Inicio">
+        <img src="./logo_general.png" alt="El General Legacy" class="logo-img" />
+      </a>
+    </div>
+
+    <div class="header-right">
+      <nav class="social-nav desktop-only" aria-label="Redes sociales">
+        <a href="#" class="social-icon-btn" aria-label="YouTube" id="social-youtube">
+          <img src="./youtube.svg" alt="YouTube" />
+        </a>
+        <a href="#" class="social-icon-btn" aria-label="Instagram" id="social-instagram">
+          <img src="./instagram.svg" alt="Instagram" />
+        </a>
+        <a href="#" class="social-icon-btn" aria-label="TikTok" id="social-tiktok">
+          <img src="./tiktok.svg" alt="TikTok" />
+        </a>
+        <a href="#" class="social-icon-btn" aria-label="Spotify" id="social-spotify">
+          <img src="./spotify.svg" alt="Spotify" />
+        </a>
+        <a href="#" class="social-icon-btn" aria-label="Apple Music" id="social-apple">
+          <img src="./apple.svg" alt="Apple Music" />
+        </a>
+      </nav>
+      <button class="subscribe-btn" id="subscribe-btn">Suscríbete</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+         DRAWER (MENÚ LATERAL)
+    ═══════════════════════════════════════════ -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" aria-label="Cerrar menú">✕</button>
+
+    <div class="drawer-logo">
+      <img src="./logo_general.png" alt="El General Legacy" />
+    </div>
+
+    <div class="drawer-badge">
+      <img src="./oficial.svg" alt="Sitio oficial" />
+      <span>Sitio Web Oficial | <em class="arkipelago accent">El General</em></span>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#hero-section" class="drawer-link">Inicio</a></li>
+        <li><a href="#sobre-general" class="drawer-link">Sobre "El General"</a></li>
+        <li><a href="#galeria" class="drawer-link">Galería</a></li>
+        <li><a href="#historia-scroll-wrapper" class="drawer-link">Historia</a></li>
+        <li><a href="#redes-scroll-wrapper" class="drawer-link">Redes</a></li>
+        <li><a href="#comentarios" class="drawer-link">Comentarios</a></li>
+      </ul>
+    </nav>
+
+    <!-- Redes sociales en el drawer (mobile) -->
+    <nav class="drawer-social mobile-drawer-social" aria-label="Redes sociales">
+      <a href="#" class="social-icon-btn" aria-label="YouTube"><img src="./youtube.svg" alt="YouTube" /></a>
+      <a href="#" class="social-icon-btn" aria-label="Instagram"><img src="./instagram.svg" alt="Instagram" /></a>
+      <a href="#" class="social-icon-btn" aria-label="TikTok"><img src="./tiktok.svg" alt="TikTok" /></a>
+      <a href="#" class="social-icon-btn" aria-label="Spotify"><img src="./spotify.svg" alt="Spotify" /></a>
+      <a href="#" class="social-icon-btn" aria-label="Apple Music"><img src="./apple.svg" alt="Apple Music" /></a>
+    </nav>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════════════════ -->
+  <main class="hero-section" id="hero-section">
+
+    <!-- TEXTOS SUPERPUESTOS (Capa 1) -->
+    <div class="hero-texts" id="hero-texts">
+      <div class="hero-text-top">
+        <span class="text-nuestra bebas">NUESTRA</span>
+        <span class="text-musica bebas accent">MÚSICA</span>
+      </div>
+      <div class="hero-text-bottom">
+        <span class="text-legado arkipelago">Legado</span>
+        <span class="text-latino arkipelago">Latino</span>
+      </div>
+    </div>
+
+    <!-- STACK DE CARDS (Capas 2–7) -->
+    <div class="cards-stack" id="cards-stack">
+      <div class="card" id="card-0" data-index="0" data-video="./01.mp4">
+        <video class="card-preview" muted playsinline preload="none">
+          <source src="./01.mp4" type="video/mp4" />
+        </video>
+        <img src="./01.png" alt="El General — Video 1" class="card-thumb" />
+        <button class="card-play-btn" aria-label="Reproducir video 1">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+            <polygon points="24,18 46,30 24,42" fill="white" />
+          </svg>
+        </button>
+      </div>
+      <div class="card" id="card-1" data-index="1" data-video="./02.mp4">
+        <video class="card-preview" muted playsinline preload="none">
+          <source src="./02.mp4" type="video/mp4" />
+        </video>
+        <img src="./02.png" alt="El General — Video 2" class="card-thumb" />
+        <button class="card-play-btn" aria-label="Reproducir video 2">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+            <polygon points="24,18 46,30 24,42" fill="white" />
+          </svg>
+        </button>
+      </div>
+      <div class="card" id="card-2" data-index="2" data-video="./03.mp4">
+        <video class="card-preview" muted playsinline preload="none">
+          <source src="./03.mp4" type="video/mp4" />
+        </video>
+        <img src="./03.png" alt="El General — Video 3" class="card-thumb" />
+        <button class="card-play-btn" aria-label="Reproducir video 3">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+            <polygon points="24,18 46,30 24,42" fill="white" />
+          </svg>
+        </button>
+      </div>
+      <div class="card" id="card-3" data-index="3" data-video="./04.mp4">
+        <video class="card-preview" muted playsinline preload="none">
+          <source src="./04.mp4" type="video/mp4" />
+        </video>
+        <img src="./04.png" alt="El General — Video 4" class="card-thumb" />
+        <button class="card-play-btn" aria-label="Reproducir video 4">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+            <polygon points="24,18 46,30 24,42" fill="white" />
+          </svg>
+        </button>
+      </div>
+      <div class="card" id="card-4" data-index="4" data-video="./05.mp4">
+        <video class="card-preview" muted playsinline preload="none">
+          <source src="./05.mp4" type="video/mp4" />
+        </video>
+        <img src="./05.png" alt="El General — Video 5" class="card-thumb" />
+        <button class="card-play-btn" aria-label="Reproducir video 5">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+            <polygon points="24,18 46,30 24,42" fill="white" />
+          </svg>
+        </button>
+      </div>
+      <div class="card" id="card-5" data-index="5" data-video="./06.mp4">
+        <video class="card-preview" muted playsinline preload="none">
+          <source src="./06.mp4" type="video/mp4" />
+        </video>
+        <img src="./06.png" alt="El General — Video 6" class="card-thumb" />
+        <button class="card-play-btn" aria-label="Reproducir video 6">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+            <polygon points="24,18 46,30 24,42" fill="white" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- FLECHAS DE NAVEGACIÓN -->
+    <button class="nav-arrow nav-arrow-left" id="nav-left" aria-label="Card anterior">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+        <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button class="nav-arrow nav-arrow-right" id="nav-right" aria-label="Card siguiente">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <!-- VIDEO PLAYER (Capa 0 - Fondo al activar Play) -->
+    <div class="video-overlay" id="video-overlay">
+      <video class="video-player" id="video-player" playsinline>
+        <source src="" type="video/mp4" />
+      </video>
+      <button class="video-close-btn" id="video-close-btn" aria-label="Cerrar video">✕</button>
+    </div>
+
+    <!-- FOOTER / BOTTOM BAR -->
+    <div class="hero-footer" id="hero-footer">
+      <img src="./huella.svg" alt="Huella" class="footer-huella" />
+      <p class="footer-text">Orgullosos de dejar una huella musical,<br>para las nuevas generaciones</p>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+         ESPACIADOR — ENTRE HOME Y TRANSICIÓN 1
+    ═══════════════════════════════════════════ -->
+  <div class="section-spacer" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+         TRANSICIÓN 1 — Parallax Disco
+    ═══════════════════════════════════════════ -->
+  <section class="transicion-1" id="transicion-1" aria-label="Transición visual">
+
+    <!-- Capa 1: Disco de acetato (parallax + rotación) -->
+    <div class="t1-fondo1" id="t1-disco" aria-hidden="true">
+      <img src="./disco.png" alt="" class="t1-disco-img" />
+    </div>
+
+    <!-- Capa 2: Degradado superior/inferior (sin parallax) -->
+    <div class="t1-fondo2" aria-hidden="true"></div>
+
+    <!-- Capa 3: SVG "RITMO" (solo trazo, centrado) -->
+    <div class="t1-fondo3" aria-hidden="true">
+      <img src="./muevelo.svg" alt="" class="t1-ritmo-svg" />
+    </div>
+
+    <!-- Capa 4: Resplandor radial dorado (cuadrado con blur) -->
+    <div class="t1-fondo4" id="t1-fondo4" aria-hidden="true">
+      <img src="./fondo-radial-gif.png" alt="" class="t1-radial-gif"
+        style="width: 100%; height: 100%; object-fit: cover;" />
+    </div>
+
+    <!-- Capa 5: GIF animado (centrado sobre el fondo4) -->
+    <div class="t1-animacion" id="t1-animacion" aria-hidden="true">
+      <img src="./general.gif" alt="El General animación" class="t1-gif" />
+    </div>
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         ESPACIADOR — ENTRE TRANSICIÓN 1 Y SOBRE
+    ═══════════════════════════════════════════ -->
+  <div class="section-spacer" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+         SOBRE EL GENERAL — Parte 1
+    ═══════════════════════════════════════════ -->
+  <section class="sobre-general" id="sobre-general" aria-label="Sobre El General">
+
+    <!-- Parte 1 -->
+    <div class="sobre-p1" id="sobre-p1">
+
+      <!-- Fondo: degradado radial dorado izquierda -->
+      <div class="sobre-bg-radial" aria-hidden="true">
+        <img src="./dorado_radial.png" alt="" />
+      </div>
+
+      <!-- Títulos: centrados arriba -->
+      <div class="sobre-header">
+        <p class="sobre-subtitulo bebas">SOBRE EL</p>
+        <h2 class="sobre-titulo lusitana gold-gradient-text">EL GENERAL</h2>
+      </div>
+
+      <!-- Cuerpo: columnas izquierda + derecha -->
+      <div class="sobre-body">
+
+        <!-- Columna izquierda: texto animado línea a línea -->
+        <div class="sobre-left" id="sobre-left" aria-label="Biografía">
+          <p class="sobre-linea" data-line="0">Originario de <span class="accent">Panamá</span>. El General revolucionó
+          </p>
+          <p class="sobre-linea" data-line="1">la industria al fusionar ritmos</p>
+          <p class="sobre-linea" data-line="2">jamaicanos con el</p>
+          <p class="sobre-linea" data-line="3"><span class="accent">sabor tropical</span> y líricas en</p>
+          <p class="sobre-linea" data-line="4">español e inglés.</p>
+          <p class="sobre-linea" data-line="5">Esta música no solo definió el sonido de la</p>
+          <p class="sobre-linea" data-line="6">década de los 90, sino que estableció las</p>
+          <p class="sobre-linea" data-line="7"><span class="accent">estructuras rítmicas</span> sobre las cuales se</p>
+          <p class="sobre-linea" data-line="8">construye el reguetón contemporáneo.</p>
+        </div>
+
+        <!-- Columna derecha: card polaroid -->
+        <div class="sobre-right">
+          <div class="sobre-polaroid" id="sobre-polaroid">
+            <img src="./sobre/general1.jpg" alt="El General" class="sobre-polaroid-img" id="sobre-polaroid-img" />
+          </div>
+        </div>
+
+      </div><!-- /sobre-body -->
+    </div><!-- /sobre-p1 -->
+
+    <!-- ─────────────────────────────────────────
+           PARTE 2: Cards apiladas + frase animada
+      ───────────────────────────────────────────── -->
+    <div class="sobre-p2" id="sobre-p2">
+
+      <!-- Fondo: radial dorado rotado 180°, abajo derecha -->
+      <div class="sobre-p2-bg-radial" aria-hidden="true">
+        <img src="./dorado_radial.png" alt="" />
+      </div>
+
+      <!-- Header: "Recordemos" + separador dorado -->
+      <div class="sobre-p2-header">
+        <span class="sobre-p2-recordemos arkipelago">Recordemos</span>
+        <img src="./separador_dorado.png" alt="" class="sobre-p2-separador" />
+      </div>
+
+      <!-- Cuerpo: izquierda cards / derecha frase -->
+      <div class="sobre-p2-body">
+
+        <!-- Izquierda: stack de cards -->
+        <div class="sobre-p2-left">
+          <div class="sobre-cards-stack" id="sobre-cards-stack">
+            <!-- card-pos-third (más atrás, 10°) -->
+            <div class="sobre-card" id="sobre-card-2" data-idx="2">
+              <img src="./sobre/general3.jpg" alt="El General — Foto 3" />
+              <span class="sobre-card-label arkipelago">El General</span>
+            </div>
+            <!-- card-pos-second (media, 350° = -10°) -->
+            <div class="sobre-card" id="sobre-card-1" data-idx="1">
+              <img src="./sobre/general5.jpg" alt="El General — Foto 2" />
+              <span class="sobre-card-label arkipelago">El Pionero</span>
+            </div>
+            <!-- card-pos-front (arriba, 0°) -->
+            <div class="sobre-card" id="sobre-card-0" data-idx="0">
+              <img src="./sobre/general4.jpg" alt="El General — Foto 1" />
+              <span class="sobre-card-label arkipelago">Edgardo Franco</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Derecha: frase grande Bebas Neue -->
+        <div class="sobre-p2-right" id="sobre-p2-right">
+          <div class="sobre-frase" id="sobre-frase">
+            <p class="sobre-frase-linea bebas" data-fline="0">La <span class="arkipelago accent">Energía</span> de esa
+            </p>
+            <p class="sobre-frase-linea bebas" data-fline="1">Generación, <span class="arkipelago accent">Cada
+                Baile</span></p>
+            <p class="sobre-frase-linea bebas" data-fline="2"><span class="arkipelago accent">y Alegría</span>, hizo
+              posible</p>
+            <p class="sobre-frase-linea bebas" data-fline="3">este movimiento musical</p>
+            <p class="sobre-frase-linea bebas" data-fline="4">que aún vive en</p>
+            <p class="sobre-frase-linea bebas" data-fline="5">el <span class="arkipelago accent">Ritmo Latino</span></p>
+          </div>
+        </div>
+
+      </div><!-- /sobre-p2-body -->
+    </div><!-- /sobre-p2 -->
+
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         ESPACIADOR — SOBRE → GALERÍA
+    ═══════════════════════════════════════════ -->
+  <div class="section-spacer" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+         GALERÍA
+    ═══════════════════════════════════════════ -->
+  <section class="galeria-section" id="galeria" aria-label="Galería de fotos">
+
+    <!-- Header: "Un legado visual" + título Lusitana -->
+    <div class="galeria-header">
+      <p class="galeria-subtitulo bebas">Un Legado Visual</p>
+      <h2 class="galeria-titulo lusitana gold-gradient-text">Galería</h2>
+    </div>
+
+    <!-- Cuerpo: texto izquierda + carrusel -->
+    <div class="galeria-body" id="galeria-body">
+
+      <!-- Track del carrusel (cards generadas por JS) -->
+      <div class="galeria-track-wrapper" id="galeria-track-wrapper">
+        <div class="galeria-track" id="galeria-track">
+          <!-- Texto animado lateral izquierdo -->
+          <div class="galeria-left-text" id="galeria-left-text" aria-hidden="true">
+            <span class="glt-line glt-l bebas" data-dir="left">VIVE EL</span>
+            <span class="glt-line glt-r bebas" data-dir="right">RECUERDO</span>
+            <span class="glt-line glt-l bebas" data-dir="left">DE UNA</span>
+            <span class="glt-line glt-r arkipelago accent" data-dir="right">Época Dorada</span>
+          </div>
+          <!-- Cards inyectadas dinámicamente por galeria.js -->
+        </div>
+      </div>
+
+    </div><!-- /galeria-body -->
+
+    <!-- Botón Saltar Galería -->
+    <button class="galeria-skip-btn" id="galeria-skip-btn" aria-label="Saltar galería">
+      Saltar Galería
+    </button>
+
+  </section>
+
+  <!-- Lightbox de galería -->
+  <div class="galeria-lightbox" id="galeria-lightbox" role="dialog" aria-modal="true" aria-label="Imagen ampliada">
+    <button class="lightbox-close" id="lightbox-close" aria-label="Cerrar">✕</button>
+    <div class="lightbox-content">
+      <img src="" alt="" class="lightbox-img" id="lightbox-img" />
+      <div class="lightbox-info">
+        <p class="lightbox-nombre bebas" id="lightbox-nombre"></p>
+        <p class="lightbox-titulo arkipelago accent" id="lightbox-titulo"></p>
+        <p class="lightbox-derechos roboto" id="lightbox-derechos"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+         ESPACIADOR — GALERÍA → TRANSICIÓN 2
+    ═══════════════════════════════════════════ -->
+  <div class="section-spacer" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+         TRANSICIÓN 2
+    ═══════════════════════════════════════════ -->
+  <section class="transicion-2" id="transicion-2" aria-label="Transición 2">
+
+    <!-- Fondo: degradado dorado radial rotado 180 (abajo derecha) -->
+    <div class="t2-bg-radial" aria-hidden="true">
+      <img src="./dorado_radial.png" alt="" />
+    </div>
+
+    <!-- Textos de fondo SVG (SIGUE EL LEGADO) con 40% opacidad -->
+    <div class="t2-bg-text" aria-hidden="true">
+      <img src="./sigueel.svg" alt="Sigue el" class="t2-svg-sigue" />
+      <img src="./ritmo.svg" alt="Ritmo" class="t2-svg-legado" />
+    </div>
+
+    <!-- Cuerpo principal: textos animados e imágenes -->
+    <div class="t2-body" id="t2-body">
+
+      <!-- Línea 1 (Top Left) -->
+      <div class="t2-part t2-top-left" data-part="1">
+        <p class="bebas t2-text">Y NADIE</p>
+        <img src="./transicion2/01.jpg" alt="Foto 1" class="t2-img t2-img-1" />
+      </div>
+
+      <!-- Línea 2 (Center) -->
+      <div class="t2-part t2-center" data-part="2">
+        <p class="bebas t2-text">LO PUEDE</p>
+      </div>
+
+      <!-- Línea 3 (Bottom Right) -->
+      <div class="t2-part t2-bottom-right" data-part="3">
+        <p class="bebas t2-text">PARAR...aa</p>
+        <img src="./transicion2/02.jpg" alt="Foto 2" class="t2-img t2-img-2" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         ESPACIADOR — TRANSICIÓN 2 → HISTORIA
+    ═══════════════════════════════════════════ -->
+  <div class="section-spacer" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+         HISTORIA
+    ═══════════════════════════════════════════ -->
+  <!-- Contenedor alto para el scroll-driven -->
+  <div class="historia-scroll-wrapper" id="historia-scroll-wrapper">
+    <section class="historia-section" id="historia" aria-label="Historia del General">
+
+      <!-- Header -->
+      <div class="historia-header">
+        <p class="historia-subtitulo bebas">CONOCE SU</p>
+        <h2 class="historia-titulo lusitana gold-gradient-text">Historia</h2>
+      </div>
+
+      <!-- Degradado radial (abajo izquierda) -->
+      <div class="historia-bg-radial" aria-hidden="true">
+        <img src="./dorado_radial.png" alt="" />
+      </div>
+
+      <!-- Controles: flechas -->
+      <button class="historia-nav left" id="historia-nav-left" aria-label="Atrás">
+        <img src="./izquierda.svg" alt="Left" />
+      </button>
+      <button class="historia-nav right" id="historia-nav-right" aria-label="Adelante">
+        <img src="./derecha.svg" alt="Right" />
+      </button>
+
+      <!-- Carrusel Horizontal: 70vw alto -->
+      <div class="historia-carousel" id="historia-carousel">
+
+        <!-- TRACK TEXTOS (Arriba) -->
+        <div class="h-text-track" id="h-text-track">
+
+          <div class="h-txt-block t1" id="h-txt-1">
+            <p class="roboto-regular"><span class="accent">El General, pionero del reggae en español</span>, nació en
+              Panamá, sus raices fueron de Jamaica y Trinidad y Tobago.</p>
+          </div>
+          <img src="./historia/separador1.svg" class="h-sep" id="h-sep-1" />
+
+          <div class="h-txt-block t2" id="h-txt-2">
+            <p class="bebas-small">Desde niño hasta su adolescencia</p>
+          </div>
+
+          <div class="h-txt-block t3" id="h-txt-3">
+            <div class="h-date-group">
+              <span class="roboto-small">A los</span>
+              <span class="lusitana-huge accent">12</span>
+              <span class="roboto-tiny offset-bottom">Años, pasó...</span>
+            </div>
+          </div>
+          <img src="./historia/separador2.svg" class="h-sep" id="h-sep-2" />
+
+          <div class="h-txt-block t4" id="h-txt-4">
+            <p class="roboto-regular">De vender diarios y bebidas, en Río Abajo <span class="accent">(Panamá)</span> a
+              grabar canciones en Cassettes y repartirlas en colectivos.</p>
+          </div>
+          <img src="./historia/separador3.svg" class="h-sep" id="h-sep-3" />
+
+          <div class="h-txt-block t5" id="h-txt-5">
+            <p class="bebas-small accent mb-1">OBTIENE UNA BECA Y...</p>
+            <p class="roboto-regular">Se muda a New York, graduándose en la Universidad y comienza su carrera como <span
+                class="accent">rapero deejay</span></p>
+          </div>
+          <img src="./historia/separador4.svg" class="h-sep" id="h-sep-4" />
+
+          <div class="h-txt-block t6" id="h-txt-6">
+            <p class="bebas-small mb-1">LANZA SU PRIMER ALBUM</p>
+            <div class="h-date-group row">
+              <span class="roboto-small">En</span>
+              <span class="lusitana-huge accent">1990</span>
+              <span class="roboto-tiny offset-bottom">Grabando los temas</span>
+            </div>
+          </div>
+          <img src="./historia/separador5.svg" class="h-sep" id="h-sep-5" />
+
+          <div class="h-txt-block t7" id="h-txt-7">
+            <p class="roboto-regular"><span class="accent">“Pu Tun Tun” y “Te ves Buena”</span>, basado en canciones de
+              reggae jamaiquinas, con un estilo <span class="accent">latino.</span></p>
+          </div>
+          <img src="./historia/separador6.svg" class="h-sep" id="h-sep-6" />
+
+          <div class="h-txt-block t8" id="h-txt-8">
+            <div class="h-date-group row">
+              <span class="roboto-small">En</span>
+              <span class="lusitana-huge accent">1991</span>
+              <span class="roboto-tiny offset-bottom">Su disco</span>
+            </div>
+          </div>
+          <img src="./historia/separador7.svg" class="h-sep" id="h-sep-7" />
+
+          <div class="h-txt-block t9" id="h-txt-9">
+            <p class="roboto-regular"><span class="accent">“Muévelo con el General”</span> le permitió recorrer América
+              Latina, y parte del mundo.</p>
+          </div>
+          <img src="./historia/separador8.svg" class="h-sep" id="h-sep-8" />
+
+          <div class="h-txt-block t10" id="h-txt-10">
+            <p class="bebas-small mb-1">GANANDO reconocimiento y los premios</p>
+            <div class="awards-grid">
+              <div class="awards-col">
+                <p>MTV International Award</p>
+                <p>6 Billboard</p>
+                <p>12 Premios lo Nuestro</p>
+                <p>Gaviota de Plata (Viña del Mar)</p>
+              </div>
+              <div class="awards-col">
+                <p>32 Discos de Oro</p>
+                <p>17 Discos de Platino</p>
+                <p>12 Llaves de Ciudad</p>
+              </div>
+            </div>
+          </div>
+          <img src="./historia/separador9.svg" class="h-sep" id="h-sep-9" />
+
+          <div class="h-txt-block t11" id="h-txt-11">
+            <div class="h-date-group row">
+              <span class="roboto-small">En</span>
+              <span class="lusitana-huge accent">2004</span>
+              <span class="roboto-tiny offset-bottom">Decide</span>
+            </div>
+          </div>
+          <img src="./historia/separador10.svg" class="h-sep" id="h-sep-10" />
+
+          <div class="h-txt-block t12" id="h-txt-12">
+            <p class="roboto-regular"><span class="accent">Retirarse</span> de la industria musical, realizando su
+              última gira en el año 2006</p>
+          </div>
+          <img src="./historia/separador11.svg" class="h-sep" id="h-sep-11" />
+
+          <div class="h-txt-block t13" id="h-txt-13">
+            <p class="bebas-small mb-1">EN LA ACTUALIDAD</p>
+            <div class="h-date-group row">
+              <span class="roboto-small">En</span>
+              <span class="lusitana-huge accent">2026</span>
+              <span class="roboto-tiny offset-bottom">Dejamos</span>
+            </div>
+          </div>
+
+          <div class="h-txt-block t14" id="h-txt-14">
+            <p class="roboto-regular">Un <span class="accent">Legado Musical</span> dentro del movimiento urbano,
+              reggaeton y rap en español. Fijando los cimientos de estos generos <span
+                class="arkipelago-huge accent offset-right">Latinos</span></p>
+          </div>
+
+        </div><!-- /h-text-track -->
+
+        <!-- TRACK IMÁGENES (Abajo) -->
+        <div class="h-img-track" id="h-img-track">
+
+          <!-- Grupo 1: El Mundo y sus overlays (1:1 aspect ratio) -->
+          <div class="h-img-box img-mundo" id="img-mundo-box">
+            <img src="./historia/mundo.png" class="h-base" />
+            <img src="./historia/panama.png" class="h-overlay" id="img-panama" />
+            <img src="./historia/pty.png" class="h-overlay" id="img-pty" />
+            <img src="./historia/newyork.png" class="h-overlay" id="img-newyork" />
+          </div>
+
+          <!-- Grupo 2: Siluetas del General (Entran de derecha a izq) -->
+          <img src="./historia/1990.png" class="h-img-slide" id="img-1990" />
+          <img src="./historia/1991.png" class="h-img-slide" id="img-1991" />
+
+          <!-- Grupo 3: Premiación -->
+          <div class="h-img-group-premios" id="img-group-premios">
+            <img src="./historia/premiacion.png" class="h-prem-base" id="img-premiacion" />
+            <div class="h-premios-grid" id="h-premios-items">
+              <img src="./historia/premios1.png" />
+              <img src="./historia/premios2.png" />
+              <img src="./historia/premios3.png" />
+            </div>
+          </div>
+
+          <!-- Grupo 4: Despedida y Legado -->
+          <img src="./historia/2004.png" class="h-img-slide" id="img-2004" />
+          <img src="./historia/2026.png" class="h-img-slide" id="img-2026" />
+
+        </div><!-- /h-img-track -->
+
+      </div><!-- /historia-carousel -->
+
+    </section>
+  </div><!-- /historia-scroll-wrapper -->
+
+  <!-- ═══════════════════════════════════════════
+         ESPACIADOR — HISTORIA → REDES
+    ═══════════════════════════════════════════ -->
+  <div class="section-spacer" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+         REDES SOCIALES
+    ═══════════════════════════════════════════ -->
+  <div class="redes-scroll-wrapper" id="redes-scroll-wrapper">
+    <section class="redes-section" id="redes" aria-label="Redes Sociales">
+
+      <!-- Degradado radial (arriba izquierda) -->
+      <div class="redes-bg-radial" aria-hidden="true">
+        <img src="./dorado_radial.png" alt="" />
+      </div>
+
+      <!-- SVG de Fondo -->
+      <div class="redes-bg-svg" aria-hidden="true">
+        <img src="./social.svg" alt="Social" />
+      </div>
+
+      <!-- Header -->
+      <div class="redes-header">
+        <p class="redes-subtitulo bebas">CONECTATE AL LEGADO</p>
+        <h2 class="redes-titulo lusitana gold-gradient-text">REDES</h2>
+        <!-- Se mantiene igual a Historia según requerimientos -->
+      </div>
+
+      <div class="redes-body">
+        <!-- Parte Izquierda (Textos) -->
+        <div class="redes-left" id="redes-left">
+          <p class="redes-line line-1 bebas">SIGUE</p>
+          <p class="redes-line line-2 bebas">EL RITMO</p>
+          <p class="redes-line line-3 bebas">LATINO</p>
+          <p class="redes-line line-4 arkipelago accent">Oficial</p>
+        </div>
+
+        <!-- Parte Derecha (Carrusel Vertical) -->
+        <div class="redes-right" id="redes-right">
+          <!-- Fade top/bottom (pseudo-elementos en CSS o divs) -->
+          <div class="redes-fade top"></div>
+          <div class="redes-fade bottom"></div>
+
+          <div class="redes-carousel" id="redes-carousel">
+            <!-- Item: Instagram -->
+            <div class="redes-item">
+              <div class="cassette-wrapper">
+                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
+                <a href="#" class="btn-link"><img src="./redes/instagram.png" alt="Instagram" /></a>
+              </div>
+              <p class="social-name">Instagram</p>
+            </div>
+            <!-- Item: TikTok -->
+            <div class="redes-item">
+              <div class="cassette-wrapper">
+                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
+                <a href="#" class="btn-link"><img src="./redes/tiktok.png" alt="TikTok" /></a>
+              </div>
+              <p class="social-name">TikTok</p>
+            </div>
+            <!-- Item: YouTube -->
+            <div class="redes-item">
+              <div class="cassette-wrapper">
+                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
+                <a href="#" class="btn-link"><img src="./redes/youtube.png" alt="YouTube" /></a>
+              </div>
+              <p class="social-name">YouTube</p>
+            </div>
+            <!-- Item: Facebook -->
+            <div class="redes-item">
+              <div class="cassette-wrapper">
+                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
+                <a href="#" class="btn-link"><img src="./redes/facebook.png" alt="Facebook" /></a>
+              </div>
+              <p class="social-name">Facebook</p>
+            </div>
+            <!-- Item: Spotify -->
+            <div class="redes-item">
+              <div class="cassette-wrapper">
+                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
+                <a href="#" class="btn-link"><img src="./redes/spotify.png" alt="Spotify" /></a>
+              </div>
+              <p class="social-name">Spotify</p>
+            </div>
+            <!-- Item: Apple Music -->
+            <div class="redes-item">
+              <div class="cassette-wrapper">
+                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
+                <a href="#" class="btn-link"><img src="./redes/apple.png" alt="Apple Music" /></a>
+              </div>
+              <p class="social-name">Apple Music</p>
+            </div>
+            <!-- Item: Amazon Music -->
+            <div class="redes-item">
+              <div class="cassette-wrapper">
+                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
+                <a href="#" class="btn-link"><img src="./redes/amazon.png" alt="Amazon Music" /></a>
+              </div>
+              <p class="social-name">Amazon Music</p>
+            </div>
+          </div><!-- /redes-carousel -->
+        </div><!-- /redes-right -->
+      </div><!-- /redes-body -->
+
+    </section>
+  </div><!-- /redes-scroll-wrapper -->
+
+  <!-- ═══════════════════════════════════════════
+         ESPACIADOR — REDES → COMENTARIOS
+    ═══════════════════════════════════════════ -->
+  <div class="section-spacer" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+         COMENTARIOS
+    ═══════════════════════════════════════════ -->
+  <section class="comentarios-section" id="comentarios" aria-label="Sección de Comentarios">
+
+    <!-- Fondo Degradado Radial -->
+    <div class="comentarios-bg-radial" aria-hidden="true">
+      <img src="./dorado_radial.png" alt="" />
+    </div>
+
+    <!-- Titular -->
+    <div class="comentarios-header">
+      <p class="comentarios-subtitulo bebas">DEJA TU HUELLA</p>
+      <h2 class="comentarios-titulo lusitana gold-gradient-text">Comentarios</h2>
+    </div>
+
+    <!-- Contenedor (Formato Tablet Dorada) -->
+    <div class="tablet-container">
+      <!-- Detalle superior de la tablet (cámara/sensor) -->
+      <div class="tablet-sensor"></div>
+
+      <!-- Pantalla (Fondo Negro) -->
+      <div class="tablet-screen">
+        <p class="form-subtitulo bebas">ESCRIBE TU MENSAJE</p>
+        <hr class="form-divider" />
+        <h3 class="form-titulo lusitana gold-text">VIP BACKSTAGE</h3>
+
+        <form class="comentarios-form" onsubmit="event.preventDefault(); alert('Mensaje enviado exitosamente');">
+          <label for="nombre" class="roboto-regular">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Escribe tu Nombre" class="form-input" required />
+
+          <label for="email" class="roboto-regular">Email</label>
+          <input type="email" id="email" name="email" placeholder="Escribe tu Email" class="form-input" required />
+
+          <label for="mensaje" class="roboto-regular">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" placeholder="Escribe tu Mensaje" class="form-textarea" rows="2"
+            required></textarea>
+
+          <button type="submit" class="form-submit">Enviar</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+  <footer class="main-footer">
+    <div class="footer-content">
+      <div class="footer-logo">
+        <img src="./logo_general.png" alt="El General Legacy" />
+      </div>
+      <div class="footer-links">
+        <a href="#home">Inicio</a>
+        <a href="#sobre">Sobre el General</a>
+        <a href="#galeria">Galería</a>
+        <a href="#historia">Historia</a>
+        <a href="#redes">Redes Sociales</a>
+      </div>
+      <p class="footer-copyright roboto-small">
+        &copy; 2026 El General Legacy. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  MODAL SUSCRÍBETE
+  ═══════════════════════════════════════════ -->
+
+  <div class="modal-overlay" id="subscribe-modal-overlay">
+    <div class="subscribe-modal" id="subscribe-modal" role="dialog" aria-modal="true"
+      aria-label="Suscríbete a El General">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
+      <div class="modal-logo">
+        <img src="./Logo.svg" alt="El General Legacy" />
+      </div>
+      <h2 class="modal-title">Únete al <span class="accent">Legado</span></h2>
+      <p class="modal-subtitle">Elige cómo quieres mantenerte conectado</p>
+
+      <div class="subscribe-options">
+        <div class="subscribe-option" id="option-email">
+          <div class="option-icon">✉</div>
+          <h3>Por Email</h3>
+          <p>Recibe noticias y contenido exclusivo en tu correo</p>
+          <div class="option-form" id="email-form">
+            <input type="email" placeholder="tu@email.com" class="subscribe-input" id="subscribe-email" />
+            <button class="subscribe-submit-btn" id="submit-email">Suscribirme</button>
+          </div>
+        </div>
+
+        <div class="subscribe-divider">ó</div>
+
+        <div class="subscribe-option" id="option-phone">
+          <div class="option-icon">📱</div>
+          <h3>Por WhatsApp / Telegram</h3>
+          <p>Únete a nuestros canales y grupos oficiales</p>
+          <div class="option-form" id="phone-form">
+            <input type="tel" placeholder="+1 (000) 000-0000" class="subscribe-input" id="subscribe-phone" />
+            <button class="subscribe-submit-btn" id="submit-phone">Unirme</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>

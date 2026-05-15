@@ -1,0 +1,62 @@
+[
+    {
+        "archivo": "ascap.jpg",
+        "nombre": "Premios Ascap",
+        "titulo": "El General 2005",
+        "derechos": "Derechos Reservados"
+    },
+    {
+        "archivo": "atlapa.jpg",
+        "nombre": "Primer Concierto",
+        "titulo": "Atlapa - Panamá",
+        "derechos": "Derechos Reservados"
+    },
+    {
+        "archivo": "broadway.jpg",
+        "nombre": "Fiesta en Broadway",
+        "titulo": "Concierto en Broadway",
+        "derechos": "Derechos Reservados"
+    },
+    {
+        "archivo": "chespirito.jpg",
+        "nombre": "Visita en México",
+        "titulo": "con Chespirito, Doña Florinda y Anaykel",
+        "derechos": "Derechos Reservados"
+    },
+    {
+        "archivo": "concierto.jpg",
+        "nombre": "Con la Banda",
+        "titulo": "El General con banda",
+        "derechos": "Derechos Reservados"
+    },
+    {
+        "archivo": "dedos.jpg",
+        "nombre": "Mascara de dedos",
+        "titulo": "El general cruzando dedos",
+        "derechos": "Derechos Reservados"
+    },
+    {
+        "archivo": "guatemala.jpg",
+        "nombre": "Primeros conciertos",
+        "titulo": "Visitando Guatemala",
+        "derechos": "Derechos Reservados"
+    },
+    {
+        "archivo": "mover.jpg",
+        "nombre": "Tom Up",
+        "titulo": "Un regalo para mover",
+        "derechos": "Derechos Reservados"
+    },
+    {
+        "archivo": "peru.jpg",
+        "nombre": "Visitando Perú",
+        "titulo": "Nueva Mascpota en Perú",
+        "derechos": "Derechos Reservados"
+    },
+    {
+        "archivo": "suiza.jpg",
+        "nombre": "Buena vista en Suiza",
+        "titulo": "El General en Europa",
+        "derechos": "Derechos Reservados"
+    }
+]
