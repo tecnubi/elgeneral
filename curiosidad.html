@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" id="meta-description" content="Curiosidades y momentos interesantes de la carrera de El General." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" id="og-title" content="Curiosidad | El General Legacy" />
+  <meta property="og:description" id="og-description" content="Mira el video y descubre la historia completa en El General Legacy." />
+  <meta property="og:image" id="og-image" content="/blog/art01.PNG" />
+  <meta property="og:type" content="article" />
+  <title id="page-title">Curiosidad | El General Legacy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lusitana:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <link rel="stylesheet" href="./src/discografia.css" />
+</head>
+
+<body class="article-page-body">
+
+  <!-- ═══════════════════════════════════════════
+         HEADER NAVEGACIÓN
+    ═══════════════════════════════════════════ -->
+  <header class="blog-nav-header">
+    <div class="blog-nav-left">
+      <a href="./index.html" class="blog-nav-logo-link" aria-label="El General Legacy — Inicio">
+        <img src="./logo_general.png" alt="El General Legacy" class="blog-nav-logo" />
+      </a>
+      <div class="official-badge desktop-only" style="margin-left: 20px;">
+        <img src="./oficial.svg" alt="Sitio oficial" class="badge-icon" />
+        <span class="badge-text">Sitio Web Oficial | <em class="lusitana accent">El General</em></span>
+      </div>
+    </div>
+
+    <div class="blog-nav-right">
+      <a href="./curiosidades.html" class="blog-nav-back-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Volver a Curiosidades
+      </a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+         MIGAS DE PAN (BREADCRUMBS)
+    ═══════════════════════════════════════════ -->
+  <nav class="art-breadcrumbs-bar" aria-label="Migas de pan">
+    <div class="art-breadcrumbs-container">
+      <a href="./index.html">Inicio</a>
+      <span class="art-bc-sep">/</span>
+      <a href="./curiosidades.html">Curiosidades</a>
+      <span class="art-bc-sep">/</span>
+      <span class="art-bc-current" id="bc-curiosidad-title">Cargando curiosidad...</span>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+         CONTENEDOR PRINCIPAL DE LA CURIOSIDAD
+    ═══════════════════════════════════════════ -->
+  <main class="art-main-wrapper" id="curiosidad-main-wrapper">
+    <div class="art-container" id="curiosidad-content-container">
+
+      <!-- Estado de Carga -->
+      <div class="art-loading" id="curiosidad-loading">
+        <div class="admin-spinner-large"></div>
+        <p>Cargando curiosidad...</p>
+      </div>
+
+      <!-- Estado: No Encontrado -->
+      <div class="art-not-found" id="curiosidad-not-found" style="display: none;">
+        <div class="art-not-found-icon">🎬</div>
+        <h2 class="art-not-found-title lusitana">Curiosidad no disponible</h2>
+        <p class="art-not-found-desc">La publicación que buscas no existe o se encuentra inactiva.</p>
+        <a href="./curiosidades.html" class="blog-nav-back-btn" style="display: inline-flex;">← Volver a Curiosidades</a>
+      </div>
+
+      <!-- Contenido Cargado (Inyectado por curiosidad.js) -->
+      <div id="curiosidad-loaded-content" style="display: none;">
+
+        <!-- Cabecera de la Curiosidad -->
+        <header class="art-header">
+          <div class="art-meta-top">
+            <span class="blog-card__badge">🎬 Curiosidad en Video</span>
+          </div>
+
+          <h1 class="art-title lusitana" id="curiosidad-title">Nombre de la Curiosidad</h1>
+
+          <div class="art-meta-bottom">
+            <div class="art-author-info">
+              <span class="art-author-avatar">✍️</span>
+              <div>
+                <strong class="art-author-name" id="curiosidad-signature">El General Legacy</strong>
+                <span class="art-pub-date" id="curiosidad-date">Fecha</span>
+              </div>
+            </div>
+
+            <!-- Botones rápidos de compartir -->
+            <div class="art-quick-share">
+              <button class="art-share-btn btn-wa" id="share-wa-top" title="Compartir en WhatsApp">
+                💬 WhatsApp
+              </button>
+              <button class="art-share-btn btn-copy" id="share-copy-top" title="Copiar enlace">
+                🔗 Copiar enlace
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <!-- Video de YouTube Principal (16:9) -->
+        <figure class="art-main-figure">
+          <div
+            id="curiosidad-video-container"
+            style="position: relative; width: 100%; aspect-ratio: 16 / 9; background: #050505; border-radius: 12px; overflow: hidden; border: 1px solid rgba(243, 187, 51, 0.45); box-shadow: 0 14px 40px rgba(0, 0, 0, 0.65);"
+          >
+            <!-- Iframe de YouTube inyectado por curiosidad.js -->
+          </div>
+        </figure>
+
+        <!-- Descripción de la Curiosidad -->
+        <article class="art-body" id="curiosidad-description">
+          <!-- Descripción inyectada dinámicamente -->
+        </article>
+
+        <!-- Barra Social Share -->
+        <section class="art-share-section">
+          <div class="art-share-box">
+            <h3 class="bebas art-share-title">COMPARTIR ESTA CURIOSIDAD</h3>
+            <p class="art-share-sub">Comparte este momento de la carrera de El General con tu comunidad.</p>
+            <div class="art-share-buttons">
+              <a href="#" id="share-wa" target="_blank" rel="noopener noreferrer" class="art-social-btn wa">
+                <span>💬</span> WhatsApp
+              </a>
+              <a href="#" id="share-fb" target="_blank" rel="noopener noreferrer" class="art-social-btn fb">
+                <span>📘</span> Facebook
+              </a>
+              <button id="share-copy" class="art-social-btn copy">
+                <span>🔗</span> <span id="copy-btn-text">Copiar Enlace</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Sección de Comentarios Moderados -->
+        <div id="curiosidad-comments-wrapper" style="margin-top: 38px;"></div>
+
+        <!-- Navegación entre Curiosidades (Anterior / Siguiente) -->
+        <nav class="art-pagination-nav" id="curiosidad-pagination-nav">
+          <div class="art-nav-item art-nav-prev" id="curiosidad-nav-prev" style="display: none;">
+            <a href="#" class="art-nav-link" id="link-prev">
+              <span class="art-nav-label">← CURIOSIDAD ANTERIOR</span>
+              <span class="art-nav-title lusitana" id="title-prev">Anterior</span>
+            </a>
+          </div>
+
+          <div class="art-nav-item art-nav-next" id="curiosidad-nav-next" style="display: none;">
+            <a href="#" class="art-nav-link" id="link-next">
+              <span class="art-nav-label">SIGUIENTE CURIOSIDAD →</span>
+              <span class="art-nav-title lusitana" id="title-next">Siguiente</span>
+            </a>
+          </div>
+        </nav>
+
+      </div>
+    </div>
+  </main>
+
+  <!-- Toast de Notificación Copiado -->
+  <div class="art-toast" id="art-toast">¡Enlace copiado al portapapeles!</div>
+
+  <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+  <footer class="blog-footer">
+    <div class="blog-footer-container">
+      <div class="blog-footer-brand">
+        <img src="./logo_general.png" alt="El General Legacy" class="blog-footer-logo" />
+        <p class="blog-footer-tagline lusitana accent">El Legado de "El General"</p>
+      </div>
+
+      <nav class="blog-footer-nav" aria-label="Navegación del pie">
+        <a href="./index.html">Inicio</a>
+        <a href="./discografia.html">Discografía</a>
+        <a href="./archivo.html">Archivo Histórico</a>
+        <a href="./curiosidades.html">Curiosidades</a>
+        <a href="./blog.html">Blog y Noticias</a>
+      </nav>
+
+      <p class="blog-footer-copy">
+        © 2026 El General Legacy. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/curiosidad.js"></script>
+</body>
+
+</html>
+

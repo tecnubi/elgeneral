@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>El General Legacy — Inauguración Web</title>
+  <meta name="description"
+    content="Página en construcción. El General Legacy llega pronto. Pre-save ya disponible en todas las plataformas." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header id="header">
+    <!-- Mobile: botón social izquierdo -->
+    <button class="mobile-btn" id="btn-social" aria-label="Redes sociales">
+      <img src="public/social.svg" alt="Redes sociales" />
+    </button>
+
+    <!-- Panel social mobile -->
+    <div class="mobile-panel panel-left" id="panel-social">
+      <a href="https://www.youtube.com/@elgeneral-oficial" target="_blank" rel="noopener" class="social-icon"><img
+          src="public/youtube.svg" alt="YouTube" /></a>
+      <a href="https://www.instagram.com/elgeneraloficial/" target="_blank" rel="noopener" class="social-icon"><img
+          src="public/instagram.svg" alt="Instagram" /></a>
+      <a href="https://www.tiktok.com/@el_general.oficial" target="_blank" rel="noopener" class="social-icon"><img
+          src="public/tiktok.svg" alt="TikTok" /></a>
+      <a href="https://www.facebook.com/people/El-GeneralOficial/61578988854262/" target="_blank" rel="noopener"
+        class="social-icon"><img src="public/facebook.svg" alt="Facebook" /></a>
+    </div>
+
+    <!-- Desktop: iconos sociales izquierda -->
+    <div class="header-social desktop-only">
+      <div class="header-social-icons">
+        <a href="https://www.youtube.com/@elgeneral-oficial" target="_blank" rel="noopener" class="social-icon"><img
+            src="public/youtube.svg" alt="YouTube" /></a>
+        <a href="https://www.instagram.com/elgeneraloficial/" target="_blank" rel="noopener" class="social-icon"><img
+            src="public/instagram.svg" alt="Instagram" /></a>
+        <a href="https://www.tiktok.com/@el_general.oficial" target="_blank" rel="noopener" class="social-icon"><img
+            src="public/tiktok.svg" alt="TikTok" /></a>
+        <a href="https://www.facebook.com/people/El-GeneralOficial/61578988854262/" target="_blank" rel="noopener"
+          class="social-icon"><img src="public/facebook.svg" alt="Facebook" /></a>
+      </div>
+      <span class="header-label">Redes Sociales</span>
+    </div>
+
+    <!-- Logo centrado -->
+    <div class="header-logo">
+      <img src="public/logo.png" alt="El General Legacy" id="logo" />
+    </div>
+
+    <!-- Desktop: plataformas musicales derecha -->
+    <div class="header-music desktop-only">
+      <div class="header-music-icons">
+        <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" target="_blank" rel="noopener"
+          class="social-icon"><img src="public/spotify.svg" alt="Spotify" /></a>
+        <a href="https://music.apple.com/us/artist/el-general/332027" target="_blank" rel="noopener"
+          class="social-icon"><img src="public/apple.svg" alt="Apple Music" /></a>
+        <a href="https://www.amazon.com/music/player/artists/B000S2A10Y?fbclid=PAZ" target="_blank" rel="noopener"
+          class="social-icon"><img src="public/amazon.svg" alt="Amazon Music" /></a>
+      </div>
+      <span class="header-label">Plataformas musicales</span>
+    </div>
+
+    <!-- Panel music mobile -->
+    <div class="mobile-panel panel-right" id="panel-music">
+      <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" target="_blank" rel="noopener"
+        class="social-icon"><img src="public/spotify.svg" alt="Spotify" /></a>
+      <a href="https://music.apple.com/us/artist/el-general/332027" target="_blank" rel="noopener"
+        class="social-icon"><img src="public/apple.svg" alt="Apple Music" /></a>
+      <a href="https://www.amazon.com/music/player/artists/B000S2A10Y?fbclid=PAZ" target="_blank" rel="noopener"
+        class="social-icon"><img src="public/amazon.svg" alt="Amazon Music" /></a>
+    </div>
+
+    <!-- Mobile: botón music derecho -->
+    <button class="mobile-btn" id="btn-music" aria-label="Plataformas musicales">
+      <img src="public/music.svg" alt="Plataformas musicales" />
+    </button>
+  </header>
+
+  <!-- MAIN -->
+  <main id="home">
+    <!-- Imagen principal El General -->
+    <div class="general-img-wrap" id="general-img-wrap">
+      <img src="public/el-general.jpg" alt="El General" id="general-img" />
+    </div>
+
+    <!-- Contenido derecho / superior mobile -->
+    <div class="content-wrap" id="content-wrap">
+
+      <!-- Caja 1: Countdown -->
+      <div class="box box-countdown fade-in" id="box-countdown">
+        <p class="subtitle-gold">Página en Construcción</p>
+        <h1 class="title-main">INAUGURACIÓN WEB</h1>
+        <div class="countdown" id="countdown">
+          <div class="countdown-item">
+            <div class="countdown-btn" style="background-image:url('public/btn.png')">
+              <span class="countdown-num" id="days">00</span>
+            </div>
+            <span class="countdown-label">D</span>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-btn" style="background-image:url('public/btn.png')">
+              <span class="countdown-num" id="hours">00</span>
+            </div>
+            <span class="countdown-label">H</span>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-btn" style="background-image:url('public/btn.png')">
+              <span class="countdown-num" id="minutes">00</span>
+            </div>
+            <span class="countdown-label">M</span>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-btn" style="background-image:url('public/btn.png')">
+              <span class="countdown-num" id="seconds">00</span>
+            </div>
+            <span class="countdown-label">S</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Caja 2: Pre-Save -->
+      <div class="box box-presave fade-in fade-in-delay" id="box-presave">
+        <div class="presave-header">
+          <div>
+            <h2 class="presave-title">PRE-SAVE</h2>
+            <p class="presave-sub">Sigue nuestro nuevo lanzamiento<br>en los siguientes enlaces:</p>
+          </div>
+        </div>
+        <div class="presave-list">
+          <div class="presave-row">
+            <img src="public/spotify-presave.svg" alt="Spotify" class="presave-logo" />
+            <a href="https://accounts.spotify.com/authorize?response_type=code&client_id=5a14783d79444ee9babd9176b256979e&scope=user-follow-modify+user-library-modify+playlist-modify-public+playlist-modify-private+user-read-email+user-read-private+user-read-recently-played&redirect_uri=https%3A%2F%2Flnk.to%2F~%2Fprerelease%2Fspotify&state=bFVybD1pbnRlcmNlcHRtdXNpYy5sbmsudG8lMkZlbGdlbmVyYWx2YW1vc2FnYW5hciZzSWQ9ZjBlYjk2NTUtYjFkZS00OWE2LWI4OGQtN2ZlNGFlMTFhYTU1JnRJZD1mNGQ4MTIxMC1hMmJhLTQ3NjQtYjM0ZS03M2E4YTUzZDNjODMmdT1odHRwcyUzQSUyRiUyRmludGVyY2VwdG11c2ljLmxuay50byUyRkVsR2VuZXJhbFZhbW9zQUdhbmFyJTNGdXRtX3NvdXJjZSUzRGlnJTI2dXRtX21lZGl1bSUzRHNvY2lhbCUyNnV0bV9jb250ZW50JTNEbGlua19pbl9iaW8lMjZmYmNsaWQlM0RQQVpYaDBiZ05oWlcwQ01URUFjM0owWXdaaGNIQmZhV1FNTWpVMk1qZ3hNRFF3TlRVNEFBR25SUUUxcjNkSVpGT2d4WC1YSG1JWEVDcmJwdmIxUTNtTTJnMW1ERUJEak05SjctY19VQ2pMSm0xc0hpNF9hZW1fZmRJbVBQaWlKZVNJXzZIZDI4bXZoUSZ2dD0yYzExMzc2MGJjYWY1OWEyMmJiYzczM2IxYjk1NzcyNCZ2dT02OWZkOGEwNjFlYmRlNi4zODYzMDYwOSZyZj1odHRwcyUzQSUyRiUyRmwuaW5zdGFncmFtLmNvbSUyRg=="
+              target="_blank" rel="noopener" class="presave-btn">PRE-SAVE</a>
+          </div>
+          <div class="presave-row">
+            <img src="public/apple-presave.svg" alt="Apple Music" class="presave-logo" />
+            <a href="https://interceptmusic.lnk.to/ElGeneralVamosAGanar" target="_blank" rel="noopener"
+              class="presave-btn">PRE-ADD</a>
+          </div>
+          <div class="presave-row">
+            <img src="public/amazon-presave.svg" alt="Amazon Music" class="presave-logo" />
+            <a href="https://www.amazon.com/ap/oa?response_type=code&client_id=amzn1.application-oa2-client.b1b26a26335a46e79c2ff62d19ed6ace&scope=profile&redirect_uri=https%3A%2F%2Flnk.to%2F~%2Fprerelease%2Famazon&state=bFVybD1pbnRlcmNlcHRtdXNpYy5sbmsudG8lMkZlbGdlbmVyYWx2YW1vc2FnYW5hciZzSWQ9NTMxNzQ3YzEtZDI3NS00Yzc3LThhMzItYmM5MjZhYTcxNTI0JnRJZD1iOTIwMzZmNC03NzRhLTQ0NWYtODUxNC0yMzg5MDlkZGI3MDImdT1odHRwcyUzQSUyRiUyRmludGVyY2VwdG11c2ljLmxuay50byUyRkVsR2VuZXJhbFZhbW9zQUdhbmFyJTNGdXRtX3NvdXJjZSUzRGlnJTI2dXRtX21lZGl1bSUzRHNvY2lhbCUyNnV0bV9jb250ZW50JTNEbGlua19pbl9iaW8lMjZmYmNsaWQlM0RQQVpYaDBiZ05oWlcwQ01URUFjM0owWXdaaGNIQmZhV1FNTWpVMk1qZ3hNRFF3TlRVNEFBR25SUUUxcjNkSVpGT2d4WC1YSG1JWEVDcmJwdmIxUTNtTTJnMW1ERUJEak05SjctY19VQ2pMSm0xc0hpNF9hZW1fZmRJbVBQaWlKZVNJXzZIZDI4bXZoUSZ2dD0yYzExMzc2MGJjYWY1OWEyMmJiYzczM2IxYjk1NzcyNCZ2dT02OWZkOGEwNjFlYmRlNi4zODYzMDYwOSZyZj1odHRwcyUzQSUyRiUyRmwuaW5zdGFncmFtLmNvbSUyRg=="
+              target="_blank" rel="noopener" class="presave-btn">PRE-SAVE</a>
+          </div>
+          <div class="presave-row">
+            <img src="public/deezer-presave.svg" alt="Deezer" class="presave-logo" />
+            <a href="https://connect.deezer.com/oauth/auth.php?app_id=384124&perms=basic_access%2Cemail%2Cmanage_library%2Cmanage_community%2Coffline_access&redirect_uri=https%3A%2F%2Flnk.to%2F~%2Fprerelease%2Fdeezer&state=bFVybD1pbnRlcmNlcHRtdXNpYy5sbmsudG8lMkZlbGdlbmVyYWx2YW1vc2FnYW5hciZzSWQ9ZmFlOTc2YzAtZWI0Ni00YjNlLWI4YWQtMGJlOTFlYWMxZDcwJnRJZD1iOTIwMzZmNC03NzRhLTQ0NWYtODUxNC0yMzg5MDlkZGI3MDImdT1odHRwcyUzQSUyRiUyRmludGVyY2VwdG11c2ljLmxuay50byUyRkVsR2VuZXJhbFZhbW9zQUdhbmFyJTNGdXRtX3NvdXJjZSUzRGlnJTI2dXRtX21lZGl1bSUzRHNvY2lhbCUyNnV0bV9jb250ZW50JTNEbGlua19pbl9iaW8lMjZmYmNsaWQlM0RQQVpYaDBiZ05oWlcwQ01URUFjM0owWXdaaGNIQmZhV1FNTWpVMk1qZ3hNRFF3TlRVNEFBR25SUUUxcjNkSVpGT2d4WC1YSG1JWEVDcmJwdmIxUTNtTTJnMW1ERUJEak05SjctY19VQ2pMSm0xc0hpNF9hZW1fZmRJbVBQaWlKZVNJXzZIZDI4bXZoUSZ2dD0yYzExMzc2MGJjYWY1OWEyMmJiYzczM2IxYjk1NzcyNCZ2dT02OWZkOGEwNjFlYmRlNi4zODYzMDYwOSZyZj1odHRwcyUzQSUyRiUyRmwuaW5zdGFncmFtLmNvbSUyRg=="
+              target="_blank" rel="noopener" class="presave-btn">PRE-SAVE</a>
+          </div>
+          <div class="presave-row">
+            <img src="public/tidal-presave.svg" alt="Tidal" class="presave-logo" />
+            <a href="https://login.tidal.com/authorize?client_id=sgHF2jeIMrbuvJ9l&response_type=code&redirect_uri=https%3A%2F%2Flnk.to%2F~%2Fprerelease%2Ftidal&lang=en&restrictSignup=true&geo=PA&campaignId=default&scope=r_usr&state=bFVybD1pbnRlcmNlcHRtdXNpYy5sbmsudG8lMkZlbGdlbmVyYWx2YW1vc2FnYW5hciZzSWQ9Y2M4ZWJhMTYtYzMzMC00OGVjLWJlYTItMmY3YTk4Y2JkMWMxJnRJZD1iOTIwMzZmNC03NzRhLTQ0NWYtODUxNC0yMzg5MDlkZGI3MDImdT1odHRwcyUzQSUyRiUyRmludGVyY2VwdG11c2ljLmxuay50byUyRkVsR2VuZXJhbFZhbW9zQUdhbmFyJTNGdXRtX3NvdXJjZSUzRGlnJTI2dXRtX21lZGl1bSUzRHNvY2lhbCUyNnV0bV9jb250ZW50JTNEbGlua19pbl9iaW8lMjZmYmNsaWQlM0RQQVpYaDBiZ05oWlcwQ01URUFjM0owWXdaaGNIQmZhV1FNTWpVMk1qZ3hNRFF3TlRVNEFBR25SUUUxcjNkSVpGT2d4WC1YSG1JWEVDcmJwdmIxUTNtTTJnMW1ERUJEak05SjctY19VQ2pMSm0xc0hpNF9hZW1fZmRJbVBQaWlKZVNJXzZIZDI4bXZoUSZ2dD0yYzExMzc2MGJjYWY1OWEyMmJiYzczM2IxYjk1NzcyNCZ2dT02OWZkOGEwNjFlYmRlNi4zODYzMDYwOSZyZj1odHRwcyUzQSUyRiUyRmwuaW5zdGFncmFtLmNvbSUyRg=="
+              target="_blank" rel="noopener" class="presave-btn">PRE-SAVE</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- POPUP GEOLOCALIZACIÓN -->
+  <div id="popup" class="popup-overlay" role="dialog" aria-modal="true" aria-label="El General con América" hidden>
+    <div class="popup-box">
+      <button class="popup-close" id="popup-close" aria-label="Cerrar">✕</button>
+      <h2 class="popup-title">EL GENERAL CON AMÉRICA</h2>
+      <p class="popup-subtitle" id="popup-subtitle">VAMOS</p>
+      <div class="popup-video-wrap">
+        <video id="popup-video" playsinline controls></video>
+      </div>
+      <button class="unmute-btn hidden" id="unmute-btn" aria-label="Activar sonido">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
+        </svg>
+        Activar sonido
+      </button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>

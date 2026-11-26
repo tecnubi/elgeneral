@@ -1,0 +1,3054 @@
+[
+    {
+        "disco": "Muévelo con El General",
+        "categoria": "Album",
+        "fecha": "1991",
+        "formatos": [
+            "LP",
+            "Cassette",
+            "CD"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall",
+            "Rap"
+        ],
+        "sello": [
+            "RCA"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/01muevelo1.webp",
+                    "https://elgenerallegacy.com/discografia/albums/01muevelo1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/01muevelo2.webp",
+                    "https://elgenerallegacy.com/discografia/albums/01muevelo2.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Co-Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Denis D. Menace",
+                "rol": "Músico",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/denis.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/denis.jpg"
+                ]
+            },
+            {
+                "nombre": "Michael F. Ellis",
+                "rol": "Músico",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/ellis.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/ellis.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Muévelo",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/muevelo.mp3",
+                "duracion": "04:05",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/muevelo.md",
+                "videos": [
+                    "https://youtu.be/21aPrkvZy-A?si=VcrGNweRJ41Xqray",
+                    "https://youtu.be/vIIUJ67a47Y?si=phVh4TvqOdMtQaCp"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/muevelo_datos.md"
+            },
+            {
+                "nombre": "Te Ves Buena (Remix)",
+                "duracion": "04:01",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuena_remix.md",
+                "videos": [
+                    "https://youtu.be/wE9r2AfUIFg?si=CcMbTNowW0Q9wjDY"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tevesbuena_remix_datos.md"
+            },
+            {
+                "nombre": "La Quemé",
+                "duracion": "03:36",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/laqueme.md",
+                "videos": [
+                    "https://youtu.be/Bd5w454Ff10?si=SuT3IHrRCheOS36g"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/laqueme_datos.md"
+            },
+            {
+                "nombre": "El Paré",
+                "duracion": "04:13",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elpare.md",
+                "videos": [
+                    "https://youtu.be/WN9dkvXtxyE?si=W4a8ArUn6bZXNSeT"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elpare_datos.md"
+            },
+            {
+                "nombre": "Cross The Border",
+                "duracion": "03:39",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/crosstheborder.md",
+                "videos": [
+                    "https://youtu.be/FfY38p6da1Y?si=Z7YHc-uHuTImFadX"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/crosstheborder_datos.md"
+            },
+            {
+                "nombre": "Buduff Kun-Kun",
+                "duracion": "03:59",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/buduffkunkun.md",
+                "videos": [
+                    "https://youtu.be/jHFkW_S0Ak4?si=8LUvvwX8zy_mDGU3",
+                    "https://youtu.be/z_BnuzNlWog?si=eYIYz-oHckRkL8SP"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/buduffkunkun_datos.md"
+            },
+            {
+                "nombre": "El Gran Pana",
+                "duracion": "03:41",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elgranpana.md",
+                "videos": [
+                    "https://youtu.be/ZXj4_NqRsqo?si=_fvRnD1krA2Oak0j"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elgranpana_datos.md"
+            },
+            {
+                "nombre": "Son Bow",
+                "duracion": "03:27",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/sonbow.md",
+                "videos": [
+                    "https://youtu.be/TZkDJqRduw8?si=PPX0c_4IgR48hrwq"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/sonbow_datos.md"
+            },
+            {
+                "nombre": "No Más Guerra",
+                "duracion": "03:53",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/nomaseguerra.md",
+                "videos": [
+                    "https://youtu.be/Xwq_7vR6W0w?si=ubKeqz_SqYActpg8"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/nomaseguerra_datos.md"
+            },
+            {
+                "nombre": "Wine Your Body",
+                "duracion": "03:50",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/wineyourbody.md",
+                "videos": [
+                    "https://youtu.be/xmgXEB1RSYc?si=d2EojJ1yJSyKkAoL"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/wineyourbody_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/muevelo_notas.md"
+    },
+    {
+        "disco": "El Poder De El General",
+        "categoria": "Album",
+        "fecha": "1992",
+        "formatos": [
+            "LP",
+            "Cassette",
+            "CD"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "RCA",
+            "BMG International U.S Latin"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/02poder1.webp",
+                    "https://elgenerallegacy.com/discografia/albums/02poder1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/02poder2.webp",
+                    "https://elgenerallegacy.com/discografia/albums/02poder2.jpg"
+                ]
+            },
+            {
+                "nombre": "03",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/02poder3.webp",
+                    "https://elgenerallegacy.com/discografia/albums/02poder3.jpg"
+                ]
+            },
+            {
+                "nombre": "04",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/02poder4.webp",
+                    "https://elgenerallegacy.com/discografia/albums/02poder4.jpg"
+                ]
+            },
+            {
+                "nombre": "05",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/02poder5.webp",
+                    "https://elgenerallegacy.com/discografia/albums/02poder5.jpg"
+                ]
+            },
+            {
+                "nombre": "06",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/02poder6.webp",
+                    "https://elgenerallegacy.com/discografia/albums/02poder6.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Compositor, Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Denis D. Menace",
+                "rol": "Músico",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/denis.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/denis.jpg"
+                ]
+            },
+            {
+                "nombre": "Michael F. Ellis",
+                "rol": "Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/ellis.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/ellis.jpg"
+                ]
+            },
+            {
+                "nombre": "Michael McDonald",
+                "rol": "Ingeniero",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/mcdonald.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/mcdonald.jpg"
+                ]
+            },
+            {
+                "nombre": "Phillip Smart",
+                "rol": "Ingeniero",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/phillip.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/phillip.jpg"
+                ]
+            },
+            {
+                "nombre": "David Uriel",
+                "rol": "Productor Ejecutivo",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/david.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/david.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "El Brasiel",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/elbrasiel.mp3",
+                "imagen": [
+                    "https://elgenerallegacy.com/discografia/imagenes/elbrasiel.webp",
+                    "https://elgenerallegacy.com/discografia/imagenes/elbrasiel.jpg"
+                ],
+                "duracion": "04:14",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elbrasiel.md",
+                "videos": [
+                    "https://youtu.be/EyM-EfAuMyk?si=U54AxNkxK4FIYZ03",
+                    "https://youtu.be/1NF-2NpprtI?si=-K1GfWlgtcfd6L9h"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elbrasiel_datos.md"
+            },
+            {
+                "nombre": "El Triunfo",
+                "duracion": "03:59",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/eltriunfo.md",
+                "videos": [
+                    "https://youtu.be/PuH1v6BW4b4?si=FaG63cDcAobBndqq"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/eltriunfo_datos.md"
+            },
+            {
+                "nombre": "Una Vez Mas",
+                "duracion": "03:50",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/unavezmas.md",
+                "videos": [
+                    "https://youtu.be/SAwn4QD0Rlg?si=mBTdK0YLuL4abAd1"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/unavezmas_datos.md"
+            },
+            {
+                "nombre": "The Jack",
+                "duracion": "03:53",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/thejack.md",
+                "videos": [
+                    "https://youtu.be/6N9DQhVLzB4?si=Gu_zzbGlWMtaRJ36"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/thejack_datos.md"
+            },
+            {
+                "nombre": "Caramelo",
+                "duracion": "03:47",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/caramelo.md",
+                "videos": [
+                    "https://youtu.be/T4a4pypiS1U?si=M_r3iKcoGYYcNofH"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/caramelo_datos.md"
+            },
+            {
+                "nombre": "Regresa Mi Amigo",
+                "duracion": "04:10",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/regresamiamigo.md",
+                "videos": [
+                    "https://youtu.be/vh9N_lnipQ4?si=YMn4pmMRKtL8KF0J"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/regresamiamigo_datos.md"
+            },
+            {
+                "nombre": "Devórame",
+                "duracion": "04:01",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/devorame.md",
+                "videos": [
+                    "https://youtu.be/EpDIiItW1VM?si=F9BMv_rXH9uuiwDv"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/devorame_datos.md"
+            },
+            {
+                "nombre": "Mermaid Body (Cuerpo De Sirena)",
+                "duracion": "03:58",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/mermaidbody.md",
+                "videos": [
+                    "https://youtu.be/EvuWokVvv6o?si=N-ayy7ncRNzGW1BE"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/mermaidbody_datos.md"
+            },
+            {
+                "nombre": "El Enemigo",
+                "duracion": "03:50",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elenemigo.md",
+                "videos": [
+                    "https://youtu.be/aXQIQaLSNCE?si=LUjHaOg6r1_sSB94"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elenemigo_datos.md"
+            },
+            {
+                "nombre": "Caramelo (Remix)",
+                "duracion": "03:49",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/carameloremix.md",
+                "videos": [
+                    "https://youtu.be/St0bcfwVt5c?si=YR3b2SfBp_Y9SYqm"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/carameloremix_datos.md"
+            },
+            {
+                "nombre": "El Maestro",
+                "duracion": "04:14",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elmaestro.md",
+                "videos": [
+                    "https://youtu.be/FRt8xccwcOE?si=SvD5slqDMeU3p0Pc"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elmaestro_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/poderdelgeneral_notas.md"
+    },
+    {
+        "disco": "Es Mundial",
+        "categoria": "Album",
+        "fecha": "1995",
+        "formatos": [
+            "LP",
+            "Cassette",
+            "CD"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall",
+            "Hip Hop",
+            "Reggae-Pop"
+        ],
+        "sello": [
+            "RCA",
+            "BMG International U.S Latin"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/03mundial1.webp",
+                    "https://elgenerallegacy.com/discografia/albums/03mundial1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/03mundial2.webp",
+                    "https://elgenerallegacy.com/discografia/albums/03mundial2.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Compositor, Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Denis D. Menace",
+                "rol": "Músico",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/denis.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/denis.jpg"
+                ]
+            },
+            {
+                "nombre": "Marcelo 'Doctor' Rey",
+                "rol": "Productor Ejecutivo",
+                "foto": []
+            },
+            {
+                "nombre": "Didi Gutman",
+                "rol": "Mezclador",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/didi.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/didi.jpg"
+                ]
+            },
+            {
+                "nombre": "Jon Guggenheim",
+                "rol": "Mezclador Ingeniero",
+                "foto": []
+            },
+            {
+                "nombre": "Rob Russell",
+                "rol": "Mezclador Ingeniero",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/rob.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/rob.jpg"
+                ]
+            },
+            {
+                "nombre": "Anayka",
+                "rol": "Coro - Vocalista",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/anayka.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/anayka.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Amor De Pobre (No Tengo Dinero) (Version Hip-Hop)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/amordepobre.mp3",
+                "duracion": "03:54",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/amordepobre.md",
+                "videos": [
+                    "https://youtu.be/FJb1fjoJSds"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/amordepobre_datos.md"
+            },
+            {
+                "nombre": "Chip Rap Chap",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/chipraprap.mp3",
+                "duracion": "03:33",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/chipraprap.md",
+                "videos": [
+                    "https://youtu.be/FJb1fjoJSds"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/chipraprap_datos.md"
+            },
+            {
+                "nombre": "Rica Y Apretadita",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/ricayapretadita.mp3",
+                "duracion": "04:21",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita.md",
+                "videos": [
+                    "https://youtu.be/yL0nWfDrGUI"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita_datos.md"
+            },
+            {
+                "nombre": "Las Chicas (Versión Merengue)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/laschicas.mp3",
+                "duracion": "03: 53",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/laschicas.md",
+                "videos": [
+                    "https://youtu.be/quo8G_gI7Co"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/laschicas_datos.md"
+            },
+            {
+                "nombre": "¿Diganme Cual? (Medley)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/diganmecual.mp3",
+                "duracion": "04: 08",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/diganmecual.md",
+                "videos": [
+                    "https://youtu.be/c0H3vTuvE6I"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/diganmecual_datos.md"
+            },
+            {
+                "nombre": "Latinos A Ganar",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/latinosaganar.mp3",
+                "duracion": "04: 03",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/latinosaganar.md",
+                "videos": [
+                    "https://youtu.be/3XcGdDYj70Y"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/latinosaganar_datos.md"
+            },
+            {
+                "nombre": "Bolla La Wity",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/bollalawity.mp3",
+                "duracion": "03: 57",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/bollalawity.md",
+                "videos": [
+                    "https://youtu.be/Z7QNSGmcRn0"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/bollalawity_datos.md"
+            },
+            {
+                "nombre": "Poema I",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/poemaI.mp3",
+                "duracion": "05: 17",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/poemaI.md",
+                "videos": [
+                    "https://youtu.be/hTrgIm6_OVU"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/poemaI_datos.md"
+            },
+            {
+                "nombre": "Las Chicas (Versión Banda Reggae)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/laschicas2.mp3",
+                "duracion": "04: 13",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/laschicas2.md",
+                "videos": [
+                    "https://youtu.be/yEMLBjxBhCo"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/laschicas2_datos.md"
+            },
+            {
+                "nombre": "Raperos",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/raperos.mp3",
+                "duracion": "04: 02",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/raperos.md",
+                "videos": [
+                    "https://youtu.be/VyZRmP0DvF8"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/raperos_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/esmundial_notas.md"
+    },
+    {
+        "disco": "Clubb 555",
+        "categoria": "Album",
+        "fecha": "1995",
+        "formatos": [
+            "LP",
+            "Cassette",
+            "CD"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall",
+            "House",
+            "Reggae-Pop"
+        ],
+        "sello": [
+            "RCA",
+            "BMG International U.S Latin"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/04clubb1.webp",
+                    "https://elgenerallegacy.com/discografia/albums/04clubb1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/04clubb2.webp",
+                    "https://elgenerallegacy.com/discografia/albums/04clubb2.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Compositor, Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Denis D. Menace",
+                "rol": "Músico",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/denis.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/denis.jpg"
+                ]
+            },
+            {
+                "nombre": "Anayka",
+                "rol": "Coro - Vocalista",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/anayka.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/anayka.jpg"
+                ]
+            },
+            {
+                "nombre": "Didi Gutman",
+                "rol": "Programador - Músico",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/didi.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/didi.jpg"
+                ]
+            },
+            {
+                "nombre": "Nestor Sanchez",
+                "rol": "Coro",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/nestor.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/nestor.jpg"
+                ]
+            },
+            {
+                "nombre": "Bob Müller",
+                "rol": "Percusionista",
+                "foto": []
+            },
+            {
+                "nombre": "Arno Hidht",
+                "rol": "Saxophone",
+                "foto": []
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Bacalao",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/bacalao.mp3",
+                "duracion": "04:17",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/bacalao.md",
+                "videos": [
+                    "https://youtu.be/CWS9V-00jUw?"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/bacalao_datos.md"
+            },
+            {
+                "nombre": "Dámelo",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/damelo.mp3",
+                "duracion": "04:17",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/damelo.md",
+                "videos": [
+                    "https://youtu.be/6gCiC0FUNXk"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/damelo_datos.md"
+            },
+            {
+                "nombre": "Tuki Tuki",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tukituki.mp3",
+                "duracion": "04:00",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tukituki.md",
+                "videos": [
+                    "https://youtu.be/nvDkqCmvw-w"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tukituki_datos.md"
+            },
+            {
+                "nombre": "Perezosa",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/perezosa.mp3",
+                "duracion": "03:51",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/perezosa.md",
+                "videos": [
+                    "https://youtu.be/2vE8H_mxrEo"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/perezosa_datos.md"
+            },
+            {
+                "nombre": "Panama Nice",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/panamanice.mp3",
+                "duracion": "04:00",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/panamanice.md",
+                "videos": [
+                    "https://youtu.be/Oye52vGuOY0"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/panamanice_datos.md"
+            },
+            {
+                "nombre": "Funkete",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/funkete.mp3",
+                "duracion": "04:17",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/funkete.md",
+                "videos": [
+                    "https://youtu.be/pBT1NcF90L4"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/funkete_datos.md"
+            },
+            {
+                "nombre": "Noche De Fiesta",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/nochefiesta.mp3",
+                "duracion": "04:01",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/nochefiesta.md",
+                "videos": [
+                    "https://youtu.be/xMo-MfnUix8"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/nochefiesta_datos.md"
+            },
+            {
+                "nombre": "Hasta Cuando",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/hastacuando.mp3",
+                "duracion": "04:26",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/hastacuando.md",
+                "videos": [
+                    "https://youtu.be/7pXsUxcBCh0"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/hastacuando_datos.md"
+            },
+            {
+                "nombre": "Cógelo",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/cogelo.mp3",
+                "duracion": "03:28",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/cogelo.md",
+                "videos": [
+                    "https://youtu.be/XFS8_5M8gx4"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/cogelo_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/club555_notas.md"
+    },
+    {
+        "disco": "Rapa Pan Pan",
+        "categoria": "Album",
+        "fecha": "1997",
+        "formatos": [
+            "Cassette",
+            "CD"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "BMG International U.S Latin"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/05rapa1.webp",
+                    "https://elgenerallegacy.com/discografia/albums/05rapa1.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Compositor, Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Rapa Pan Pan",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/rapapanpan.mp3",
+                "duracion": "03:41",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/rapapanpan.md",
+                "videos": [
+                    "https://youtu.be/V059zi58bvM"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/rapapanpan_datos.md"
+            },
+            {
+                "nombre": "El Clavo",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/elclavo.mp3",
+                "duracion": "04:03",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elclavo.md",
+                "videos": [
+                    "https://youtu.be/7orWFHZrzkw"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elclavo_datos.md"
+            },
+            {
+                "nombre": "Samba Hey",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/sambahey.mp3",
+                "duracion": "04:05",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/sambahey.md",
+                "videos": [
+                    "https://youtu.be/vgD_n08yzlk"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/sambahey_datos.md"
+            },
+            {
+                "nombre": "La Medicina",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/lamedicina.mp3",
+                "duracion": "03:34",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/lamedicina.md",
+                "videos": [
+                    "https://youtu.be/KzsvA9PcLMw"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/lamedicina_datos.md"
+            },
+            {
+                "nombre": "Poema II",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/poemaII.mp3",
+                "duracion": "03:52",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/poemaII.md",
+                "videos": [
+                    "https://youtu.be/kYL4SjXHelc"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/poemaII_datos.md"
+            },
+            {
+                "nombre": "Pata Pata Bum Bum",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/patapata.mp3",
+                "duracion": "03:52",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/patapata.md",
+                "videos": [
+                    "https://youtu.be/JX5XXIb4ikQ"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/patapata_datos.md"
+            },
+            {
+                "nombre": "Lambon",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/lambon.mp3",
+                "duracion": "03:47",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/lambon.md",
+                "videos": [
+                    "https://youtu.be/5fQcSjlgW28"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/lambon_datos.md"
+            },
+            {
+                "nombre": "Que Linda!",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/quelinda.mp3",
+                "duracion": "03:52",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/quelinda.md",
+                "videos": [
+                    "https://youtu.be/pDXSub9PHUU"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/quelinda_datos.md"
+            },
+            {
+                "nombre": "Adam's Fiesta",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/adams.mp3",
+                "duracion": "04:25",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/adams.md",
+                "videos": [
+                    "https://youtu.be/HxXH17WSnzM"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/adams_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/rapapanpan_notas.md"
+    },
+    {
+        "disco": "Move It Up",
+        "categoria": "Album",
+        "fecha": "1998",
+        "formatos": [
+            "Cassette",
+            "CD"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "Rodven"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/06move1.webp",
+                    "https://elgenerallegacy.com/discografia/albums/06move1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/06move2.webp",
+                    "https://elgenerallegacy.com/discografia/albums/06move2.jpg"
+                ]
+            },
+            {
+                "nombre": "03",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/06move3.webp",
+                    "https://elgenerallegacy.com/discografia/albums/06move3.jpg"
+                ]
+            },
+            {
+                "nombre": "04",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/06move4.webp",
+                    "https://elgenerallegacy.com/discografia/albums/06move4.jpg"
+                ]
+            },
+            {
+                "nombre": "05",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/06move5.webp",
+                    "https://elgenerallegacy.com/discografia/albums/06move5.jpg"
+                ]
+            },
+            {
+                "nombre": "06",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/06move6.webp",
+                    "https://elgenerallegacy.com/discografia/albums/06move6.jpg"
+                ]
+            },
+            {
+                "nombre": "07",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/06move7.webp",
+                    "https://elgenerallegacy.com/discografia/albums/06move7.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Compositor, Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Marcelo 'Doctor' Rey",
+                "rol": "Productor Ejecutivo",
+                "foto": []
+            },
+            {
+                "nombre": "Rapa Muzik Management",
+                "rol": "Manager",
+                "foto": []
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Pata Pata (English Version)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/patapata2.mp3",
+                "duracion": "03:25",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/patapata2.md",
+                "videos": [
+                    "https://youtu.be/PNEX31wa8OI"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/patapata2_datos.md"
+            },
+            {
+                "nombre": "Wild And Crazy",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/wildandcrazy.mp3",
+                "duracion": "04:03",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/wildandcrazy.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/wildandcrazy_datos.md"
+            },
+            {
+                "nombre": "Move It Up",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/moveitup.mp3",
+                "duracion": "04:25",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/moveitup.md",
+                "videos": [
+                    "https://youtu.be/5mcEWoJd3N4"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/moveitup_datos.md"
+            },
+            {
+                "nombre": "Ragga Bamba",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/ragga.mp3",
+                "duracion": "03:52",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/ragga.md",
+                "videos": [
+                    "https://youtu.be/5mcEWoJd3N4"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/ragga_datos.md"
+            },
+            {
+                "nombre": "Dancing In The Street",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/dancing.mp3",
+                "duracion": "03:59",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/dancing.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/dancing_datos.md"
+            },
+            {
+                "nombre": "Some Of That",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/someofthat.mp3",
+                "duracion": "04:11",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/someofthat.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/someofthat_datos.md"
+            },
+            {
+                "nombre": "Latino America",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/latinoamerica.mp3",
+                "duracion": "03:40",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/latinoamerica.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/latinoamerica_datos.md"
+            },
+            {
+                "nombre": "Hump",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/hump.mp3",
+                "duracion": "03:53",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/hump.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/hump_datos.md"
+            },
+            {
+                "nombre": "Hip Bamba",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/hip.mp3",
+                "duracion": "03:59",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/hip.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/hip_datos.md"
+            },
+            {
+                "nombre": "Wake Up Time",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/wakeuptime.mp3",
+                "duracion": "03:44",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/wakeuptime.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/wakeuptime_datos.md"
+            },
+            {
+                "nombre": "Rock Me",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/rockme.mp3",
+                "duracion": "04:20",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/rockme.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/rockme_datos.md"
+            },
+            {
+                "nombre": "Pata Pata (Spanglish Version)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/patapata3.mp3",
+                "duracion": "03:20",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/patapata3.md",
+                "videos": [
+                    "https://youtu.be/LfnQ8Sx_03o"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/patapata3_datos.md"
+            },
+            {
+                "nombre": "Te Ves Buena (Live Version)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tevesbuenalive.mp3",
+                "duracion": "04:46",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuenalive.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tevesbuenalive_datos.md"
+            },
+            {
+                "nombre": "Tu Pum Pum (Live Version)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tupumpumlive.mp3",
+                "duracion": "04:29",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tupumpumlive.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tupumpumlive_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/moveitup_notas.md"
+    },
+    {
+        "disco": "El General Is Back",
+        "categoria": "Album",
+        "fecha": "2001",
+        "formatos": [
+            "Cassette",
+            "CD"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "Lideres",
+            "Mock & Roll"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/07back1.webp",
+                    "https://elgenerallegacy.com/discografia/albums/07back1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/07back2.webp",
+                    "https://elgenerallegacy.com/discografia/albums/07back2.jpg"
+                ]
+            },
+            {
+                "nombre": "03",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/07back3.webp",
+                    "https://elgenerallegacy.com/discografia/albums/07back3.jpg"
+                ]
+            },
+            {
+                "nombre": "04",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/07back4.webp",
+                    "https://elgenerallegacy.com/discografia/albums/07back4.jpg"
+                ]
+            },
+            {
+                "nombre": "05",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/07back5.webp",
+                    "https://elgenerallegacy.com/discografia/albums/07back5.jpg"
+                ]
+            },
+            {
+                "nombre": "06",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/07back6.webp",
+                    "https://elgenerallegacy.com/discografia/albums/07back6.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Compositor, Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Jose Luis",
+                "rol": "Acústica - Guitarra",
+                "foto": []
+            },
+            {
+                "nombre": "Herman Chispa Lawson",
+                "rol": "Bajo",
+                "foto": []
+            },
+            {
+                "nombre": "Peter Tulloch",
+                "rol": "Bajo",
+                "foto": []
+            },
+            {
+                "nombre": "Carlos 'Jr. Conga' Perez",
+                "rol": "Congas",
+                "foto": []
+            },
+            {
+                "nombre": "Alfredo Sobers",
+                "rol": "Batería",
+                "foto": []
+            },
+            {
+                "nombre": "Dante Rivera",
+                "rol": "Batería",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/dante.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/dante.jpg"
+                ]
+            },
+            {
+                "nombre": "Rene Carrera",
+                "rol": "Guitarra",
+                "foto": []
+            },
+            {
+                "nombre": "Dennis Halliburton",
+                "rol": "Teclado - Músico",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/denis.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/denis.jpg"
+                ]
+            },
+            {
+                "nombre": "Edwin Acosta",
+                "rol": "Teclado",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edwin.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edwin.jpg"
+                ]
+            },
+            {
+                "nombre": "Edwin Then",
+                "rol": "Teclado",
+                "foto": []
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Bon Bon",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/bonbon.mp3",
+                "duracion": "03:42",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/bonbon.md",
+                "videos": [
+                    "https://youtu.be/ANzUsfo6ACk"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/bonbon_datos.md"
+            },
+            {
+                "nombre": "Culebrita",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/culebrita.mp3",
+                "duracion": "04:03",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/culebrita.md",
+                "videos": [
+                    "https://youtu.be/t1W15bZAzGk"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/culebrita_datos.md"
+            },
+            {
+                "nombre": "Juana",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/juana.mp3",
+                "duracion": "03:31",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/juana.md",
+                "videos": [
+                    "https://youtu.be/5sRxSEgu9M8"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/juana_datos.md"
+            },
+            {
+                "nombre": "Marinero",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/marinero.mp3",
+                "duracion": "04:15",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/marinero.md",
+                "videos": [
+                    "https://youtu.be/5sRxSEgu9M8"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/marinero_datos.md"
+            },
+            {
+                "nombre": "Que Pasa",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/quepasa.mp3",
+                "duracion": "03:35",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/quepasa.md",
+                "videos": [
+                    "https://www.youtube.com/watch?v=j60yFtPEJ8c"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/quepasa_datos.md"
+            },
+            {
+                "nombre": "Traicionera",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/traicionera.mp3",
+                "duracion": "03:42",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/traicionera.md",
+                "videos": [
+                    "https://youtu.be/_wepw1qPbso"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/traicionera_datos.md"
+            },
+            {
+                "nombre": "Niña Mujer",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/ninamujer.mp3",
+                "duracion": "03:20",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/ninamujer.md",
+                "videos": [
+                    "https://youtu.be/GRYhMa79dgk"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/ninamujer_datos.md"
+            },
+            {
+                "nombre": "Madres Lloran",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/madreslloran.mp3",
+                "duracion": "03:18",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/madreslloran.md",
+                "videos": [
+                    "https://www.youtube.com/watch?v=vx2MMogd_34"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/madreslloran_datos.md"
+            },
+            {
+                "nombre": "Ritmo Pana",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/ritmopana.mp3",
+                "duracion": "04:18",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/ritmopana.md",
+                "videos": [
+                    "https://www.youtube.com/watch?v=akg0Hq3jKAM"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/ritmopana_datos.md"
+            },
+            {
+                "nombre": "Celebremos",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/celebremos.mp3",
+                "duracion": "04:37",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/celebremos.md",
+                "videos": [
+                    "https://www.youtube.com/watch?v=gMV7ozLz_5g"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/celebremos_datos.md"
+            },
+            {
+                "nombre": "Get Down",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/getdown.mp3",
+                "duracion": "03:53",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/getdown.md",
+                "videos": [
+                    "https://youtu.be/s56-YFL-muo"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/getdown_datos.md"
+            },
+            {
+                "nombre": "El Bomper",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/elbomper.mp3",
+                "duracion": "03:28",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elbomper.md",
+                "videos": [
+                    "https://www.youtube.com/watch?v=10FPeKcWlEs"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elbomper_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/isback_notas.md"
+    },
+    {
+        "disco": "De Fiesta",
+        "categoria": "Album",
+        "fecha": "2002",
+        "formatos": [
+            "CD"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "Sony"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/08fiesta1.webp",
+                    "https://elgenerallegacy.com/discografia/albums/08fiesta1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/08fiesta2.webp",
+                    "https://elgenerallegacy.com/discografia/albums/08fiesta2.jpg"
+                ]
+            },
+            {
+                "nombre": "03",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/08fiesta3.webp",
+                    "https://elgenerallegacy.com/discografia/albums/08fiesta3.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Compositor, Productor, Programador",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "German 'Chispa' Lawson",
+                "rol": "Bajo",
+                "foto": []
+            },
+            {
+                "nombre": "Ana Valdemar",
+                "rol": "Coro",
+                "foto": []
+            },
+            {
+                "nombre": "Kadyr Lavayen",
+                "rol": "Coro",
+                "foto": []
+            },
+            {
+                "nombre": "Paolo Commendatore",
+                "rol": "Coro",
+                "foto": []
+            },
+            {
+                "nombre": "Reggae Sam",
+                "rol": "Coro",
+                "foto": []
+            },
+            {
+                "nombre": "Lubek Spano",
+                "rol": "Coro - Guitarra",
+                "foto": []
+            },
+            {
+                "nombre": "Zilia Toledano",
+                "rol": "Coro - Teclado",
+                "foto": []
+            },
+            {
+                "nombre": "Alvaro Chavez",
+                "rol": "Co-Productor - Programador - Guitarra - Ingeniero de Sonido",
+                "foto": []
+            },
+            {
+                "nombre": "Andres 'Andy Vaney' Attes",
+                "rol": "Co-Productor",
+                "foto": []
+            },
+            {
+                "nombre": "Anthony Bowman",
+                "rol": "Co-Productor",
+                "foto": []
+            },
+            {
+                "nombre": "Georgio Cousins",
+                "rol": "Co-Productor",
+                "foto": []
+            },
+            {
+                "nombre": "Jeffry 'Nono Lee' Arana",
+                "rol": "Co-Productor",
+                "foto": []
+            },
+            {
+                "nombre": "Zilia Toledano",
+                "rol": "Co-Productor",
+                "foto": []
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Creador De Tu Estilo",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/creadorestilo.mp3",
+                "duracion": "02:49",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/creadorestilo.md",
+                "videos": [
+                    "https://youtu.be/SOQ-6kkzeXY"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/creadorestilo_datos.md"
+            },
+            {
+                "nombre": "De Fiesta",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/defiesta.mp3",
+                "duracion": "05:23",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/defiesta.md",
+                "videos": [
+                    "https://youtu.be/hdCkN_7gHyw"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/defiesta_datos.md"
+            },
+            {
+                "nombre": "El Papelito",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/papelito.mp3",
+                "duracion": "04:11",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/papelito.md",
+                "videos": [
+                    "https://youtu.be/YCW4tBQll6U"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/papelito_datos.md"
+            },
+            {
+                "nombre": "Wi Wicho",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/wiwicho.mp3",
+                "duracion": "03:10",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/wiwicho.md",
+                "videos": [
+                    "https://youtu.be/S_wwQFrNRjE"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/wiwicho_datos.md"
+            },
+            {
+                "nombre": "Mariposita",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/mariposita.mp3",
+                "duracion": "03:52",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/mariposita.md",
+                "videos": [
+                    "https://youtu.be/Unh2jO59tH0"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/mariposita_datos.md"
+            },
+            {
+                "nombre": "La Mecedora",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/lamecedora.mp3",
+                "duracion": "04:31",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/lamecedora.md",
+                "videos": [
+                    "https://youtu.be/o_nStgGOfKU"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/lamecedora_datos.md"
+            },
+            {
+                "nombre": "El Mariachi Loco",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/mariachiloco.mp3",
+                "duracion": "03:51",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/mariachiloco.md",
+                "videos": [
+                    "https://youtu.be/gGNHjfNVkoU"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/mariachiloco_datos.md"
+            },
+            {
+                "nombre": "El Tratamiento",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/eltratamiento.mp3",
+                "duracion": "03:39",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/eltratamiento.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/eltratamiento_datos.md"
+            },
+            {
+                "nombre": "Tócame",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tocame.mp3",
+                "duracion": "03:15",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tocame.md",
+                "videos": [
+                    "https://youtu.be/fRaWOnzdj3A"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tocame_datos.md"
+            },
+            {
+                "nombre": "He He",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/hehe.mp3",
+                "duracion": "02:55",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/hehe.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/hehe_datos.md"
+            },
+            {
+                "nombre": "Sueños De Un Nino",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/suenosnino.mp3",
+                "duracion": "04:27",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/suenosnino.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/suenosnino_datos.md"
+            },
+            {
+                "nombre": "Acusame",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/acusame.mp3",
+                "duracion": "03:10",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/acusame.md",
+                "videos": [
+                    "https://youtu.be/88XnFUPmep4"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/acusame_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/defiesta_notas.md"
+    },
+    {
+        "disco": "XV Años de Exitos La Verdadera Historia",
+        "categoria": "Album",
+        "fecha": "2003",
+        "formatos": [
+            "CD"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "Universal Music Latino"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/09xv1.webp",
+                    "https://elgenerallegacy.com/discografia/albums/09xv1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/09xv2.webp",
+                    "https://elgenerallegacy.com/discografia/albums/09xv2.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Compositor, Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "German 'Chispa' Lawson",
+                "rol": "Bajo",
+                "foto": []
+            },
+            {
+                "nombre": "Reggae Sam",
+                "rol": "Coro",
+                "foto": []
+            },
+            {
+                "nombre": "Alvaro Chavez",
+                "rol": "Co-Productor - Mezclas - Ingeniero de Sonido",
+                "foto": []
+            },
+            {
+                "nombre": "Freddy Sobers",
+                "rol": "Batería",
+                "foto": []
+            },
+            {
+                "nombre": "Delano Mondell",
+                "rol": "Turntables",
+                "foto": []
+            },
+            {
+                "nombre": "Anayka",
+                "rol": "Vocalista",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/anayka.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/anayka.jpg"
+                ]
+            },
+            {
+                "nombre": "Gregorio Cousins",
+                "rol": "Ingeniero de Sonido",
+                "foto": []
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Intro",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/intro.mp3",
+                "duracion": "01:00",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/intro.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/intro_datos.md"
+            },
+            {
+                "nombre": "Te Ves Buena",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tevesbuena.mp3",
+                "duracion": "03:23",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuena.md",
+                "videos": [
+                    "https://youtu.be/DQ_2Jpsbvio"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tevesbuena_datos.md"
+            },
+            {
+                "nombre": "Buduff Kun Kun",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/buduffkunkun.mp3",
+                "duracion": "04:00",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/buduffkunkun.md",
+                "videos": [
+                    "https://youtu.be/jHFkW_S0Ak4"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/buduffkunkun_datos.md"
+            },
+            {
+                "nombre": "Caramelo",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/caramelo.mp3",
+                "duracion": "03:48",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/caramelo.md",
+                "videos": [
+                    "https://youtu.be/T4a4pypiS1U"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/caramelo_datos.md"
+            },
+            {
+                "nombre": "Muévelo",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/muevelo.mp3",
+                "duracion": "04:05",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/muevelo.md",
+                "videos": [
+                    "https://youtu.be/2t1KRQPpgZE"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/muevelo_datos.md"
+            },
+            {
+                "nombre": "Funkete",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/funkete.mp3",
+                "duracion": "04:17",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/funkete.md",
+                "videos": [
+                    "https://youtu.be/pBT1NcF90L4"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/funkete_datos.md"
+            },
+            {
+                "nombre": "Mariachi Loco",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/mariachiloco.mp3",
+                "duracion": "03:51",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/mariachiloco.md",
+                "videos": [
+                    "https://youtu.be/gGNHjfNVkoU"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/mariachiloco_datos.md"
+            },
+            {
+                "nombre": "Tu Pum Pum",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tupumpum.mp3",
+                "duracion": "03:29",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tupumpum.md",
+                "videos": [
+                    "https://youtu.be/NNWRCWkRr84"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tupumpum_datos.md"
+            },
+            {
+                "nombre": "Rica Y Apretaita",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/ricayapretadita.mp3",
+                "duracion": "03:22",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita.md",
+                "videos": [
+                    "https://youtu.be/yL0nWfDrGUI"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita_datos.md"
+            },
+            {
+                "nombre": "Poema I",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/poemaI.mp3",
+                "duracion": "05:18",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/poemaI.md",
+                "videos": [
+                    "https://youtu.be/hTrgIm6_OVU"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/poemaI_datos.md"
+            },
+            {
+                "nombre": "Boriqua Anthem",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/boriquaanthem.mp3",
+                "duracion": "08:58",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/boriquaanthem.md",
+                "videos": [
+                    "https://youtu.be/BM3qbkJV-u8"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/boriquaanthem_datos.md"
+            },
+            {
+                "nombre": "Pata Pata",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/patapata.mp3",
+                "duracion": "03:21",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/patapata.md",
+                "videos": [
+                    "https://youtu.be/0N62ZxNuvR8"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/patapata_datos.md"
+            },
+            {
+                "nombre": "Juana",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/juana.mp3",
+                "duracion": "03:31",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/juana.md",
+                "videos": [
+                    "https://youtu.be/69NN3TCtarY"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/juana_datos.md"
+            },
+            {
+                "nombre": "La Mecedora",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/lamecedora.mp3",
+                "duracion": "04:31",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/lamecedora.md",
+                "videos": [
+                    "https://youtu.be/o_nStgGOfKU"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/lamecedora_datos.md"
+            },
+            {
+                "nombre": "Culebrita",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/culebrita.mp3",
+                "duracion": "04:31",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/culebrita.md",
+                "videos": [
+                    "https://youtu.be/t1W15bZAzGk"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/culebrita_datos.md"
+            },
+            {
+                "nombre": "Gran Pana",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/granpana.mp3",
+                "duracion": "04:28",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/granpana.md",
+                "videos": [
+                    "https://youtu.be/ghzCCDuxyEM"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/granpana_datos.md"
+            },
+            {
+                "nombre": "El Maestro",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/elmaestro.mp3",
+                "duracion": "03:36",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elmaestro.md",
+                "videos": [
+                    "https://youtu.be/FRt8xccwcOE"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elmaestro_datos.md"
+            },
+            {
+                "nombre": "Son Bow",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/sonbow.mp3",
+                "duracion": "03:32",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/sonbow.md",
+                "videos": [
+                    "https://youtu.be/2TOj8xT91Y8"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/sonbow_datos.md"
+            },
+            {
+                "nombre": "El Papelito",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/elpapelito.mp3",
+                "duracion": "04:11",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elpapelito.md",
+                "videos": [
+                    "https://youtu.be/YCW4tBQll6U"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elpapelito_datos.md"
+            },
+            {
+                "nombre": "Sexy",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/sexy.mp3",
+                "duracion": "03:40",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/sexy.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/sexy_datos.md"
+            },
+            {
+                "nombre": "Calendario",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/calendario.mp3",
+                "duracion": "00:00",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/calendario.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/calendario_datos.md"
+            },
+            {
+                "nombre": "Rumba Caliente",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/rumbacaliente.mp3",
+                "duracion": "00:00",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/rumbacaliente.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/rumbacaliente_datos.md"
+            },
+            {
+                "nombre": "El Calendario (Reggaeton)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/calendario2.mp3",
+                "duracion": "00:00",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/calendario2.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/calendario2_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/xvanos_notas.md"
+    },
+    {
+        "disco": "La Ficha Clave",
+        "categoria": "Album",
+        "fecha": "2004",
+        "formatos": [
+            "CD"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "Arpa Music"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/10ficha1.webp",
+                    "https://elgenerallegacy.com/discografia/albums/10ficha1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/albums/10ficha2.webp",
+                    "https://elgenerallegacy.com/discografia/albums/10ficha2.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Compositor, Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Ábranme Paso",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/abranmepaso.mp3",
+                "duracion": "03:10",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/abranmepaso.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/abranmepaso_datos.md"
+            },
+            {
+                "nombre": "Mami Sexy",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/mamisexy.mp3",
+                "duracion": "03:48",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/mamisexy.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/mamisexy_datos.md"
+            },
+            {
+                "nombre": "La Grúa",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/lagrua.mp3",
+                "duracion": "03:22",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/lagrua.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/lagrua_datos.md"
+            },
+            {
+                "nombre": "Ella Tiene Fuego",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/ellatienefuego.mp3",
+                "duracion": "03:52",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/ellatienefuego.md",
+                "videos": [
+                    "https://youtu.be/cSpdvn1oBFc"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/ellatienefuego_datos.md"
+            },
+            {
+                "nombre": "La Pista Del Baile",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/lapistabaile.mp3",
+                "duracion": "03:43",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/lapistabaile.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/lapistabaile_datos.md"
+            },
+            {
+                "nombre": "Te Quiero Mucho",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tequieromucho.mp3",
+                "duracion": "03:22",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tequieromucho.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tequieromucho_datos.md"
+            },
+            {
+                "nombre": "Toro Torito",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/torotorito.mp3",
+                "duracion": "02:16",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/torotorito.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/torotorito_datos.md"
+            },
+            {
+                "nombre": "María Cristina",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/mariacristina.mp3",
+                "duracion": "03:07",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/mariacristina.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/mariacristina_datos.md"
+            },
+            {
+                "nombre": "Chombito Mix - Solo Para Fiestas",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/chombitomix.mp3",
+                "duracion": "16:56",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/chombitomix.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/chombitomix_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/lafichaclave_notas.md"
+    },
+    {
+        "disco": "Estas Buena",
+        "categoria": "EP",
+        "fecha": "1991",
+        "formatos": [
+            "LP",
+            "Cassette",
+            "CD"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "Polydor",
+            "Prime Records"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/01estas1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/01estas1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/01estas2.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/01estas2.jpg"
+                ]
+            },
+            {
+                "nombre": "03",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/01estas3.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/01estas3.jpg"
+                ]
+            },
+            {
+                "nombre": "04",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/01estas4.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/01estas4.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Compositor, Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Michael F. Ellis",
+                "rol": "Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/ellis.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/ellis.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Son Bow",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/sonbow.mp3",
+                "duracion": "03:31",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/sonbow.md",
+                "videos": [
+                    "https://youtu.be/2TOj8xT91Y8"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/sonbow_datos.md"
+            },
+            {
+                "nombre": "El Pare",
+                "duracion": "04:15",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elpare.md",
+                "videos": [
+                    "https://youtu.be/WN9dkvXtxyE"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elpare_datos.md"
+            },
+            {
+                "nombre": "Un Amor",
+                "duracion": "03:45",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/unamor.md",
+                "videos": [
+                    ""
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/unamor_datos.md"
+            },
+            {
+                "nombre": "Un Amor Que Puedas Sentir",
+                "duracion": "03:48",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/unamorquepuedasentir.md",
+                "videos": [
+                    "https://youtu.be/7MQln2-ysi4"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/unamorquepuedasentir_datos.md"
+            },
+            {
+                "nombre": "Te Ves Buena",
+                "duracion": "03:20",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuena.md",
+                "videos": [
+                    "https://youtu.be/NFKK9KRCj4k"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tevesbuena_datos.md"
+            },
+            {
+                "nombre": "Tu Pum Pum",
+                "duracion": "03:29",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tupumpum.md",
+                "videos": [
+                    "https://youtu.be/NNWRCWkRr84"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tupumpum_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/estasbuena_notas.md"
+    },
+    {
+        "disco": "Teves Buena",
+        "categoria": "Sencillo",
+        "fecha": "1990",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Hip Hop"
+        ],
+        "sello": [
+            "Gold Disc"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/02teves1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/02teves1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/02teves2.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/02teves2.jpg"
+                ]
+            },
+            {
+                "nombre": "03",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/02teves3.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/02teves3.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Compositor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Karl Miller",
+                "rol": "Productor",
+                "foto": []
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Teves Buena",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tevesbuena.mp3",
+                "duracion": "03:20",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuena.md",
+                "videos": [
+                    "https://youtu.be/DQ_2Jpsbvio"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tevesbuena_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/tevesbuena_notas.md"
+    },
+    {
+        "disco": "Pu Tun Tun",
+        "categoria": "Sencillo",
+        "fecha": "1990",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "Gold Disc"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/03putun1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/03putun1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/03putun2.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/03putun2.jpg"
+                ]
+            },
+            {
+                "nombre": "03",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/03putun3.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/03putun3.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Escritor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Karl Miller",
+                "rol": "Productor",
+                "foto": []
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Pu Tun Tun (Original Mix)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/putuntun.mp3",
+                "duracion": "03:32",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/putuntun.md",
+                "videos": [
+                    "https://youtu.be/K7MpXzZjCH8"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/putuntun_datos.md"
+            },
+            {
+                "nombre": "Pu Tun Tun (Dub Version)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/putuntun.mp3",
+                "duracion": "03:32",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/putuntun.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/putuntun_datos.md"
+            },
+            {
+                "nombre": "Pu Tun Tun (Instrumental Version)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/putuntun.mp3",
+                "duracion": "03:32",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/putuntun.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/putuntun_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/putuntun_notas.md"
+    },
+    {
+        "disco": "Muévelo",
+        "categoria": "EP",
+        "fecha": "1991",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "RCA"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/04muevelo1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/04muevelo1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/04muevelo2.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/04muevelo2.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Escritor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Muevelo (Version Radio)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/muevelo.mp3",
+                "duracion": "04:05",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/muevelo.md",
+                "videos": [
+                    "https://youtu.be/2t1KRQPpgZE"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/muevelo_datos.md"
+            },
+            {
+                "nombre": "Wine Your Body",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/wineyourbody.mp3",
+                "duracion": "03:50",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/wineyourbody.md",
+                "videos": [
+                    "https://youtu.be/xmgXEB1RSYc"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/wineyourbody_datos.md"
+            },
+            {
+                "nombre": "Muevelo (Remix)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/muevelo.mp3",
+                "duracion": "04:07",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/muevelo.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/muevelo_datos.md"
+            },
+            {
+                "nombre": "Te Ves Buena (Remix)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tevesbuena.mp3",
+                "duracion": "04:01",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuena.md",
+                "videos": [
+                    "https://youtu.be/8dlQynahdAg"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tevesbuena_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/muevelo_notas.md"
+    },
+    {
+        "disco": "El Gran Pana",
+        "categoria": "Sencillo",
+        "fecha": "1991",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "New Creations"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/05pana1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/05pana1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/05pana2.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/05pana2.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Escritor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "El Gran Pana",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/elgranpana.mp3",
+                "duracion": "04:05",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elgranpana.md",
+                "videos": [
+                    "https://youtu.be/ZXj4_NqRsqo"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elgranpana_datos.md"
+            },
+            {
+                "nombre": "El Gran Pana (Version)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/elgranpana.mp3",
+                "duracion": "03:50",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elgranpana.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elgranpana_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/elgranpana_notas.md"
+    },
+    {
+        "disco": "Te Ves Buena / Pu Tun Tun",
+        "categoria": "Sencillo",
+        "fecha": "1991",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "Discos Victoria"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/06teves1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/06teves1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/06teves2.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/06teves2.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Escritor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Michael F. Ellis",
+                "rol": "Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/ellis.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/ellis.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Te Ves Buena",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tevesbuena.mp3",
+                "duracion": "04:05",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuena.md",
+                "videos": [
+                    "https://youtu.be/DQ_2Jpsbvio"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tevesbuena_datos.md"
+            },
+            {
+                "nombre": "Pu Tun Tun",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/putuntun.mp3",
+                "duracion": "03:50",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/putuntun.md",
+                "videos": [
+                    "https://youtu.be/SB2M2N5Ynps?si=P0SP0vYZHk9v3m5k"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/putuntun_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/teves2_notas.md"
+    },
+    {
+        "disco": "Te Ves Buena / Un Amor",
+        "categoria": "Sencillo",
+        "fecha": "1991",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "Discos Victoria"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/07unamor1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/07unamor1.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Escritor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Michael F. Ellis",
+                "rol": "Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/ellis.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/ellis.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Te Ves Buena",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tevesbuena.mp3",
+                "duracion": "04:05",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuena.md",
+                "videos": [
+                    "https://youtu.be/DQ_2Jpsbvio"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tevesbuena_datos.md"
+            },
+            {
+                "nombre": "Un Amor",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/unamor.mp3",
+                "duracion": "03:50",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/unamor.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/unamor_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/teves3_notas.md"
+    },
+    {
+        "disco": "Rude Girl (La Atrevida)",
+        "categoria": "Sencillo",
+        "fecha": "1991",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "Columbia"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/09rude1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/09rude1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/09rude2.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/09rude2.jpg"
+                ]
+            },
+            {
+                "nombre": "03",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/09rude3.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/09rude3.jpg"
+                ]
+            },
+            {
+                "nombre": "04",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/09rude4.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/09rude4.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Escritor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Si El Hombre Quiere (Remix)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/sielhombrequiere.mp3",
+                "duracion": "03:23",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/sielhombrequiere.md",
+                "videos": [
+                    "https://youtu.be/Pz9e03kywvw"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/sielhombrequiere_datos.md"
+            },
+            {
+                "nombre": "Si El Hombre Quiere (Remix Instrumental)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/sielhombrequiere.mp3",
+                "duracion": "03:23",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/sielhombrequiere.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/sielhombrequiere_datos.md"
+            },
+            {
+                "nombre": "Pu Tun Tun",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/putuntun.mp3",
+                "duracion": "03:35",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/putuntun.md",
+                "videos": [
+                    "https://youtu.be/SB2M2N5Ynps"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/putuntun_datos.md"
+            },
+            {
+                "nombre": "Punnaney Tegereg (Pu Tun Tun English Version)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/punnaney.mp3",
+                "duracion": "03:46",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/punnaney.md",
+                "videos": [
+                    "https://youtu.be/03W9EhDO0KE"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/punnaney_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/rudegirl_notas.md"
+    },
+    {
+        "disco": "Buduff Kun Kun",
+        "categoria": "Sencillo",
+        "fecha": "1991",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "RCA"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/11buduff1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/11buduff1.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Escritor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Buduff Kun-Kun",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/buduffkunkun.mp3",
+                "duracion": "04:00",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/buduffkunkun.md",
+                "videos": [
+                    "https://youtu.be/jHFkW_S0Ak4"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/buduffkunkun_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/buduffkunkun_notas.md"
+    },
+    {
+        "disco": "Te Ves Buena / Un Amor",
+        "categoria": "Sencillo",
+        "fecha": "1991",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "Discos Victoria"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/07unamor1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/07unamor1.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Escritor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Michael F. Ellis",
+                "rol": "Productor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/ellis.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/ellis.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Te Ves Buena",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tevesbuena.mp3",
+                "duracion": "04:05",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuena.md",
+                "videos": [
+                    "https://youtu.be/DQ_2Jpsbvio"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tevesbuena_datos.md"
+            },
+            {
+                "nombre": "Un Amor",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/unamor.mp3",
+                "duracion": "03:50",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/unamor.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/unamor_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/teves3_notas.md"
+    },
+    {
+        "disco": "El Caramelo",
+        "categoria": "Sencillo",
+        "fecha": "1993",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "RCA"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/12caramelo2.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/12caramelo2.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Escritor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "El Caramelo",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/caramelo.mp3",
+                "duracion": "03:48",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/caramelo.md",
+                "videos": [
+                    "https://youtu.be/T4a4pypiS1U"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/caramelo_datos.md"
+            },
+            {
+                "nombre": "El Caramelo (Remix)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/carameloremix.mp3",
+                "duracion": "03:50",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/carameloremix.md",
+                "videos": [
+                    "https://youtu.be/St0bcfwVt5c"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/carameloremix_datos.md"
+            },
+            {
+                "nombre": "Muevelo",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/muevelo.mp3",
+                "duracion": "04:05",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/muevelo.md",
+                "videos": [
+                    "https://youtu.be/2t1KRQPpgZE"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/muevelo_datos.md"
+            },
+            {
+                "nombre": "Te Ves Buena (Remix)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/tevesbuenaremix.mp3",
+                "duracion": "04:04",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuenaremix.md",
+                "videos": [
+                    "https://youtu.be/8dlQynahdAg"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/tevesbuenaremix_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/caramelo_notas.md"
+    },
+    {
+        "disco": "El General",
+        "categoria": "Sencillo",
+        "fecha": "1993",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "RCA"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/13general1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/13general1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/13general2.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/13general2.jpg"
+                ]
+            },
+            {
+                "nombre": "03",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/13general3.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/13general3.jpg"
+                ]
+            },
+            {
+                "nombre": "04",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/13general4.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/13general4.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Escritor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "El Maestro",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/elmaestro.mp3",
+                "duracion": "04:05",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elmaestro.md",
+                "videos": [
+                    "https://youtu.be/FRt8xccwcOE"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elmaestro_datos.md"
+            },
+            {
+                "nombre": "El Caramelo (Remix)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/carameloremix.mp3",
+                "duracion": "03:47",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/carameloremix.md",
+                "videos": [
+                    "https://youtu.be/St0bcfwVt5c"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/carameloremix_datos.md"
+            },
+            {
+                "nombre": "Mermaid Body",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/mermaidbody.mp3",
+                "duracion": "03:55",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/mermaidbody.md",
+                "videos": [
+                    "https://youtu.be/EvuWokVvv6o"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/mermaidbody_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/elgeneral_notas.md"
+    },
+    {
+        "disco": "Son Bow",
+        "categoria": "Sencillo",
+        "fecha": "1992",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "Onix"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/14sonbow1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/14sonbow1.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Escritor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Son Bow",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/sonbow.mp3",
+                "duracion": "03:32",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/sonbow.md",
+                "videos": [
+                    "https://youtu.be/2TOj8xT91Y8"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/sonbow_datos.md"
+            },
+            {
+                "nombre": "El Pare",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/elpare.mp3",
+                "duracion": "03:47",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/elpare.md",
+                "videos": [
+                    "https://youtu.be/7qR1gQSHZMA"
+                ],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/elpare_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/sonbow_notas.md"
+    },
+    {
+        "disco": "Rica y Apretadita",
+        "categoria": "Sencillo",
+        "fecha": "1994",
+        "formatos": [
+            "LP"
+        ],
+        "estilos": [
+            "Reggae",
+            "Dancehall"
+        ],
+        "sello": [
+            "BMG"
+        ],
+        "imagenes": [
+            {
+                "nombre": "01",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/15rica1.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/15rica1.jpg"
+                ]
+            },
+            {
+                "nombre": "02",
+                "url": [
+                    "https://elgenerallegacy.com/discografia/sencillos/15rica2.webp",
+                    "https://elgenerallegacy.com/discografia/sencillos/15rica2.jpg"
+                ]
+            }
+        ],
+        "creditos": [
+            {
+                "nombre": "Edgardo Franco",
+                "rol": "Escritor",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/edgardo.jpg"
+                ]
+            },
+            {
+                "nombre": "Anayka",
+                "rol": "Vocal - Coro",
+                "foto": [
+                    "https://elgenerallegacy.com/discografia/creditos/anayka.webp",
+                    "https://elgenerallegacy.com/discografia/creditos/anayka.jpg"
+                ]
+            }
+        ],
+        "tracklist": [
+            {
+                "nombre": "Rica Y Apretadita (Sarli Mix) (A Duo Con Anayca)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/ricayapretadita.mp3",
+                "duracion": "05:18",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita_datos.md"
+            },
+            {
+                "nombre": "Rica Y Apretadita (Dub Version)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/ricayapretadita.mp3",
+                "duracion": "02:51",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita_datos.md"
+            },
+            {
+                "nombre": "Rica Y Apretadita (LP Mix) (A Duo Con Anayca)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/ricayapretadita.mp3",
+                "duracion": "05:36",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita_datos.md"
+            },
+            {
+                "nombre": "Rica Y Apretadita (Radio Version)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/ricayapretadita.mp3",
+                "duracion": "04:09",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita.md",
+                "videos": [],
+                "datos": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita_datos.md"
+            }
+        ],
+        "notas": "https://elgenerallegacy.com/discografia/discos/ricayapretadita_notas.md"
+    }
+]

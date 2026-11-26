@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Noticias, historias inéditas y novedades sobre la carrera y el legado de El General (Edgardo Franco). Descubre todos los artículos oficiales." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Blog y Noticias del Legado — El General Legacy" />
+  <meta property="og:description"
+    content="Explora el archivo completo de noticias, entrevistas históricas y novedades de El General." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/blog/art01.PNG" />
+  <title>Blog y Noticias del Legado | El General Legacy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lusitana:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+</head>
+
+<body class="blog-page-body">
+
+  <!-- ═══════════════════════════════════════════
+         HEADER NAVEGACIÓN
+    ═══════════════════════════════════════════ -->
+  <header class="blog-nav-header">
+    <div class="blog-nav-left">
+      <a href="./index.html" class="blog-nav-logo-link" aria-label="El General Legacy — Inicio">
+        <img src="./logo_general.png" alt="El General Legacy" class="blog-nav-logo" />
+      </a>
+      <div class="official-badge desktop-only" style="margin-left: 20px;">
+        <img src="./oficial.svg" alt="Sitio oficial" class="badge-icon" />
+        <span class="badge-text">Sitio Web Oficial | <em class="lusitana accent">El General</em></span>
+      </div>
+    </div>
+
+    <div class="blog-nav-right">
+      <a href="./index.html" class="blog-nav-back-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Ir a Página Principal
+      </a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+         HERO CABECERA BLOG
+    ═══════════════════════════════════════════ -->
+  <section class="blog-hero-section">
+    <div class="blog-hero-bg-glow" aria-hidden="true"></div>
+    <div class="blog-hero-container">
+      <span class="blog-hero-subtitle bebas">ARCHIVO OFICIAL & NOVEDADES</span>
+      <h1 class="blog-hero-title lusitana gold-gradient-text">Blog y Noticias del Legado</h1>
+      <p class="blog-hero-description roboto-regular">
+        Explora la trayectoria, testimonios, lanzamientos y momentos legendarios que definieron la historia del
+        movimiento urbano latino.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         ARTÍCULO DESTACADO (FEATURED POST)
+    ═══════════════════════════════════════════ -->
+  <section class="blog-featured-section">
+    <div class="blog-featured-wrapper" id="blog-featured-container">
+      <!-- Inyectado dinámicamente por blog.js -->
+      <div class="blog-featured-loading">
+        <div class="admin-spinner-large"></div>
+        <p>Cargando artículo destacado...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         BARRA DE HERRAMIENTAS, BÚSQUEDA Y FILTROS
+    ═══════════════════════════════════════════ -->
+  <section class="blog-toolbar-section">
+    <div class="blog-toolbar-container">
+
+      <!-- Buscador -->
+      <div class="blog-search-box">
+        <svg class="blog-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="blog-search-input" class="blog-search-input"
+          placeholder="Buscar historias, recuerdos, lanzamientos..." aria-label="Buscar artículos en el blog" />
+        <button id="blog-search-clear" class="blog-search-clear" aria-label="Limpiar búsqueda"
+          style="display: none;">✕</button>
+      </div>
+
+      <!-- Filtro Categorías -->
+      <div class="blog-category-pills" id="blog-category-pills">
+        <button class="blog-pill active" data-category="all">Todas</button>
+        <button class="blog-pill" data-category="Historia">Historia</button>
+        <button class="blog-pill" data-category="Legado">Legado</button>
+        <button class="blog-pill" data-category="Lanzamiento">Lanzamientos</button>
+        <button class="blog-pill" data-category="Anécdota">Anécdotas</button>
+      </div>
+
+      <!-- Ordenamiento -->
+      <div class="blog-sort-box">
+        <label for="blog-sort-select" class="blog-sort-label">Ordenar:</label>
+        <select id="blog-sort-select" class="blog-sort-select">
+          <option value="recent">Más recientes primero</option>
+          <option value="oldest">Más antiguos primero</option>
+          <option value="alpha">Alfabéticamente (A-Z)</option>
+        </select>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         GRID DE ARTÍCULOS
+    ═══════════════════════════════════════════ -->
+  <main class="blog-grid-section">
+    <div class="blog-grid-container">
+
+      <!-- Contador de resultados -->
+      <div class="blog-results-meta" id="blog-results-meta">
+        <!-- Mostrando X artículos -->
+      </div>
+
+      <!-- Cuadrícula 3 Columnas -->
+      <div class="blog-main-grid" id="blog-main-grid">
+        <!-- Inyectado dinámicamente por blog.js -->
+      </div>
+
+      <!-- Mensaje si no hay resultados -->
+      <div class="blog-empty-state" id="blog-empty-state" style="display: none;">
+        <span class="blog-empty-icon">🔍</span>
+        <h3 class="bebas">No se encontraron artículos</h3>
+        <p class="roboto-regular">Intenta con otro término de búsqueda o selecciona otra categoría.</p>
+        <button id="blog-reset-filters-btn" class="blog-reset-btn">Restablecer filtros</button>
+      </div>
+
+      <!-- Paginación -->
+      <div class="blog-pagination" id="blog-pagination" style="display: none;">
+        <button id="blog-page-prev" class="blog-page-btn" aria-label="Página anterior">
+          ← Anteriores
+        </button>
+        <span id="blog-page-info" class="blog-page-info">Página 1 de 1</span>
+        <button id="blog-page-next" class="blog-page-btn" aria-label="Página siguiente">
+          Siguientes →
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+  <footer class="blog-footer">
+    <div class="blog-footer-container">
+      <div class="blog-footer-brand">
+        <img src="./logo_general.png" alt="El General Legacy" class="blog-footer-logo" />
+        <p class="blog-footer-tagline lusitana accent">El Legado de "El General"</p>
+      </div>
+
+      <nav class="blog-footer-nav" aria-label="Navegación del pie">
+        <a href="./index.html">Inicio</a>
+        <a href="./discografia.html">Discografía</a>
+        <a href="./index.html#sobre-general">Sobre El General</a>
+        <a href="./index.html#galeria">Galería</a>
+        <a href="./index.html#historia-scroll-wrapper">Historia</a>
+        <a href="./index.html#anecdotas">Tu Historia</a>
+        <a href="./biografia.html">Para el Lector</a>
+      </nav>
+
+      <p class="blog-footer-copy">
+        © 2026 El General Legacy. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/blog.js"></script>
+</body>
+
+</html>

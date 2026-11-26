@@ -4,6 +4,9 @@
  */
 
 import './style.css';
+import './cuartel.css';
+import './cuartel.js';
+import './geolocalizacion.js';
 import { Carousel } from './carousel.js';
 import './transicion1.js';
 import './sobre.js';
@@ -11,10 +14,12 @@ import './galeria.js';
 import './transicion2.js';
 import './historia.js';
 import './redes.js';
-
-
-
-
+import './contact.js';
+import './side-panels.js';
+import './votaciones.js';
+import './anecdotas.js';
+import './blog-section.js';
+import './avatar.js';
 
 
 /* ─────────────────────────────────────────────

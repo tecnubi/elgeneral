@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" id="meta-description"
+    content="Escucha la canción oficial, lee su letra completa, mira sus videos y descubre los datos de interés de este tema de El General." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" id="og-title" content="Canción | El General Legacy" />
+  <meta property="og:description" id="og-description"
+    content="Letra oficial, reproductor de audio, videos e historia del tema en El General Legacy." />
+  <meta property="og:type" content="music.song" />
+  <title id="page-title">Canción | El General Legacy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lusitana:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <link rel="stylesheet" href="./src/discografia.css" />
+</head>
+
+<body class="discografia-body">
+
+  <!-- ═══════════════════════════════════════════
+         HEADER DE PÁGINA DE CANCIÓN
+    ═══════════════════════════════════════════ -->
+  <header class="disc-header" id="site-header">
+    <div class="disc-header-left">
+      <button class="disc-menu-trigger" id="hamburger-btn" aria-label="Abrir menú">
+        <span class="disc-menu-bars">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+
+      <div class="official-badge desktop-only">
+        <img src="./oficial.svg" alt="Sitio oficial" class="badge-icon" />
+        <span class="badge-text">Sitio Web Oficial | <em class="lusitana accent">El General</em></span>
+      </div>
+    </div>
+
+    <div class="disc-header-center">
+      <a href="./index.html" class="logo-link" aria-label="El General Legacy — Inicio">
+        <img src="./logo_general.png" alt="El General Legacy" class="disc-header-logo" />
+      </a>
+    </div>
+
+    <div class="disc-header-right">
+      <a href="./discografia.html" class="disc-volver-btn" id="cancion-volver-btn">
+        <span>⟵</span>
+        <span>Volver</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+         DRAWER (MENÚ LATERAL)
+    ═══════════════════════════════════════════ -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" aria-label="Cerrar menú">✕</button>
+
+    <div class="drawer-logo">
+      <img src="./logo_general.png" alt="El General Legacy" />
+    </div>
+
+    <div class="drawer-badge">
+      <img src="./oficial.svg" alt="Sitio oficial" />
+      <span>Sitio Web Oficial | <em class="lusitana accent">El General</em></span>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="./index.html" class="drawer-link">Inicio</a></li>
+        <li><a href="./discografia.html" class="drawer-link">Discografía</a></li>
+        <li><a href="./blog.html" class="drawer-link">Blog y Noticias</a></li>
+        <li><a href="./index.html#sobre-general" class="drawer-link">Sobre "El General"</a></li>
+        <li><a href="./index.html#galeria" class="drawer-link">Galería</a></li>
+        <li><a href="./index.html#historia-scroll-wrapper" class="drawer-link">Historia</a></li>
+        <li><a href="./index.html#anecdotas" class="drawer-link">Tu Historia</a></li>
+        <li><a href="./biografia.html" class="drawer-link">Para el Lector</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+         MIGAS DE PAN (BREADCRUMBS)
+    ═══════════════════════════════════════════ -->
+  <nav class="disc-breadcrumbs-bar" aria-label="Migas de pan">
+    <div class="disc-breadcrumbs-inner">
+      <a href="./index.html">Inicio</a>
+      <span class="disc-bc-sep">/</span>
+      <a href="./discografia.html">Discografía</a>
+      <span class="disc-bc-sep">/</span>
+      <a href="./discografia.html" id="bc-cancion-disco">Disco</a>
+      <span class="disc-bc-sep">/</span>
+      <span class="disc-bc-current" id="bc-cancion-title">Cargando canción...</span>
+    </div>
+  </nav>
+
+  <!-- ═══════════════════════════════════════════
+         CONTENIDO PRINCIPAL DE LA CANCIÓN
+    ═══════════════════════════════════════════ -->
+  <main class="disc-main-container" id="cancion-main-container">
+    <!-- Renderizado dinámico por src/cancion.js -->
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+  <footer class="blog-footer">
+    <div class="blog-footer-container">
+      <div class="blog-footer-brand">
+        <img src="./logo_general.png" alt="El General Legacy" class="blog-footer-logo" />
+        <p class="blog-footer-tagline lusitana accent">El Legado de "El General"</p>
+      </div>
+
+      <nav class="blog-footer-nav" aria-label="Navegación del pie">
+        <a href="./index.html">Inicio</a>
+        <a href="./discografia.html">Discografía</a>
+        <a href="./blog.html">Blog y Noticias</a>
+        <a href="./index.html#sobre-general">Sobre El General</a>
+        <a href="./index.html#galeria">Galería</a>
+        <a href="./biografia.html">Para el Lector</a>
+      </nav>
+
+      <p class="blog-footer-copy">
+        © 2026 El General Legacy. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/cancion.js"></script>
+</body>
+
+</html>
+

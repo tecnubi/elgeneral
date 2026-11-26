@@ -1,0 +1,1142 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   CUARTEL MUSICAL DE EL GENERAL — SECCIÓN HOME INTERACTIVA
+   Base de diseño: 1920px (ancho) × 855px (alto)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@font-face {
+  font-family: 'MistralCuartel';
+  src: url('../cuartel/fuentes/mistral.woff2') format('woff2'),
+       url('../cuartel/fuentes/mistral.woff') format('woff'),
+       url('../cuartel/fuentes/mistral.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ─── CONTENEDOR PRINCIPAL DE LA SECCIÓN ────────────────────────────────── */
+.cuartel-home {
+  position: relative;
+  width: 100%;
+  margin-top: var(--header-height);
+  background-color: #000000; /* Capa 1: Fondo negro */
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* ─── PRELOADER DE LA ESCENA (Keyframes sincronizados 4.5s) ─────────────── */
+.cuartel-preloader {
+  position: absolute;
+  inset: 0;
+  z-index: 500;
+  background: radial-gradient(circle at 50% 44%, #1c150e 0%, #0a0806 54%, #000000 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.cuartel-preloader.is-loaded {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cuartel-preloader__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  max-width: 280px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Emblema original con el logo y anillo giratorio */
+.cuartel-preloader__emblem {
+  position: relative;
+  width: 96px;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 4px;
+}
+
+.cuartel-preloader__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(229, 166, 111, 0.16);
+  border-top-color: #f2c479;
+  border-right-color: #e5a66f;
+  animation: cuartelPreloaderSpin 1.15s linear infinite;
+}
+
+.cuartel-preloader__logo {
+  width: 68px;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 10px rgba(242, 196, 121, 0.25));
+  animation: cuartelLogoPulse 2s ease-in-out infinite;
+}
+
+@keyframes cuartelPreloaderSpin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes cuartelLogoPulse {
+  0%, 100% { transform: scale(0.97); opacity: 0.88; }
+  50% { transform: scale(1.03); opacity: 1; }
+}
+
+/* Escenario central con perspectiva y profundidad */
+.cuartel-preloader__stage {
+  position: relative;
+  width: clamp(220px, 34vw, 320px);
+  height: clamp(190px, 28vw, 260px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  perspective: 800px;
+}
+
+/* Texto grande de fondo: 1990 -> 2026 */
+.cuartel-preloader__year {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.85);
+  z-index: 1;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(104px, 17vw, 195px);
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: rgba(242, 196, 121, 0.12);
+  -webkit-text-stroke: 1.5px rgba(242, 196, 121, 0.24);
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  transition: color 0.45s ease, -webkit-text-stroke 0.45s ease, text-shadow 0.45s ease;
+}
+
+.cuartel-preloader.is-animating .cuartel-preloader__year {
+  animation: cuartelYearTimeline 6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.cuartel-preloader__year.is-year-2026 {
+  color: rgba(255, 225, 173, 0.24);
+  -webkit-text-stroke: 1.5px rgba(255, 225, 173, 0.52);
+  text-shadow:
+    0 0 28px rgba(242, 196, 121, 0.4),
+    0 0 60px rgba(229, 166, 111, 0.24);
+}
+
+/* Halo radial de profundidad e iluminación */
+.cuartel-preloader__glow {
+  position: absolute;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+  z-index: 2;
+  background: radial-gradient(
+    circle,
+    rgba(255, 225, 173, 0.44) 0%,
+    rgba(242, 196, 121, 0.18) 42%,
+    rgba(229, 166, 111, 0) 72%
+  );
+  filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cuartel-preloader.is-animating .cuartel-preloader__glow {
+  animation: cuartelGlowTimeline 6s ease-in-out forwards;
+}
+
+/* Actores SVG: Ojo y Sombrero */
+.cuartel-preloader__svg {
+  position: absolute;
+  width: clamp(135px, 20vw, 195px);
+  height: auto;
+  z-index: 3;
+  transform-origin: center center;
+  will-change: transform, opacity, filter;
+  pointer-events: none;
+  user-select: none;
+  opacity: 0;
+}
+
+.cuartel-preloader.is-animating .cuartel-preloader__svg--ojo {
+  animation: cuartelOjoTimeline 6s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+.cuartel-preloader.is-animating .cuartel-preloader__svg--sombrero {
+  animation: cuartelSombreroTimeline 6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+/* Zona inferior: textos y barra de progreso */
+.cuartel-preloader__footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 280px;
+  z-index: 4;
+}
+
+.cuartel-preloader__title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  background: linear-gradient(135deg, #e5a66f 0%, #f2c479 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.cuartel-preloader__subtitle {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  color: rgba(229, 229, 229, 0.65);
+  letter-spacing: 0.04em;
+}
+
+.cuartel-preloader__bar-track {
+  width: 100%;
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-top: 2px;
+}
+
+.cuartel-preloader__bar-fill {
+  width: 0%;
+  height: 100%;
+  background: linear-gradient(90deg, #e5a66f 0%, #f2c479 100%);
+  border-radius: 999px;
+  box-shadow: 0 0 10px rgba(242, 196, 121, 0.6);
+  transition: width 0.08s linear;
+}
+
+.cuartel-preloader__percent {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: #c49576;
+}
+
+.cuartel-home.is-loading .cuartel-scene,
+.cuartel-home.is-playing-intro .cuartel-scene {
+  opacity: 0;
+  transform: scale(1.015);
+}
+
+/* Durante los últimos 3s del video intro, la escena debajo se revela suavemente */
+.cuartel-home.is-playing-intro.is-revealing-scene .cuartel-scene {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 2.6s ease-out, transform 3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cuartel-home.is-loading .cuartel-drag-hint,
+.cuartel-home.is-playing-intro .cuartel-drag-hint {
+  opacity: 0 !important;
+  pointer-events: none;
+}
+
+/* Ocultar el botón y el widget del Avatar Guía mientras corre la precarga o el video intro */
+body.cuartel-intro-active #btn-avatar,
+body.cuartel-intro-active #avatar-guide {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+}
+
+.cuartel-scene {
+  transition: opacity 0.65s ease, transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ─── VIDEO DE INTRO (/cuartel/intro.webm) ──────────────────────────────── */
+.cuartel-intro {
+  position: absolute;
+  inset: 0;
+  z-index: 400;
+  background-color: #000000;
+  overflow: hidden;
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.65s cubic-bezier(0.4, 0, 0.2, 1),
+              visibility 0.65s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Desvanecimiento progresivo durante los últimos 3 segundos del video */
+.cuartel-intro.is-fading-out {
+  opacity: 0;
+  transition: opacity 3s ease-in-out;
+}
+
+.cuartel-intro.is-fading-out .cuartel-intro__controls {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.cuartel-intro.is-finished {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.cuartel-intro__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+}
+
+/* Contenedor con leve transparencia oscura encima del video */
+.cuartel-intro__overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.28);
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: clamp(18px, 3vw, 36px);
+  z-index: 2;
+}
+
+.cuartel-intro__controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.cuartel-intro__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(12, 12, 12, 0.72);
+  border: 1px solid rgba(242, 196, 121, 0.5);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #f2c479;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.55);
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+}
+
+.cuartel-intro__btn:hover,
+.cuartel-intro__btn:focus-visible {
+  background: rgba(242, 196, 121, 0.92);
+  color: #0c0c0c;
+  border-color: #f2c479;
+  transform: translateY(-2px);
+}
+
+.cuartel-intro__icon {
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+}
+
+.cuartel-intro__icon--unmuted {
+  display: none;
+}
+
+.cuartel-intro__btn--sound.is-unmuted .cuartel-intro__icon--muted {
+  display: none;
+}
+
+.cuartel-intro__btn--sound.is-unmuted .cuartel-intro__icon--unmuted {
+  display: block;
+}
+
+/* ─── KEYFRAMES SINCRONIZADOS DE 6.0s ───────────────────────────────────── */
+
+/* 1. Ojo (Pasado): Emerge desde atrás (0-1.3s) -> Parpadea (1.6-2.4s) -> Desaparece (2.5-3.4s) */
+@keyframes cuartelOjoTimeline {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scaleX(0.22) scaleY(0.22);
+    filter: blur(12px) drop-shadow(0 0 0 rgba(242, 196, 121, 0));
+  }
+  20% {
+    opacity: 1;
+    transform: translateY(0px) scaleX(1) scaleY(1);
+    filter: blur(0px) drop-shadow(0 0 14px rgba(242, 196, 121, 0.38));
+  }
+  27% {
+    opacity: 1;
+    transform: translateY(0px) scaleX(1) scaleY(1);
+    filter: blur(0px) drop-shadow(0 0 16px rgba(242, 196, 121, 0.45));
+  }
+  /* Parpadeo natural y pausado */
+  31% {
+    opacity: 0.92;
+    transform: translateY(0px) scaleX(1.04) scaleY(0.06);
+    filter: blur(0.5px) drop-shadow(0 0 8px rgba(242, 196, 121, 0.25));
+  }
+  35.5% {
+    opacity: 1;
+    transform: translateY(0px) scaleX(1) scaleY(1);
+    filter: blur(0px) drop-shadow(0 0 22px rgba(255, 225, 173, 0.68));
+  }
+  41% {
+    opacity: 1;
+    transform: translateY(0px) scaleX(1.02) scaleY(1.02);
+    filter: blur(0px) drop-shadow(0 0 24px rgba(255, 225, 173, 0.72));
+  }
+  /* Se disuelve hacia el fondo dando paso al sombrero */
+  55% {
+    opacity: 0;
+    transform: translateY(-6px) scaleX(0.55) scaleY(0.55);
+    filter: blur(10px) drop-shadow(0 0 0 rgba(242, 196, 121, 0));
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-6px) scaleX(0.55) scaleY(0.55);
+    filter: blur(10px) drop-shadow(0 0 0 rgba(242, 196, 121, 0));
+  }
+}
+
+/* 2. Sombrero (Actualidad): Emerge desde lejos (2.8s-4.0s) -> Se ilumina en 2026 (4.0s-6.0s) */
+@keyframes cuartelSombreroTimeline {
+  0%, 46% {
+    opacity: 0;
+    transform: translateY(16px) scaleX(0.18) scaleY(0.18);
+    filter: blur(14px) drop-shadow(0 0 0 rgba(255, 225, 173, 0));
+  }
+  66% {
+    opacity: 1;
+    transform: translateY(0px) scaleX(1) scaleY(1);
+    filter: blur(0px) drop-shadow(0 0 14px rgba(242, 196, 121, 0.5));
+  }
+  76% {
+    opacity: 1;
+    transform: translateY(-2px) scaleX(1.07) scaleY(1.07);
+    filter: blur(0px)
+            drop-shadow(0 0 12px rgba(255, 225, 173, 0.95))
+            drop-shadow(0 0 28px rgba(242, 196, 121, 0.82))
+            drop-shadow(0 0 50px rgba(229, 166, 111, 0.62));
+  }
+  90% {
+    opacity: 1;
+    transform: translateY(0px) scaleX(1.04) scaleY(1.04);
+    filter: blur(0px)
+            drop-shadow(0 0 10px rgba(255, 225, 173, 0.88))
+            drop-shadow(0 0 24px rgba(242, 196, 121, 0.72))
+            drop-shadow(0 0 42px rgba(229, 166, 111, 0.52));
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0px) scaleX(1.05) scaleY(1.05);
+    filter: blur(0px)
+            drop-shadow(0 0 12px rgba(255, 225, 173, 0.92))
+            drop-shadow(0 0 26px rgba(242, 196, 121, 0.78))
+            drop-shadow(0 0 46px rgba(229, 166, 111, 0.58));
+  }
+}
+
+/* 3. Halo de luz detrás de los SVGs */
+@keyframes cuartelGlowTimeline {
+  0% {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  20%, 40% {
+    opacity: 0.45;
+    transform: scale(0.92);
+  }
+  52% {
+    opacity: 0.15;
+    transform: scale(0.65);
+  }
+  66% {
+    opacity: 0.65;
+    transform: scale(1.04);
+  }
+  76% {
+    opacity: 1;
+    transform: scale(1.34);
+  }
+  100% {
+    opacity: 0.9;
+    transform: scale(1.24);
+  }
+}
+
+/* 4. Año de fondo (1990 -> 2026) */
+@keyframes cuartelYearTimeline {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.82);
+  }
+  15%, 38% {
+    opacity: 0.88;
+    transform: translate(-50%, -50%) scale(0.95);
+  }
+  66% {
+    opacity: 0.96;
+    transform: translate(-50%, -50%) scale(1.02);
+  }
+  76% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.04);
+  }
+}
+
+/* Viewport deslizable (activo en pantallas verticales) */
+.cuartel-viewport {
+  position: relative;
+  width: 100%;
+  overflow-x: hidden;
+  overflow-y: hidden;
+  background-color: #000000;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cuartel-viewport::-webkit-scrollbar {
+  display: none;
+}
+
+/* Escena proporcional 1920 × 855 */
+.cuartel-scene {
+  --scene-w: 100vw;
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1920 / 855;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+/* ─── ELEMENTOS / CAPAS DE LA ESCENA ────────────────────────────────────── */
+.cuartel-layer,
+.cuartel-item {
+  position: absolute;
+  display: block;
+}
+
+/* Los objetos decorativos (sin link) no interceptan el puntero */
+.cuartel-layer--static,
+.cuartel-item--static {
+  pointer-events: none;
+}
+
+.cuartel-picture {
+  display: block;
+  width: 100%;
+}
+
+.cuartel-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: filter 0.3s ease, transform 0.3s ease;
+}
+
+/* ─── CAPAS BASE: PISO Y PAREDES ────────────────────────────────────────── */
+/* Capa 2: Piso (z-index: 10) */
+.cuartel-piso {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 10;
+}
+
+/* Capa 3: Paredes en perspectiva (z-index: 20) */
+.cuartel-paredes {
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  z-index: 20;
+}
+
+/* ─── TÍTULO PRINCIPAL (Capa 20 — z-index: 200) ─────────────────────────── */
+.cuartel-title {
+  position: absolute;
+  top: 2.1%;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  text-align: center;
+  pointer-events: none;
+  white-space: nowrap;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1;
+}
+
+.cuartel-title__line1,
+.cuartel-title__line2 {
+  font-family: 'MistralCuartel', cursive;
+  font-weight: normal;
+  /* Degradado inclinado de arriba a abajo a la derecha: #e5a66f -> #f2c479 */
+  background: linear-gradient(135deg, #e5a66f 0%, #f2c479 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.75));
+  display: block;
+  padding: 0 0.15em;
+}
+
+.cuartel-title__line1 {
+  font-size: calc(var(--scene-w) * 0.0235);
+  margin-bottom: calc(var(--scene-w) * 0.002);
+}
+
+.cuartel-title__line2 {
+  font-size: calc(var(--scene-w) * 0.062);
+  line-height: 0.95;
+}
+
+/* ─── OBJETOS INTERACTIVOS Y HOVERS ─────────────────────────────────────── */
+.cuartel-item--interactive {
+  cursor: pointer;
+  text-decoration: none;
+  outline: none;
+}
+
+/* Resplandor #ffe1ad al 75% de opacidad con difuminado de 5px */
+.cuartel-item--interactive:hover .cuartel-img,
+.cuartel-item--interactive:focus-visible .cuartel-img,
+.cuartel-item--interactive.is-active .cuartel-img {
+  filter: drop-shadow(0 0 5px rgba(255, 225, 173, 0.75))
+          drop-shadow(0 0 8px rgba(255, 225, 173, 0.45));
+}
+
+/* Texto superior de cada objeto interactivo */
+.cuartel-label {
+  position: absolute;
+  font-family: 'Bebas Neue', sans-serif;
+  color: #c49576;
+  font-size: calc(var(--scene-w) * 0.024);
+  line-height: 0.98;
+  letter-spacing: 0.03em;
+  text-align: center;
+  white-space: nowrap;
+  text-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.95),
+    0 0 12px rgba(0, 0, 0, 0.85);
+  opacity: 0.3; /* 30% cuando no tiene hover */
+  transition: opacity 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+  pointer-events: auto;
+  z-index: 2;
+}
+
+.cuartel-item--interactive:hover .cuartel-label,
+.cuartel-item--interactive:focus-visible .cuartel-label,
+.cuartel-item--interactive.is-active .cuartel-label {
+  opacity: 1;
+  text-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.95),
+    0 0 10px rgba(255, 225, 173, 0.35);
+}
+
+/* ─── POSICIONES Y PROFUNDIDADES (Porcentajes sobre 1920 × 855) ─────────── */
+
+/* LADO IZQUIERDO */
+/* Capa 4: Cartelera — width: 268px, left: 420px, bottom: 395px, z-index: 40 */
+.cuartel-cartelera {
+  width: 13.9583%;
+  left: 21.875%;
+  bottom: 46.1988%;
+  z-index: 40;
+}
+.cuartel-cartelera .cuartel-label {
+  bottom: 100.5%;
+  left: 63%;
+  transform: translateX(-50%);
+}
+
+/* Capa 9: Mueble 1 — width: 422px, left: 102px, bottom: 18px, z-index: 90 */
+.cuartel-mueble1 {
+  width: 21.9792%;
+  left: 5.3125%;
+  bottom: 2.1053%;
+  z-index: 90;
+}
+
+/* Capa 13: Baúl — width: 234px, left: 230px, bottom: 60px, z-index: 130 */
+.cuartel-baul {
+  width: 12.1875%;
+  left: 11.9792%;
+  bottom: 7.0175%;
+  z-index: 130;
+}
+.cuartel-baul .cuartel-label {
+  left: 90%;
+  bottom: -24%;
+  transform: translateX(-50%);
+  line-height: 1.02;
+}
+
+/* Capa 14: Tocadisco — width: 265px, left: 166px, bottom: 291px, z-index: 140 */
+.cuartel-tocadisco {
+  width: 13.8021%;
+  left: 8.6458%;
+  bottom: 34.0351%;
+  z-index: 140;
+}
+.cuartel-tocadisco .cuartel-label {
+  bottom: 101.5%;
+  left: 42%;
+  transform: translateX(-50%);
+}
+
+/* Capa 15: Lámpara — width: 116px, left: 13px, bottom: 23px, z-index: 150 */
+.cuartel-lampara {
+  width: 6.0417%;
+  left: 0.6771%;
+  bottom: 2.6901%;
+  z-index: 150;
+}
+
+/* CENTRO */
+/* Capa 7: Escritorio — width: 410px, centro, bottom: 120px, z-index: 70 */
+.cuartel-escritorio {
+  width: 21.3542%;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 14.0351%;
+  z-index: 70;
+}
+
+/* Capa 16: Silla izquierda — width: 150px, del centro -70px a la izq, bottom: 30px, z-index: 160 */
+.cuartel-silla-izq {
+  width: 7.8125%;
+  right: calc(50% + 2.8646%);
+  bottom: 3.5088%;
+  z-index: 160;
+}
+
+/* Capa 17: Silla derecha (volteada) — width: 150px, del centro +70px a la der, bottom: 30px, z-index: 170 */
+.cuartel-silla-der {
+  width: 7.8125%;
+  left: calc(50% + 2.8646%);
+  bottom: 3.5088%;
+  z-index: 170;
+}
+.cuartel-silla-der .cuartel-img {
+  transform: scaleX(-1);
+}
+
+/* LADO DERECHO */
+/* Capa 5: Estante — width: 258px, bottom: 170px, right: 545px, z-index: 50 */
+.cuartel-estante {
+  width: 13.4375%;
+  right: 28.3854%;
+  bottom: 19.883%;
+  z-index: 50;
+}
+.cuartel-estante .cuartel-label {
+  bottom: 92%;
+  left: 43%;
+  transform: translateX(-50%);
+}
+
+/* Capa 6: Fotos — width: 360px, bottom: 427px, right: 120px, z-index: 60 */
+.cuartel-fotos {
+  width: 18.75%;
+  right: 6.25%;
+  bottom: 49.9415%;
+  z-index: 60;
+}
+.cuartel-fotos .cuartel-label {
+  bottom: 96.5%;
+  left: 48%;
+  transform: translateX(-50%);
+}
+
+/* Capa 8: Mueble 2 — width: 602px, right: 0px, bottom: 0px, z-index: 80 */
+.cuartel-mueble2 {
+  width: 31.3542%;
+  right: 0%;
+  bottom: 0%;
+  z-index: 80;
+}
+
+/* Capa 10: Trofeos — width: 219px, bottom: 327px, right: 367px, z-index: 100 */
+.cuartel-trofeos {
+  width: 11.4063%;
+  right: 19.1146%;
+  bottom: 38.2456%;
+  z-index: 100;
+}
+.cuartel-trofeos .cuartel-label {
+  bottom: 102%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* Capa 11: Radio — width: 178px, bottom: 285px, right: 226px, z-index: 110 */
+.cuartel-radio {
+  width: 9.2708%;
+  right: 11.7708%;
+  bottom: 33.3333%;
+  z-index: 110;
+}
+
+/* Capa 12: Teléfono — width: 172px, bottom: 249px, right: 74px, z-index: 120 */
+.cuartel-telefono {
+  width: 8.9583%;
+  right: 3.8542%;
+  bottom: 29.1228%;
+  z-index: 120;
+}
+.cuartel-telefono .cuartel-label {
+  bottom: 106%;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* ─── INDICADOR DE DESLIZAMIENTO (Pantallas verticales) ─────────────────── */
+.cuartel-drag-hint {
+  display: none;
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 250;
+  background: rgba(12, 12, 12, 0.82);
+  border: 1px solid rgba(242, 196, 121, 0.45);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: #f2c479;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  align-items: center;
+  gap: 10px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+  white-space: nowrap;
+}
+
+.cuartel-drag-hint.is-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(10px);
+}
+
+.cuartel-drag-hint__arrow {
+  display: inline-block;
+  font-size: 16px;
+  line-height: 1;
+  animation: cuartelArrowPulse 1.6s ease-in-out infinite;
+}
+
+.cuartel-drag-hint__arrow--left {
+  animation-name: cuartelArrowLeft;
+}
+
+.cuartel-drag-hint__arrow--right {
+  animation-name: cuartelArrowRight;
+}
+
+.cuartel-drag-hint__icon {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  animation: cuartelHandSway 1.8s ease-in-out infinite;
+}
+
+@keyframes cuartelHandSway {
+  0%, 100% { transform: translateX(-4px); }
+  50% { transform: translateX(4px); }
+}
+
+@keyframes cuartelArrowLeft {
+  0%, 100% { transform: translateX(0); opacity: 0.55; }
+  50% { transform: translateX(-4px); opacity: 1; }
+}
+
+@keyframes cuartelArrowRight {
+  0%, 100% { transform: translateX(0); opacity: 0.55; }
+  50% { transform: translateX(4px); opacity: 1; }
+}
+
+/* ─── REGLAS RESPONSIVE: HORIZONTAL VS VERTICAL ─────────────────────────── */
+
+/* Pantallas horizontales: 100% del ancho con la proporción de la escena */
+@media (orientation: landscape) {
+  .cuartel-viewport {
+    width: 100%;
+    overflow-x: hidden;
+  }
+
+  .cuartel-scene {
+    --scene-w: 100vw;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1920 / 855;
+  }
+}
+
+/* Pantallas verticales: 100% del alto menos el alto del header, deslizable a los lados */
+@media (orientation: portrait) {
+  .cuartel-viewport {
+    width: 100%;
+    height: calc(100dvh - var(--header-height));
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    cursor: grab;
+    touch-action: pan-x pan-y;
+  }
+
+  .cuartel-viewport.is-dragging {
+    cursor: grabbing;
+  }
+
+  .cuartel-viewport.is-dragging .cuartel-item--interactive {
+    pointer-events: none;
+  }
+
+  .cuartel-scene {
+    --scene-w: calc((100dvh - var(--header-height)) * 1920 / 855);
+    height: 100%;
+    width: var(--scene-w);
+    min-width: 100%;
+    aspect-ratio: 1920 / 855;
+  }
+
+  .cuartel-drag-hint {
+    display: inline-flex;
+  }
+}
+
+/* Ajuste de header relativo en móvil (≤ 768px) */
+@media (max-width: 768px) {
+  .cuartel-home {
+    margin-top: 0;
+  }
+}
+
+/* ─── POPUP CENTRAL DE OBJETOS INTERACTIVOS ─────────────────────────────── */
+.cuartel-popup-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 350;
+  background: radial-gradient(circle at 50% 48%, rgba(14, 10, 6, 0.72) 0%, rgba(0, 0, 0, 0.86) 100%);
+  backdrop-filter: blur(7px);
+  -webkit-backdrop-filter: blur(7px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              visibility 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cuartel-popup-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.cuartel-popup {
+  position: relative;
+  width: 100%;
+  max-width: 430px;
+  background: linear-gradient(165deg, #16110b 0%, #090705 100%);
+  border: 1.5px solid rgba(242, 196, 121, 0.62);
+  border-radius: 22px;
+  padding: 32px 28px 26px;
+  text-align: center;
+  box-shadow:
+    0 20px 55px rgba(0, 0, 0, 0.85),
+    0 0 28px rgba(242, 196, 121, 0.22),
+    inset 0 1px 0 rgba(255, 225, 173, 0.22);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform: translateY(16px) scale(0.94);
+  transition: transform 0.36s cubic-bezier(0.34, 1.26, 0.64, 1);
+}
+
+.cuartel-popup-overlay.is-open .cuartel-popup {
+  transform: translateY(0) scale(1);
+}
+
+.cuartel-popup__icon-wrap {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(242, 196, 121, 0.18) 0%, rgba(229, 166, 111, 0.04) 72%);
+  border: 1px solid rgba(242, 196, 121, 0.38);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 16px;
+  box-shadow: 0 0 22px rgba(242, 196, 121, 0.2);
+}
+
+.cuartel-popup__icon {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(255, 189, 92, 0.45));
+}
+
+.cuartel-popup__title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(28px, 3vw, 36px);
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  margin: 0 0 10px;
+  background: linear-gradient(135deg, #ffe1ad 0%, #f2c479 50%, #e5a66f 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.cuartel-popup__desc {
+  font-family: 'Roboto', sans-serif;
+  font-size: clamp(14px, 1.1vw, 15.5px);
+  line-height: 1.55;
+  color: rgba(240, 234, 224, 0.88);
+  margin: 0 0 24px;
+  max-width: 36ch;
+}
+
+.cuartel-popup__actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  width: 100%;
+}
+
+.cuartel-popup__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border-radius: 999px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.22s ease, border-color 0.22s ease, color 0.22s ease;
+}
+
+/* Botón Cancelar (Esc) */
+.cuartel-popup__btn--cancel {
+  flex: 1;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(242, 196, 121, 0.32);
+  color: rgba(235, 225, 210, 0.85);
+}
+
+.cuartel-popup__btn--cancel:hover,
+.cuartel-popup__btn--cancel:focus-visible {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: rgba(242, 196, 121, 0.65);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.cuartel-popup__kbd {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 5px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.2;
+  color: #f2c479;
+  background: rgba(242, 196, 121, 0.14);
+  border: 1px solid rgba(242, 196, 121, 0.35);
+}
+
+/* Botón "Ir" en dorado */
+.cuartel-popup__btn--go {
+  flex: 1.15;
+  background: linear-gradient(135deg, #f7d794 0%, #f2c479 48%, #d9934c 100%);
+  border: 1px solid #ffe1ad;
+  color: #120d07;
+  box-shadow:
+    0 6px 20px rgba(242, 196, 121, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.45);
+}
+
+.cuartel-popup__btn--go:hover,
+.cuartel-popup__btn--go:focus-visible {
+  background: linear-gradient(135deg, #ffe6b0 0%, #f7cf88 50%, #e5a66f 100%);
+  box-shadow:
+    0 8px 26px rgba(242, 196, 121, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.65);
+  transform: translateY(-2px);
+}
+
+.cuartel-popup__go-arrow {
+  transition: transform 0.22s ease;
+}
+
+.cuartel-popup__btn--go:hover .cuartel-popup__go-arrow {
+  transform: translateX(3px);
+}
+
+@media (max-width: 600px), (orientation: portrait) {
+  .cuartel-popup-overlay {
+    align-items: center;
+    padding: 16px 16px 120px; /* Deja espacio inferior para el Avatar Guía */
+  }
+
+  .cuartel-popup {
+    max-width: 350px;
+    padding: 24px 20px 20px;
+  }
+
+  .cuartel-popup__icon-wrap {
+    width: 64px;
+    height: 64px;
+    margin-bottom: 12px;
+  }
+
+  .cuartel-popup__icon {
+    width: 38px;
+    height: 38px;
+  }
+}
+
+

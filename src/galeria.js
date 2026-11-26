@@ -11,18 +11,18 @@
  */
 
 /* ── Referencias DOM ─────────────────────────── */
-const seccion       = document.getElementById('galeria');
-const track         = document.getElementById('galeria-track');
-const wrapper       = document.getElementById('galeria-track-wrapper');
-const leftText      = document.getElementById('galeria-left-text');
-const gltLines      = leftText ? [...leftText.querySelectorAll('.glt-line')] : [];
-const skipBtn       = document.getElementById('galeria-skip-btn');
-const lightbox      = document.getElementById('galeria-lightbox');
+const seccion = document.getElementById('galeria');
+const track = document.getElementById('galeria-track');
+const wrapper = document.getElementById('galeria-track-wrapper');
+const leftText = document.getElementById('galeria-left-text');
+const gltLines = leftText ? [...leftText.querySelectorAll('.glt-line')] : [];
+const skipBtn = document.getElementById('galeria-skip-btn');
+const lightbox = document.getElementById('galeria-lightbox');
 const lightboxClose = document.getElementById('lightbox-close');
-const lightboxImg   = document.getElementById('lightbox-img');
-const lightboxNom   = document.getElementById('lightbox-nombre');
-const lightboxTit   = document.getElementById('lightbox-titulo');
-const lightboxDer   = document.getElementById('lightbox-derechos');
+const lightboxImg = document.getElementById('lightbox-img');
+const lightboxNom = document.getElementById('lightbox-nombre');
+const lightboxTit = document.getElementById('lightbox-titulo');
+const lightboxDer = document.getElementById('lightbox-derechos');
 
 if (!seccion || !track || !wrapper) {
   console.warn('[galeria] Elementos no encontrados.');
@@ -37,7 +37,7 @@ async function init() {
   /* 1. Cargar galeria.json */
   let items = [];
   try {
-    const resp = await fetch('/galeria.json');
+    const resp = await fetch('./galeria.json');
     items = await resp.json();
   } catch (e) {
     console.error('[galeria] Error cargando galeria.json', e);
@@ -51,7 +51,7 @@ async function init() {
     card.dataset.idx = idx;
     card.innerHTML = `
       <img
-        src="/galeria/${item.archivo}"
+        src="./galeria/${item.archivo}"
         alt="${item.titulo}"
         loading="lazy"
       />
@@ -177,7 +177,7 @@ function animateLeftText(progress) {
 
   // Se eliminó la dependencia de progress para la entrada del texto
   // El texto ya no entra al inicio del progress, solo sale al final.
-  
+
   // Desaparece gradualmente cuando el carrusel llega al 80%
   const fadeOutStart = 0.80;
   if (progress >= fadeOutStart) {
@@ -232,7 +232,7 @@ function updateElevation() {
     }
 
     if (cardRect.right > wrapperRight - ELEVATION_THRESHOLD_PX &&
-        cardRect.left  < wrapperRight) {
+      cardRect.left < wrapperRight) {
       newElevated = card;
     }
   }
@@ -256,8 +256,8 @@ function updateElevation() {
 ════════════════════════════════════════════ */
 function openLightbox(item, card) {
   if (!lightbox) return;
-  lightboxImg.src   = `/galeria/${item.archivo}`;
-  lightboxImg.alt   = item.titulo;
+  lightboxImg.src = `./galeria/${item.archivo}`;
+  lightboxImg.alt = item.titulo;
   lightboxNom.textContent = item.nombre;
   lightboxTit.textContent = item.titulo;
   lightboxDer.textContent = item.derechos;

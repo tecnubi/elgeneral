@@ -1,0 +1,263 @@
+/* ═══════════════════════════════════════════════════════
+   SIDE PANELS — Al Lector & Nuevo Tema
+   Agrega este bloque al final de style.css
+   ═══════════════════════════════════════════════════════ */
+
+/* ── Variables locales ─────────────────────────────── */
+:root {
+  --panel-bg:       #0c0c0c;
+  --panel-border:   #727272;
+  --panel-accent:   #f3bb33;
+  --panel-radius:   20px;
+  --panel-speed:    0.45s;
+  --panel-ease:     cubic-bezier(0.4, 0, 0.2, 1);
+  --panel-width:    288px;   /* 240 × 1.2 = +20% */
+  --btn-size:       56px;
+}
+
+/* ════════════════════════════════════════════════════
+   BOTONES LATERALES (fixed)
+════════════════════════════════════════════════════ */
+.side-btn {
+  position: fixed;
+  top: calc(50% - 40px);       /* centrado −40 px hacia arriba */
+  transform: translateY(-50%);
+  z-index: 1100;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  width: var(--btn-size);
+  padding: 14px 8px;
+
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  cursor: pointer;
+  transition: background var(--panel-speed) var(--panel-ease),
+              opacity   var(--panel-speed) var(--panel-ease);
+}
+
+.side-btn:hover {
+  background: #1a1a1a;
+}
+
+/* Bordes redondeados solo en el lado interior */
+.side-btn--left {
+  left: 0;
+  border-radius: 0 var(--panel-radius) var(--panel-radius) 0;
+  border-left: none;
+}
+
+.side-btn--right {
+  right: 0;
+  border-radius: var(--panel-radius) 0 0 var(--panel-radius);
+  border-right: none;
+}
+
+/* Ícono — color dorado #f3bb33 */
+.side-btn__icon {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
+  filter: invert(75%) sepia(60%) saturate(600%) hue-rotate(5deg) brightness(105%);
+}
+
+/* Etiqueta oculta — removida visualmente, accesibilidad por aria-label */
+.side-btn__label {
+  display: none;
+}
+
+/* Oculta el botón cuando su panel está abierto */
+.side-btn--left.panel-open,
+.side-btn--right.panel-open {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ── Pantallas verticales / móvil — botones más pequeños ── */
+@media (max-width: 600px), (orientation: portrait) {
+  .side-btn {
+    width: 38px;
+    padding: 10px 6px;
+  }
+  .side-btn__icon {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+
+/* ════════════════════════════════════════════════════
+   PANELES DESLIZANTES
+════════════════════════════════════════════════════ */
+.side-panel {
+  position: fixed;
+  top: calc(50% - 40px);       /* mismo offset que el botón */
+  transform: translateY(-50%);
+  z-index: 1099;
+
+  width: var(--panel-width);        /* +20% ancho */
+  max-height: calc(88vh * 1.2);     /* +20% alto  */
+  overflow-y: auto;
+
+  background: var(--panel-bg);
+  border: 1px solid var(--panel-border);
+  padding: 28px 18px 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+
+  transition: transform var(--panel-speed) var(--panel-ease),
+              opacity   var(--panel-speed) var(--panel-ease);
+}
+
+/* Panel izquierdo */
+.side-panel--left {
+  left: 0;
+  border-radius: 0 var(--panel-radius) var(--panel-radius) 0;
+  border-left: none;
+  transform: translateX(calc(-100% - 2px)) translateY(-50%);
+}
+
+.side-panel--left.is-open {
+  transform: translateX(0) translateY(-50%);
+}
+
+/* Panel derecho */
+.side-panel--right {
+  right: 0;
+  border-radius: var(--panel-radius) 0 0 var(--panel-radius);
+  border-right: none;
+  transform: translateX(calc(100% + 2px)) translateY(-50%);
+}
+
+.side-panel--right.is-open {
+  transform: translateX(0) translateY(-50%);
+}
+
+/* ── Botón cerrar ───────────────────────────────── */
+.side-panel__close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #999;
+  font-size: 16px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 2px 4px;
+}
+
+.side-panel__close:hover {
+  color: #fff;
+}
+
+/* ── Imagen principal (panel izquierdo) ─────────── */
+.side-panel__img {
+  width: 100%;
+  max-width: 200px;
+  border-radius: 10px;
+  object-fit: contain;
+  display: block;
+  margin: 0 auto;
+}
+
+/* ── Imagen wrap (panel derecho) ────────────────── */
+.side-panel__img-wrap {
+  position: relative;
+  width: 100%;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* object-fit: contain → imagen completa sin recorte */
+.side-panel__img--cover {
+  width: 100%;
+  max-width: 100%;
+  height: 220px;
+  object-fit: contain;
+  background: #0c0c0c;
+  border-radius: 12px;
+  display: block;
+}
+
+/* Overlay semitransparente sobre la imagen del panel derecho */
+.side-panel__overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: rgba(12, 12, 12, 0.80);
+  border-radius: 0 0 12px 12px;
+  padding: 10px 12px 12px;
+  text-align: center;
+  backdrop-filter: blur(2px);
+}
+
+/* ── Tipografía ─────────────────────────────────── */
+.side-panel__title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  color: #fff;
+  text-align: center;
+  letter-spacing: 0.04em;
+  line-height: 1.1;
+}
+
+.side-panel__subtitle {
+  font-family: 'Roboto', sans-serif;
+  font-style: italic;
+  font-size: 14px;
+  color: var(--panel-accent);
+  text-align: center;
+  margin-top: 2px;
+}
+
+/* ── CTA / Botones ──────────────────────────────── */
+.side-panel__cta {
+  display: inline-block;
+  background: var(--panel-accent);
+  color: #0c0c0c;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+  padding: 9px 18px;
+  border-radius: 6px;
+  border: 1.5px solid #fff;
+  text-decoration: none;
+  cursor: pointer;
+  transition: filter 0.2s;
+  white-space: nowrap;
+}
+
+.side-panel__cta:hover {
+  filter: brightness(1.1);
+}
+
+/* Dos botones lado a lado */
+.side-panel__actions {
+  display: flex;
+  gap: 8px;
+  width: 100%;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.side-panel__actions .side-panel__cta {
+  flex: 1;
+  min-width: 90px;
+  font-size: 12px;
+  padding: 9px 10px;
+}
+
+/* ── Scrollbar discreta ─────────────────────────── */
+.side-panel::-webkit-scrollbar { width: 4px; }
+.side-panel::-webkit-scrollbar-track { background: transparent; }
+.side-panel::-webkit-scrollbar-thumb { background: #333; border-radius: 4px; }

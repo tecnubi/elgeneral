@@ -1,0 +1,1678 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Sitio web oficial de El General (Edgardo Franco), pionero del reggae latino. Descubre el legado musical de uno de los artistas más icónicos de los años 90." />
+  <meta name="keywords" content="El General, Edgardo Franco, reggae latino, música latina, legado musical" />
+  <meta property="og:title" content="El General Legacy — Sitio Web Oficial" />
+  <meta property="og:description" content="Pionero del reggae latino. El legado musical de Edgardo Franco." />
+  <meta property="og:type" content="website" />
+  <title>El General Legacy — Sitio Web Oficial | Edgardo Franco</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lusitana:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "El General",
+    "alternateName": ["Edgardo Franco"],
+    "url": "https://elgenerallegacy.com",
+    "logo": "https://elgenerallegacy.com/logo_general.png",
+    "image": "https://elgenerallegacy.com/images/el_general_oficial.jpg",
+    "description": "El General es considerado uno de los pioneros del reggae en español y una de las figuras más influyentes en la música latina urbana.",
+    "genre": [
+      "Reggae en Español",
+      "Dancehall",
+      "Reggae",
+      "Reggaeton"
+    ],
+    "foundingLocation": {
+      "@type": "Place",
+      "name": "Panamá"
+    },
+    "sameAs": [
+      "https://www.instagram.com/elgeneraloficial/",
+      "https://www.facebook.com/people/El-GeneralOficial/61578988854262/",
+      "https://www.youtube.com/@elgeneral-oficial",
+      "https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK?si=fKoeZmQQRQaDQcN7Z5jDfg",
+      "https://www.tiktok.com/@el_general.oficial",
+      "https://music.apple.com/us/artist/el-general/332027",
+      "https://www.amazon.com/music/player/artists/B000S2A10Y/el-general"
+    ]
+  }
+</script>
+
+  <!-- ════════════════════════════════════════════
+       ESTILOS EXCLUSIVOS CHALLENGE.HTML
+  ════════════════════════════════════════════ -->
+  <style>
+    /* ----- Variables Challenge ----- */
+    :root {
+      --ch-gold-1: #f8e193;
+      --ch-gold-2: #d7b055;
+      --ch-gold-3: #fbe8ae;
+      --ch-accent: #f3bb33;
+      --ch-dark-1: #31302f;
+      --ch-dark-2: #020202;
+      --ch-box-bg: rgba(12, 12, 12, 0.45);
+    }
+
+    /* ─── Botón Challenge (reutilizable) ─── */
+    .btn-challenge {
+      display: inline-block;
+      background: var(--ch-accent);
+      color: #0c0c0c;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 0.05em;
+      padding: 14px 36px;
+      border: 2px solid white;
+      border-radius: 6px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 0 10px rgba(243, 187, 51, 0.5);
+      transition: box-shadow 0.3s ease, transform 0.2s ease;
+    }
+
+    @media (orientation:portrait) {
+      .btn-challenge {
+
+        font-size: 1.1rem;
+
+      }
+    }
+
+    .btn-challenge:hover {
+      box-shadow: 0 0 22px rgba(243, 187, 51, 0.85);
+      transform: translateY(-2px);
+    }
+
+    .btn-challenge--sm {
+      font-size: 0.82rem;
+      padding: 5px 12px;
+      margin-top: 8px;
+      display: block;
+      text-align: center;
+    }
+
+    .btn-challenge--lg {
+
+      padding: 18px 52px;
+    }
+
+    .accent-gold {
+      color: var(--ch-accent);
+    }
+
+    /* ─── Avatar Balón + Diálogo (Hero Section) ─── */
+    .challenge-avatar {
+      position: absolute;
+      bottom: 0;
+      right: 100px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+      text-decoration: none;
+      z-index: 100;
+      cursor: pointer;
+    }
+
+    .avatar-dialogo {
+      position: relative;
+      width: 28vh;
+      min-height: 20vh;
+      background-image: linear-gradient(135deg, var(--ch-dark-1), var(--ch-dark-2)), linear-gradient(135deg, var(--ch-gold-1), var(--ch-gold-2), var(--ch-gold-3));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Flecha hacia abajo con borde dorado */
+    .avatar-dialogo::after {
+      content: '';
+      position: absolute;
+      bottom: -12px;
+      left: 50%;
+      transform: translateX(-50%) rotate(45deg);
+      width: 20px;
+      height: 20px;
+      background: #0e0e0e;
+      border-right: 2px solid var(--ch-gold-2);
+      border-bottom: 2px solid var(--ch-gold-2);
+      border-radius: 0 0 3px 0;
+    }
+
+    .dialogo-contenido {
+      position: relative;
+      width: 100%;
+      min-height: 80px;
+    }
+
+    .dialogo-item {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.5s ease;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.74rem;
+      color: #fbe8ae;
+      text-align: center;
+      line-height: 1.45;
+      padding: 2px;
+    }
+
+    .dialogo-item p {
+      margin: 0;
+    }
+
+    .dialogo-item.active {
+      opacity: 1;
+    }
+
+    .dialogo-hashtag {
+      color: var(--ch-accent);
+      font-weight: 700;
+      display: block;
+      margin-top: 5px;
+    }
+
+    .dialogo-sponsor-logo {
+      max-width: 60px;
+      margin: 0px auto 0;
+      display: block;
+    }
+
+    .avatar-balon {
+      width: 20vh;
+      height: 20vh;
+      flex-shrink: 0;
+    }
+
+    .avatar-balon .balon-img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      transition: transform 0.35s ease;
+    }
+
+    .challenge-avatar:hover .balon-img {
+      transform: rotate(18deg) scale(1.07);
+    }
+
+    /* ─── Wrapper del avatar (section-spacer convertido en contenedor) ─── */
+    .avatar-spacer {
+      position: relative;
+      overflow: visible;
+      /* permite que el avatar suba hacia el hero */
+      pointer-events: none;
+      height: 100px;
+    }
+
+    /* ─── Posición landscape: avatar en el borde inferior-derecho del hero ─── */
+    .avatar-spacer .challenge-avatar {
+      position: absolute;
+      /* Sube desde la parte superior del spacer para quedar en el borde del hero.
+         El avatar se muestra en el borde inferior del hero (bottom=0 del hero
+         equivale a top=0 del spacer). Subimos el avatar su propia altura aprox. */
+      bottom: auto;
+      top: calc(-30vh - 20px);
+      /* altura dialogo + gap; el balón queda en top:0 del spacer */
+      right: 100px;
+      left: auto;
+      transform: none;
+      pointer-events: auto;
+    }
+
+    @media (orientation:portrait) {
+
+      /* En portrait: el avatar se muestra donde estaba el hero-footer.
+         Se ancla desde top para que el borde superior del diálogo
+         quede donde comenzaba el hero-footer (≈55px desde el fondo del hero). */
+      .avatar-spacer .challenge-avatar {
+        top: calc(-55px);
+        /* el diálogo asoma 55px por encima del spacer */
+        bottom: auto;
+        right: 50%;
+        transform: translateX(50%);
+        /* Orden correcto: diálogo arriba, balón abajo (flex-direction: column por defecto) */
+      }
+
+      .avatar-dialogo {
+        width: 72vw;
+        min-height: 10vh;
+      }
+
+      .dialogo-item {
+        font-size: 0.68rem;
+      }
+
+      .avatar-balon {
+        width: 28vw;
+        height: 28vw;
+      }
+
+      /* Ocultar hero-footer en portrait (lo reemplaza el avatar) */
+      .hero-footer {
+        display: none !important;
+      }
+    }
+
+    /* ─── Banner Horizontal ─── */
+    .banner-challenge {
+      position: relative;
+      width: 100%;
+      overflow: hidden;
+      min-height: 340px;
+    }
+
+    @media (orientation: portrait) {
+      .banner-challenge {
+        aspect-ratio: 3 / 4;
+        min-height: auto;
+      }
+    }
+
+    .banner-bg-picture {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .banner-bg-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .banner-overlay {
+      position: absolute;
+
+      background: linear-gradient(to right, rgba(0, 0, 0, 0.65) 0%, rgba(0, 0, 0, 0.22) 55%, rgba(0, 0, 0, 0.5) 100%);
+    }
+
+    .banner-content {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 20px;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    @media (orientation: portrait) {
+      .banner-content {
+        height: 100%;
+        align-items: flex-start;
+        padding-top: 15%;
+      }
+    }
+
+    .banner-main {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .banner-titulo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(2.2rem, 5.5vw, 4.8rem);
+      color: #f3bb33;
+      -webkit-text-stroke: .3px rgba(255, 255, 255, .3);
+      text-shadow: 0 1px 12px rgba(0, 0, 0, 0.6);
+      line-height: 1.05;
+      margin: 0 0 18px;
+    }
+
+    @media (orientation: portrait) {
+      .banner-titulo {
+        font-size: clamp(3.2rem, 13vw, 5.5rem);
+        -webkit-text-stroke: .3px rgba(255, 255, 255, .3);
+      }
+
+      .banner-content {
+        padding: 40px 24px;
+        gap: 24px;
+      }
+    }
+
+    .banner-descripcion {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      color: white;
+      text-align: center;
+      margin: 0 0 28px;
+      line-height: 1.25;
+    }
+
+    .banner-descripcion p {
+      margin: 0;
+    }
+
+    .banner-desc-small {
+      font-size: 0.82rem;
+      margin-top: 6px !important;
+    }
+
+    .banner-accent {
+      color: #f3bb33;
+      font-weight: 700;
+    }
+
+    .banner-premio {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      position: absolute;
+      right: 100px;
+      top: 20px;
+    }
+
+    @media (orientation: portrait) {
+      .banner-premio {
+        display: none;
+        right: 20px;
+        top: 45%;
+        bottom: auto;
+      }
+    }
+
+    .boletos-img {
+      width: auto;
+      height: clamp(80px, 18vh, 180px);
+      object-fit: contain;
+      animation: float 3.2s ease-in-out infinite;
+      filter: drop-shadow(0 4px 18px rgba(243, 187, 51, 0.35));
+    }
+
+    @media (orientation: portrait) {
+      .boletos-img {
+        width: 25vw;
+        /* Aproximadamente 20-25% del ancho para buena legibilidad */
+        height: auto;
+      }
+
+      .premio-texto {
+        font-size: 0.75rem;
+      }
+    }
+
+    .premio-texto {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.85rem;
+      color: white;
+      text-align: center;
+      font-weight: 600;
+      line-height: 1.55;
+    }
+
+    @keyframes float {
+
+      0%,
+      100% {
+        transform: translateY(0px);
+      }
+
+      50% {
+        transform: translateY(-14px);
+      }
+    }
+
+    /* Animaciones scroll */
+    .banner-anim,
+    .ch-anim {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+
+    .banner-anim.visible,
+    .ch-anim.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ─── Sección Challenge ─── */
+    .challenge-section {
+      position: relative;
+      width: 100%;
+      padding: 64px 0 48px;
+      overflow: hidden;
+    }
+
+    .challenge-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 1;
+    }
+
+    .challenge-bg {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .challenge-bg picture {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .challenge-bg img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .challenge-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 36px;
+    }
+
+    /* Header Título */
+    .challenge-header {
+      position: relative;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+    }
+
+    .challenge-header-main {
+      text-align: center;
+    }
+
+    .challenge-subtitulo {
+      font-size: 1.15rem;
+      color: white;
+      letter-spacing: 0.12em;
+      margin: 0;
+    }
+
+    .challenge-titulo {
+      font-size: clamp(3rem, 7vw, 6rem);
+      margin: 0;
+      line-height: 1;
+    }
+
+    .challenge-viaje-logo {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      max-width: 110px;
+    }
+
+    @media (orientation: portrait) {
+      .challenge-viaje-logo {
+        position: absolute;
+        right: 0;
+        top: -10%;
+        transform: translateY(-50%);
+        max-width: 90px;
+      }
+    }
+
+    .challenge-viaje-logo img {
+      width: 100%;
+      object-fit: contain;
+    }
+
+    /* Box contenedor con borde dorado */
+    .challenge-box {
+      position: relative;
+      background: var(--ch-box-bg);
+      border-radius: 10px;
+      padding: 32px 28px;
+    }
+
+    .challenge-box::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 10px;
+      padding: 2px;
+      /* border width */
+      background: linear-gradient(135deg, var(--ch-gold-1), var(--ch-gold-2), var(--ch-gold-3));
+      -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+      -webkit-mask-composite: xor;
+      mask-composite: exclude;
+      pointer-events: none;
+    }
+
+    .challenge-box-titulo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.3rem, 2.8vw, 1.9rem);
+      color: white;
+      text-align: center;
+      margin: 0 0 22px;
+      letter-spacing: 0.04em;
+    }
+
+    /* Cards 4 pasos */
+    .cards-pasos {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+
+    @media (max-width: 1024px) {
+      .cards-pasos {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 680px) {
+      .cards-pasos {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card-paso {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 0;
+      background-image: linear-gradient(135deg, var(--ch-dark-1), var(--ch-dark-2)), linear-gradient(135deg, var(--ch-gold-1), var(--ch-gold-2), var(--ch-gold-3));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 24px 14px;
+      overflow: hidden;
+    }
+
+    .card-paso-icono {
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+      min-width: 90px;
+    }
+
+    .card-paso-icono img {
+      width: 100px;
+      height: 100px;
+      object-fit: contain;
+    }
+
+    .card-paso-titulo {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.05rem;
+      color: white;
+      margin: 10px 5px;
+      line-height: 1.2;
+      letter-spacing: 0.03em;
+    }
+
+    .card-paso-desc {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.74rem;
+      color: rgba(255, 255, 255, 0.88);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .challenge-upload-text {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.9);
+      text-align: center;
+      margin: 18px 0 0;
+    }
+
+    /* Normas & Criterios */
+    .normas-criterios-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 22px;
+    }
+
+    @media (max-width: 880px) {
+      .normas-criterios-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .normas-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 18px;
+      margin-top: 4px;
+    }
+
+    @media (max-width: 560px) {
+      .normas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .normas-lista {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .normas-lista li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.77rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.45;
+    }
+
+    .normas-lista li em {
+      font-style: italic;
+    }
+
+    .check-ico {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+      margin-top: 2px;
+      filter: drop-shadow(0 0 3px rgba(243, 187, 51, 0.5));
+    }
+
+    .criterios-cols {
+      display: flex;
+      justify-content: space-around;
+      gap: 16px;
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .criterio-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      text-align: center;
+    }
+
+    .criterio-icono {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 6px rgba(243, 187, 51, 0.4));
+    }
+
+    .criterio-texto {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.25rem;
+      color: white;
+      margin: 0;
+      line-height: 1.2;
+    }
+
+    .gran-final-titulo {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+      text-align: center;
+      margin: 0 0 14px;
+    }
+
+    .pasos-final {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .paso-final-item {
+      text-align: center;
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.77rem;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.4;
+      background-image: linear-gradient(135deg, var(--ch-dark-1), var(--ch-dark-2)), linear-gradient(135deg, var(--ch-gold-1), var(--ch-gold-2), var(--ch-gold-3));
+      background-origin: border-box;
+      background-clip: padding-box, border-box;
+      border: 1px solid transparent;
+      border-radius: 6px;
+      padding: 6px 10px;
+    }
+
+    .flecha-dorada {
+      color: var(--ch-accent);
+      font-size: 1.4rem;
+      font-weight: bold;
+      line-height: 1;
+    }
+
+    /* CTA Final */
+    .challenge-cta {
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      padding: 16px 0 48px;
+    }
+
+    .challenge-cta-titulo {
+      font-size: clamp(1.6rem, 3.5vw, 2.8rem);
+      margin: 0;
+      line-height: 1.1;
+    }
+
+    .challenge-cta-sub {
+      font-family: 'Roboto', sans-serif;
+      font-size: 1rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    /* ─── Ajustes Votaciones Header ─── */
+    .votaciones-header {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .votaciones-header-main {
+      text-align: center;
+    }
+
+    .votaciones-sponsor-box {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .sponsor-text {
+      font-family: 'Roboto', sans-serif;
+      font-size: 0.8rem;
+      color: rgba(255, 255, 255, 0.9);
+      margin: 0;
+    }
+
+    .sponsor-logo {
+      width: 100px;
+      object-fit: contain;
+    }
+
+    @media (orientation: portrait) {
+      .votaciones-header {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .votaciones-sponsor-box {
+        position: relative;
+        right: auto;
+        top: auto;
+        transform: none;
+        margin-top: 20px;
+      }
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+         HEADER
+    ═══════════════════════════════════════════ -->
+  <header class="site-header" id="site-header">
+    <div class="header-left">
+      <button class="hamburger-btn" id="hamburger-btn" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <div class="official-badge desktop-only">
+        <img src="./oficial.svg" alt="Sitio oficial" class="badge-icon" />
+        <span class="badge-text">Sitio Web Oficial | <em class="lusitana accent">El General</em></span>
+      </div>
+    </div>
+
+    <div class="header-center">
+      <a href="#" class="logo-link" aria-label="El General Legacy — Inicio">
+        <img src="./logo_general.png" alt="El General Legacy" class="logo-img" />
+      </a>
+    </div>
+
+    <div class="header-right">
+      <nav class="social-nav desktop-only" aria-label="Redes sociales">
+        <a href="https://www.youtube.com/@elgeneral-oficial" class="social-icon-btn" aria-label="YouTube"
+          id="social-youtube" target="_blank">
+          <img src="./youtube.svg" alt="YouTube" />
+        </a>
+        <a href="https://www.instagram.com/elgeneraloficial/" class="social-icon-btn" aria-label="Instagram"
+          id="social-instagram" target="_blank">
+          <img src="./instagram.svg" alt="Instagram" />
+        </a>
+        <a href="https://www.tiktok.com/@el_general.oficial" class="social-icon-btn" aria-label="TikTok"
+          id="social-tiktok" target="_blank">
+          <img src="./tiktok.svg" alt="TikTok" />
+        </a>
+        <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" class="social-icon-btn"
+          aria-label="Spotify" id="social-spotify" target="_blank">
+          <img src="./spotify.svg" alt="Spotify" />
+        </a>
+        <a href="https://music.apple.com/us/artist/el-general/332027" class="social-icon-btn" aria-label="Apple Music"
+          id="social-apple" target="_blank">
+          <img src="./apple.svg" alt="Apple Music" />
+        </a>
+      </nav>
+      <button class="subscribe-btn" id="subscribe-btn">Suscríbete</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+         DRAWER (MENÚ LATERAL)
+    ═══════════════════════════════════════════ -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" aria-label="Cerrar menú">✕</button>
+
+    <div class="drawer-logo">
+      <img src="./logo_general.png" alt="El General Legacy" />
+    </div>
+
+    <div class="drawer-badge">
+      <img src="./oficial.svg" alt="Sitio oficial" />
+      <span>Sitio Web Oficial | <em class="lusitana accent">El General</em></span>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="#hero-section" class="drawer-link">Inicio</a></li>
+        <li><a href="#sobre-general" class="drawer-link">Sobre "El General"</a></li>
+        <li><a href="#galeria" class="drawer-link">Galería</a></li>
+        <li><a href="#historia-scroll-wrapper" class="drawer-link">Historia</a></li>
+        <li><a href="#redes-scroll-wrapper" class="drawer-link">Redes</a></li>
+        <li><a href="#challenge" class="drawer-link">Challenge</a></li>
+        <li><a href="#votaciones" class="drawer-link">Votaciones</a></li>
+        <li><a href="./biografia.html" target="_blank" class="drawer-link">Para el Lector</a></li>
+        <li><a href="#comentarios" class="drawer-link">Comentarios</a></li>
+      </ul>
+    </nav>
+
+    <!-- Redes sociales en el drawer (mobile) -->
+    <nav class="drawer-social mobile-drawer-social" aria-label="Redes sociales">
+      <a href="https://www.youtube.com/@elgeneral-oficial" class="social-icon-btn" aria-label="YouTube"><img
+          src="./youtube.svg" alt="YouTube" /></a>
+      <a href="https://www.instagram.com/elgeneraloficial/" class="social-icon-btn" aria-label="Instagram"><img
+          src="./instagram.svg" alt="Instagram" /></a>
+      <a href="https://www.tiktok.com/@el_general.oficial" class="social-icon-btn" aria-label="TikTok"><img
+          src="./tiktok.svg" alt="TikTok" /></a>
+      <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" class="social-icon-btn"
+        aria-label="Spotify"><img src="./spotify.svg" alt="Spotify" /></a>
+      <a href="https://music.apple.com/us/artist/el-general/332027" class="social-icon-btn"
+        aria-label="Apple Music"><img src="./apple.svg" alt="Apple Music" /></a>
+    </nav>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+         HERO SECTION
+    ═══════════════════════════════════════════ -->
+  <main class="hero-section" id="hero-section">
+
+    <!-- TEXTOS SUPERPUESTOS (Capa 1) -->
+    <div class="hero-texts" id="hero-texts">
+      <div class="hero-text-top">
+        <span class="text-nuestra bebas">NUESTRA</span>
+        <span class="text-musica bebas accent">MÚSICA</span>
+      </div>
+      <div class="hero-text-bottom">
+        <span class="text-legado arkipelago">Legado</span>
+        <span class="text-latino arkipelago">Latino</span>
+      </div>
+    </div>
+
+    <!-- STACK DE CARDS (Capas 2–7) -->
+    <div class="cards-stack" id="cards-stack">
+      <div class="card" id="card-0" data-index="0" data-video="./01.mp4">
+        <video class="card-preview" muted playsinline preload="none">
+          <source src="./01.mp4" type="video/mp4" />
+        </video>
+        <img src="./01.png" alt="El General — Video 1" class="card-thumb" />
+        <button class="card-play-btn" aria-label="Reproducir video 1">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+            <polygon points="24,18 46,30 24,42" fill="white" />
+          </svg>
+        </button>
+      </div>
+      <div class="card" id="card-1" data-index="1" data-video="./02.mp4">
+        <video class="card-preview" muted playsinline preload="none">
+          <source src="./02.mp4" type="video/mp4" />
+        </video>
+        <img src="./02.png" alt="El General — Video 2" class="card-thumb" />
+        <button class="card-play-btn" aria-label="Reproducir video 2">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+            <polygon points="24,18 46,30 24,42" fill="white" />
+          </svg>
+        </button>
+      </div>
+      <div class="card" id="card-2" data-index="2" data-video="./03.mp4">
+        <video class="card-preview" muted playsinline preload="none">
+          <source src="./03.mp4" type="video/mp4" />
+        </video>
+        <img src="./03.png" alt="El General — Video 3" class="card-thumb" />
+        <button class="card-play-btn" aria-label="Reproducir video 3">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+            <polygon points="24,18 46,30 24,42" fill="white" />
+          </svg>
+        </button>
+      </div>
+      <div class="card" id="card-3" data-index="3" data-video="./04.mp4">
+        <video class="card-preview" muted playsinline preload="none">
+          <source src="./04.mp4" type="video/mp4" />
+        </video>
+        <img src="./04.png" alt="El General — Video 4" class="card-thumb" />
+        <button class="card-play-btn" aria-label="Reproducir video 4">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+            <polygon points="24,18 46,30 24,42" fill="white" />
+          </svg>
+        </button>
+      </div>
+      <div class="card" id="card-4" data-index="4" data-video="./05.mp4">
+        <video class="card-preview" muted playsinline preload="none">
+          <source src="./05.mp4" type="video/mp4" />
+        </video>
+        <img src="./05.png" alt="El General — Video 5" class="card-thumb" />
+        <button class="card-play-btn" aria-label="Reproducir video 5">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+            <polygon points="24,18 46,30 24,42" fill="white" />
+          </svg>
+        </button>
+      </div>
+      <div class="card" id="card-5" data-index="5" data-video="./06.mp4">
+        <video class="card-preview" muted playsinline preload="none">
+          <source src="./06.mp4" type="video/mp4" />
+        </video>
+        <img src="./06.png" alt="El General — Video 6" class="card-thumb" />
+        <button class="card-play-btn" aria-label="Reproducir video 6">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+            <polygon points="24,18 46,30 24,42" fill="white" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- FLECHAS DE NAVEGACIÓN -->
+    <button class="nav-arrow nav-arrow-left" id="nav-left" aria-label="Card anterior">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+        <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </button>
+    <button class="nav-arrow nav-arrow-right" id="nav-right" aria-label="Card siguiente">
+      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+          stroke-linejoin="round" />
+      </svg>
+    </button>
+
+    <!-- VIDEO PLAYER (Capa 0 - Fondo al activar Play) -->
+    <div class="video-overlay" id="video-overlay">
+      <video class="video-player" id="video-player" playsinline>
+        <source src="" type="video/mp4" />
+      </video>
+      <button class="video-close-btn" id="video-close-btn" aria-label="Cerrar video">✕</button>
+    </div>
+
+    <!-- FOOTER / BOTTOM BAR -->
+    <div class="hero-footer" id="hero-footer">
+      <img src="./huella.svg" alt="Huella" class="footer-huella" />
+      <p class="footer-text">Orgullosos de dejar una huella musical,<br>para las nuevas generaciones</p>
+    </div>
+
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+         AVATAR CHALLENGE — Balón + Diálogo en Loop
+         (Fuera del hero-section para evitar overflow:hidden)
+    ═══════════════════════════════════════════ -->
+  <div class="avatar-spacer" aria-hidden="false">
+    <a href="#challenge" class="challenge-avatar" id="challenge-avatar" aria-label="Participa en el Challenge">
+      <div class="avatar-dialogo" id="avatar-dialogo">
+        <div class="dialogo-contenido" id="dialogo-contenido">
+          <div class="dialogo-item" id="dialogo-0">
+            <p>El General te lleva al <em>"Viaje de tus sueños"</em> con este nuevo challenge.</p>
+            <span class="dialogo-hashtag">#VamosAGanarChallenge</span>
+          </div>
+          <div class="dialogo-item" id="dialogo-1">
+            <p>Sigue los pasos del challenge, comparte tus videos y podrás ser uno de los ganadores</p>
+          </div>
+          <div class="dialogo-item" id="dialogo-2">
+            <p>Podrás ganar un viaje todo pagado para ti y un acompañante en cualquier parte del mundo</p>
+          </div>
+          <div class="dialogo-item" id="dialogo-3">
+            <p>Ministerio de Cultura de Panamá</p>
+            <picture>
+              <source srcset="./challenge/logo-micultura.webp" type="image/webp" />
+              <img src="./challenge/logo-micultura.png" alt="Ministerio de Cultura de Panamá"
+                class="dialogo-sponsor-logo" />
+            </picture>
+          </div>
+        </div>
+      </div>
+      <div class="avatar-balon">
+        <picture>
+          <source srcset="./challenge/balon.webp" type="image/webp" />
+          <img src="./challenge/balon.png" alt="Balón Challenge" class="balon-img" />
+        </picture>
+      </div>
+    </a>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+         BANNER HORIZONTAL — VIAJE DE TUS SUEÑOS
+    ═══════════════════════════════════════════ -->
+  <div class="section-spacer" aria-hidden="true"></div>
+  <section class="banner-challenge" id="banner-challenge" aria-label="Banner Viaje de tus Sueños">
+    <picture class="banner-bg-picture">
+      <!-- Media query para móviles en vertical -->
+      <source media="(orientation: portrait)" srcset="./challenge/banner-vertical.webp" type="image/webp" />
+      <source media="(orientation: portrait)" srcset="./challenge/banner-vertical.jpg" type="image/jpeg" />
+      <!-- Por defecto en horizontal -->
+      <source media="(orientation: landscape)" srcset="./challenge/banner-horizontal.webp" type="image/webp" />
+      <img src="./challenge/banner-horizontal.jpg" alt="" class="banner-bg-img" aria-hidden="true" />
+    </picture>
+    <div class="banner-overlay"></div>
+    <div class="banner-content">
+      <div class="banner-main">
+        <h2 class="banner-titulo banner-anim" data-anim-delay="0">
+          ¡EL GENERAL TE LLEVA AL<br>VIAJE DE TUS SUEÑOS!
+        </h2>
+        <div class="banner-descripcion banner-anim" data-anim-delay="150">
+          <p>Participa en el <span class="banner-accent">#VamosAGanarChallenge</span> y gana<br>1 semana para 2 personas
+            en cualquier lugar del mundo</p>
+          <p class="banner-desc-small">#MenosALa<span class="banner-accent">Luna</span></p>
+        </div>
+        <a href="#challenge" class="btn-challenge banner-anim" id="btn-como-participar" data-anim-delay="280">¿CÓMO
+          PARTICIPAR?</a>
+      </div>
+      <div class="banner-premio banner-anim" data-anim-delay="80">
+        <picture>
+          <source srcset="./challenge/boletos.webp" type="image/webp" />
+          <img src="./challenge/boletos.png" alt="Pasaje de viaje" class="boletos-img" />
+        </picture>
+        <div class="premio-texto">
+          <p><span class="banner-accent">Primer Premio:</span><br>Viaje para 2<br><em>(1 semana)</em></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         SECCIÓN CHALLENGE — #VamosAGanarChallenge
+    ═══════════════════════════════════════════ -->
+
+  <section class="challenge-section" id="challenge" aria-label="Challenge Vamos a Ganar">
+
+    <!-- Fondo con imagen -->
+    <div class="challenge-bg" aria-hidden="true">
+      <picture>
+        <source srcset="./challenge/fondo-challenge.webp" type="image/webp" />
+        <img src="./challenge/fondo-challenge.png" alt="" />
+      </picture>
+    </div>
+
+    <div class="challenge-inner">
+
+      <!-- ── 1. Área de Título ── -->
+      <div class="challenge-header ch-anim" data-anim-delay="0">
+        <div class="challenge-header-main">
+          <p class="challenge-subtitulo bebas">VAMOS A GANAR</p>
+          <h2 class="challenge-titulo lusitana gold-gradient-text">El Challenge</h2>
+        </div>
+        <div class="challenge-viaje-logo">
+          <picture>
+            <source srcset="./challenge/logo-micultura.webp" type="image/webp" />
+            <img src="./challenge/logo-micultura.png" alt="El Viaje de tus Sueños — Ministerio de Cultura de Panamá" />
+          </picture>
+        </div>
+      </div>
+
+      <!-- ── 2. Área de Explicación — 4 Pasos ── -->
+      <div class="challenge-box ch-anim" data-anim-delay="150">
+        <h3 class="challenge-box-titulo bebas">¡SÚMATE AL RETO, EN <span class="accent-gold">4 PASOS</span>!</h3>
+        <div class="cards-pasos">
+
+          <!-- Card 1 -->
+          <div class="card-paso ch-anim" data-anim-delay="250">
+            <div class="card-paso-icono">
+              <picture>
+                <source srcset="./challenge/icono1.webp" type="image/webp" />
+                <img src="./challenge/icono1.png" alt="Ícono paso 1" />
+              </picture>
+            </div>
+            <div class="card-paso-texto">
+              <p class="card-paso-titulo"><span class="accent-gold">PASO 1:</span> PREPARA<br>EL AUDIO</p>
+              <p class="card-paso-desc">Pon la canción oficial<br>"VamosAGanar"...<br>SEÑOOOREESSS</p>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="card-paso ch-anim" data-anim-delay="350">
+            <div class="card-paso-icono">
+              <picture>
+                <source srcset="./challenge/icono2.webp" type="image/webp" />
+                <img src="./challenge/icono2.png" alt="Ícono paso 2" />
+              </picture>
+            </div>
+            <div class="card-paso-texto">
+              <p class="card-paso-titulo"><span class="accent-gold">PASO 2:</span> ¡LANZA<br>EL GLOBO!</p>
+              <p class="card-paso-desc">Comienza cuando el<br>globo esté en el aire</p>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="card-paso ch-anim" data-anim-delay="450">
+            <div class="card-paso-icono">
+              <picture>
+                <source srcset="./challenge/icono3.webp" type="image/webp" />
+                <img src="./challenge/icono3.png" alt="Ícono paso 3" />
+              </picture>
+              <a href="#" class="btn-challenge btn-challenge--sm">5 TOQUES</a>
+            </div>
+            <div class="card-paso-texto">
+              <p class="card-paso-titulo"><span class="accent-gold">PASO 3:</span> ¡QUE<br>NO CAIGA!</p>
+              <p class="card-paso-desc">Pásalo a tu familia o has<br>toques individuales (min. 5 toques)<br>Prohibido
+                las manos</p>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="card-paso ch-anim" data-anim-delay="550">
+            <div class="card-paso-icono">
+              <picture>
+                <source srcset="./challenge/icono4.webp" type="image/webp" />
+                <img src="./challenge/icono4.png" alt="Ícono paso 4" />
+              </picture>
+              <a href="#" class="btn-challenge btn-challenge--sm">GOOOOOLL</a>
+            </div>
+            <div class="card-paso-texto">
+              <p class="card-paso-titulo"><span class="accent-gold">PASO 4:</span> ¡EL<br>CIERRE!</p>
+              <p class="card-paso-desc">Patea el globo a donde están grabando y<br>celebra un GOOOOLLLLLs</p>
+            </div>
+          </div>
+
+        </div><!-- /cards-pasos -->
+        <p class="challenge-upload-text ch-anim" data-anim-delay="650">Sube tu video a Tiktok, Instagram, Facebook o
+          Youtube</p>
+      </div><!-- /challenge-box pasos -->
+
+      <!-- ── 3. Normas y Criterios ── -->
+      <div class="normas-criterios-grid">
+
+        <!-- Normas -->
+        <div class="challenge-box normas-box ch-anim" data-anim-delay="100">
+          <h3 class="challenge-box-titulo bebas">NORMAS PARA PARTICIPAR</h3>
+          <div class="normas-grid">
+            <ul class="normas-lista">
+              <li>
+                <img src="./challenge/check.svg" alt="" class="check-ico" aria-hidden="true" />
+                <span>Seguirnos en Instagram, Tiktok, Facebook y Youtube</span>
+              </li>
+              <li>
+                <img src="./challenge/check.svg" alt="" class="check-ico" aria-hidden="true" />
+                <span>Usar el Audio Oficial <em>"Vamos a Ganar"</em></span>
+              </li>
+              <li>
+                <img src="./challenge/check.svg" alt="" class="check-ico" aria-hidden="true" />
+                <span>El contenido NO debe ser generado por IA</span>
+              </li>
+              <li>
+                <img src="./challenge/check.svg" alt="" class="check-ico" aria-hidden="true" />
+                <span>Agregar los hashtags oficiales <span class="accent-gold">#ElGeneral #VamosAGanar #Mundial2026
+                    #MiCultura #MinisterioDeCultura</span></span>
+              </li>
+            </ul>
+            <ul class="normas-lista">
+              <li>
+                <img src="./challenge/check.svg" alt="" class="check-ico" aria-hidden="true" />
+                <span>Etiquetar la cuenta Oficial de El General</span>
+              </li>
+              <li>
+                <img src="./challenge/check.svg" alt="" class="check-ico" aria-hidden="true" />
+                <span>Publicar el video en la plataforma de su preferencia</span>
+              </li>
+              <li>
+                <img src="./challenge/check.svg" alt="" class="check-ico" aria-hidden="true" />
+                <span>Agrega el tema <em>"Vamos a Ganar"</em> a tu Play List OPCIONAL <span class="accent-gold">Spotify
+                    · Youtube Music · Apple Music · Amazon Music · Deezer</span></span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Criterios -->
+        <div class="challenge-box criterios-box ch-anim" data-anim-delay="300">
+          <h3 class="challenge-box-titulo bebas">CRITERIOS DE SELECCIÓN</h3>
+          <div class="criterios-cols">
+            <div class="criterio-item">
+              <picture>
+                <source srcset="./challenge/icono5.webp" type="image/webp" />
+                <img src="./challenge/icono5.png" alt="Creatividad" class="criterio-icono" />
+              </picture>
+              <p class="criterio-texto bebas">CREATIVIDAD<br>Y ORIGINALIDAD</p>
+            </div>
+            <div class="criterio-item">
+              <picture>
+                <source srcset="./challenge/icono6.webp" type="image/webp" />
+                <img src="./challenge/icono6.png" alt="Impacto" class="criterio-icono" />
+              </picture>
+              <p class="criterio-texto bebas">IMPACTO<br>Y REACCIONES</p>
+            </div>
+          </div>
+          <p class="gran-final-titulo">Del Challenge a la Gran Final</p>
+          <div class="pasos-final">
+            <div class="paso-final-item">Participantes<br>VIDEOS</div>
+            <span class="flecha-dorada">→</span>
+            <div class="paso-final-item">Jurado<br>Seleccionador</div>
+            <span class="flecha-dorada">→</span>
+            <div class="paso-final-item">Votación<br>Pública</div>
+            <span class="flecha-dorada">→</span>
+            <div class="paso-final-item">Anuncio<br>Premios</div>
+          </div>
+        </div>
+
+      </div><!-- /normas-criterios-grid -->
+
+      <!-- ── 4. CTA Final ── -->
+      <div class="challenge-cta ch-anim" data-anim-delay="200">
+        <h2 class="challenge-cta-titulo bebas gold-gradient-text">¿ESTÁS LISTO/A PARA GANAR EL VIAJE DE TUS SUEÑOS?</h2>
+        <p class="challenge-cta-sub">Graba tu Video ahora y súmate al <span
+            class="accent-gold">#VamosaGanarChallenge</span></p>
+        <a href="#" class="btn-challenge btn-challenge--lg" id="btn-participar">¡PARTICIPAR AHORA!</a>
+      </div>
+
+    </div><!-- /challenge-inner -->
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+         VOTACIONES
+    ═══════════════════════════════════════════ -->
+  <section class="votaciones-section" id="votaciones" aria-label="Votaciones">
+
+    <!-- Fondo video fijo — sticky directo en la sección -->
+    <div class="votaciones-sticky-wrapper">
+      <video class="votaciones-video" autoplay muted loop playsinline preload="none">
+        <source src="/votaciones/votaciones.mp4" type="video/mp4" />
+      </video>
+      <div class="votaciones-overlay"></div>
+    </div>
+
+    <!-- Contenido que flota encima del video fijo -->
+    <div class="votaciones-content">
+
+      <!-- Header -->
+      <div class="votaciones-header">
+        <div class="votaciones-header-main">
+          <p class="votaciones-subtitulo bebas">ELIGE AL MEJOR</p>
+          <h2 class="votaciones-titulo lusitana gold-gradient-text">Votaciones</h2>
+        </div>
+        <div class="votaciones-sponsor-box">
+          <p class="sponsor-text">Patrocinado por:</p>
+          <picture>
+            <source srcset="./challenge/logo-micultura.webp" type="image/webp" />
+            <img src="./challenge/logo-micultura.png" alt="Ministerio de Cultura de Panamá" class="sponsor-logo" />
+          </picture>
+        </div>
+      </div>
+
+      <!-- Grid 2×2 / 1×4 -->
+      <div class="votaciones-grid" id="votaciones-grid">
+
+        <!-- Card 1 — TikTok -->
+        <article class="votacion-card" id="vcard-tiktok">
+          <div class="votacion-card__info">
+            <p class="votacion-card__titulo">GANADOR DE <span>TIKTOK</span></p>
+            <p class="votacion-card__meta">Nombre: <strong>Rey Ruiz</strong></p>
+            <p class="votacion-card__meta">Red Social: Tiktok</p>
+            <p class="votacion-card__desc">Compartido 2.6M de veces, le felicitamos</p>
+            <a href="./votaciones.html" target="_blank" class="votacion-card__btn" id="btn-ver-tiktok">IR A VOTAR</a>
+          </div>
+          <div class="votacion-card__marco-wrap">
+            <img class="votacion-card__foto" src="/votaciones/cuadro1.jpg" alt="Rey Ruiz" loading="lazy" />
+            <img class="votacion-card__marco" src="/votaciones/marco-tiktok.png" alt="" aria-hidden="true" />
+          </div>
+        </article>
+
+        <!-- Card 2 — Instagram -->
+        <article class="votacion-card" id="vcard-instagram">
+          <div class="votacion-card__info">
+            <p class="votacion-card__titulo">GANADOR DE <span>INSTAGRAM</span></p>
+            <p class="votacion-card__meta">Nombre: <strong>Pedro Martinez</strong></p>
+            <p class="votacion-card__meta">Red Social: Instagram</p>
+            <p class="votacion-card__desc">Más Likes, Comentarios y creatividad</p>
+            <a href="./votaciones.html" target="_blank" class="votacion-card__btn" id="btn-ver-instagram">IR A
+              VOTAR</a>
+          </div>
+          <div class="votacion-card__marco-wrap">
+            <img class="votacion-card__foto" src="/votaciones/cuadro2.jpg" alt="Pedro Martinez" loading="lazy" />
+            <img class="votacion-card__marco" src="/votaciones/marco-instagram.png" alt="" aria-hidden="true" />
+          </div>
+        </article>
+
+        <!-- Card 3 — Facebook -->
+        <article class="votacion-card" id="vcard-facebook">
+          <div class="votacion-card__info">
+            <p class="votacion-card__titulo">GANADOR DE <span>FACEBOOK</span></p>
+            <p class="votacion-card__meta">Nombre: <strong>Carlos Tejada</strong></p>
+            <p class="votacion-card__meta">Red Social: Facebook</p>
+            <p class="votacion-card__desc">Por mejor producción creativa y calidad</p>
+            <a href="./votaciones.html" target="_blank" class="votacion-card__btn" id="btn-ver-facebook">IR A VOTAR</a>
+          </div>
+          <div class="votacion-card__marco-wrap">
+            <img class="votacion-card__foto" src="/votaciones/cuadro3.jpg" alt="Carlos Tejada" loading="lazy" />
+            <img class="votacion-card__marco" src="/votaciones/marco-facebook.png" alt="" aria-hidden="true" />
+          </div>
+        </article>
+
+        <!-- Card 4 — YouTube -->
+        <article class="votacion-card" id="vcard-youtube">
+          <div class="votacion-card__info">
+            <p class="votacion-card__titulo">GANADOR DE <span>YOUTUBE</span></p>
+            <p class="votacion-card__meta">Nombre: <strong>Edgar López</strong></p>
+            <p class="votacion-card__meta">Red Social: Youtube</p>
+            <p class="votacion-card__desc">Short más visto en Youtube en el top de la semana</p>
+            <a href="./votaciones.html" target="_blank" class="votacion-card__btn" id="btn-ver-youtube">IR A VOTAR</a>
+          </div>
+          <div class="votacion-card__marco-wrap">
+            <img class="votacion-card__foto" src="/votaciones/cuadro4.jpg" alt="Edgar López" loading="lazy" />
+            <img class="votacion-card__marco" src="/votaciones/marco-youtube.png" alt="" aria-hidden="true" />
+          </div>
+        </article>
+
+      </div><!-- /votaciones-grid -->
+
+      <!-- Botón VOTAR global -->
+      <div class="votaciones-votar-wrap">
+        <a href="./votaciones.html" target="_blank" class="btn-votar-global" id="btn-votar-global">CENTRO DE
+          VOTACIÓN</a>
+      </div>
+
+    </div><!-- /votaciones-content -->
+
+    <!-- ═══════════════════════════════════════════
+         ESPACIADOR — VOTACIONES → SOBRE
+    ═══════════════════════════════════════════ -->
+    <div class="section-spacer" aria-hidden="true"></div>
+
+
+    <!-- Alert personalizado -->
+    <div id="customAlert" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  z-index:9999;
+  align-items:center;
+  justify-content:center;
+">
+      <div style="
+    background:#111;
+    border:1px solid #c9a84c;
+    border-radius:12px;
+    padding:36px 40px;
+    max-width:420px;
+    width:90%;
+    text-align:center;
+    box-shadow:0 0 40px rgba(201,168,76,0.3);
+  ">
+        <div id="alertIcon" style="font-size:48px;margin-bottom:12px;">✅</div>
+        <p id="alertTitle" style="color:#c9a84c;font-size:20px;font-weight:bold;margin:0 0 8px;"></p>
+        <p id="alertMessage" style="color:#eee;font-size:15px;margin:0 0 24px;line-height:1.5;"></p>
+        <button onclick="document.getElementById('customAlert').style.display='none'" style="
+      background:linear-gradient(135deg,#c9a84c,#f0d080);
+      color:#111;
+      border:none;
+      padding:10px 32px;
+      border-radius:6px;
+      font-weight:bold;
+      cursor:pointer;
+      font-size:15px;
+    ">Cerrar</button>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+    <footer class="main-footer">
+      <div class="footer-content">
+        <div class="footer-logo">
+          <img src="./logo_general.png" alt="El General Legacy" />
+        </div>
+        <div class="footer-links">
+          <a href="#hero-section">Inicio</a>
+          <a href="#sobre-general">Sobre el General</a>
+          <a href="#galeria">Galería</a>
+          <a href="#historia-scroll-wrapper">Historia</a>
+          <a href="#redes-scroll-wrapper">Redes Sociales</a>
+          <a href="#challenge">Challenge</a>
+          <a href="#votaciones">Votaciones</a>
+        </div>
+        <p class="footer-copyright roboto-small">
+          &copy; 2026 El General Legacy. Todos los derechos reservados.
+        </p>
+      </div>
+    </footer>
+
+
+    <div class="modal-overlay" id="subscribe-modal-overlay">
+      <div class="subscribe-modal" id="subscribe-modal" role="dialog" aria-modal="true"
+        aria-label="Suscríbete a El General">
+        <button class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
+        <div class="modal-logo">
+          <img src="./Logo.svg" alt="El General Legacy" />
+        </div>
+        <h2 class="modal-title">Únete al <span class="accent">Legado</span></h2>
+        <p class="modal-subtitle">Elige cómo quieres mantenerte conectado</p>
+
+        <div class="subscribe-options">
+          <div class="subscribe-option" id="option-email">
+            <div class="option-icon">✉</div>
+            <h3>Por Email</h3>
+            <p>Recibe noticias y contenido exclusivo en tu correo</p>
+            <div class="option-form" id="email-form">
+              <input type="email" placeholder="tu@email.com" class="subscribe-input" id="subscribe-email" />
+              <button class="subscribe-submit-btn" id="submit-email">Suscribirme</button>
+            </div>
+          </div>
+
+          <div class="subscribe-divider">ó</div>
+
+          <div class="subscribe-option" id="option-phone">
+            <div class="option-icon">📱</div>
+            <h3>Por WhatsApp / Telegram</h3>
+            <p>Únete a nuestros canales y grupos oficiales</p>
+            <div class="option-form" id="phone-form">
+              <input type="tel" placeholder="+1 (000) 000-0000" class="subscribe-input" id="subscribe-phone" />
+              <button class="subscribe-submit-btn" id="submit-phone">Unirme</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="popup" class="popup-overlay" role="dialog" aria-modal="true" aria-label="El General con América" hidden>
+      <div class="popup-box">
+        <button class="popup-close" id="popup-close" aria-label="Cerrar">✕</button>
+        <h2 class="popup-title roboto">EL GENERAL CON AMÉRICA</h2>
+        <p class="popup-subtitle lusitana accent" id="popup-subtitle">VAMOS</p>
+        <div class="popup-video-wrap">
+          <video id="popup-video" playsinline controls></video>
+        </div>
+        <div class="popup-actions">
+          <button class="popup-btn unmute-btn hidden" id="unmute-btn" aria-label="Activar sonido">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02z" />
+            </svg>
+            Activar sonido
+          </button>
+          <button class="popup-btn reload-btn" id="reload-btn" aria-label="Reproducir de nuevo">
+            Reproducir de nuevo
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+     PANEL IZQUIERDO — AL LECTOR
+     Pega este bloque justo antes de </body>
+═══════════════════════════════════════════ -->
+
+    <!-- ── Botón Notificación ─────────────────── -->
+    <button class="side-btn side-btn--left side-btn--notif" id="btn-notificacion" aria-label="Notificaciones">
+      <img src="./notificacion.svg" alt="Notificación" class="side-btn__icon" />
+      <span class="notif-tooltip roboto">Tiene 1 notificación</span>
+    </button>
+    <div class="notif-panel side-panel side-panel--left" id="panel-notificacion" aria-hidden="true">
+      <button class="side-panel__close" id="close-notificacion" aria-label="Cerrar panel Notificación">✕</button>
+      <p class="notif-text">Ver video de El General con la camiseta de tu país.</p>
+      <button class="side-panel__cta" id="btn-ver-notif" style="margin-top: 10px;">Ver</button>
+    </div>
+
+    <!-- ── Botón fijo izquierdo ─────────────────── -->
+    <button class="side-btn side-btn--left" id="btn-lector" aria-label="Abrir sección Al Lector">
+      <img src="./libro.svg" alt="Libro" class="side-btn__icon" />
+    </button>
+
+    <!-- ── Panel deslizante izquierdo ───────────── -->
+    <div class="side-panel side-panel--left" id="panel-lector" aria-hidden="true">
+      <button class="side-panel__close" id="close-lector" aria-label="Cerrar panel Al Lector">✕</button>
+      <img src="./libro.png" alt="Biografía El General" class="side-panel__img" />
+      <h2 class="side-panel__title bebas">DISPONIBLE AHORA</h2>
+      <p class="side-panel__subtitle roboto-italic accent">Biografía para lectores</p>
+      <a href="./biografia.html" target="_blank" class="side-panel__cta">Ver Biografía</a>
+    </div>
+
+
+    <!-- ═══════════════════════════════════════════
+     PANEL DERECHO — NUEVO TEMA
+     Pega este bloque justo antes de </body>
+═══════════════════════════════════════════ -->
+
+    <!-- ── Botón fijo derecho ────────────────────── -->
+    <button class="side-btn side-btn--right" id="btn-tema" aria-label="Abrir sección Nuevo Tema">
+      <img src="./tema.svg" alt="Música" class="side-btn__icon" />
+    </button>
+
+    <!-- ── Panel deslizante derecho ─────────────── -->
+    <div class="side-panel side-panel--right" id="panel-tema" aria-hidden="true">
+      <button class="side-panel__close" id="close-tema" aria-label="Cerrar panel Nuevo Tema">✕</button>
+      <div class="side-panel__img-wrap">
+        <img src="./a_ganar.png" alt="A Ganar — Nueva Canción" class="side-panel__img side-panel__img--cover" />
+        <div class="side-panel__overlay">
+          <h2 class="side-panel__title bebas">NUEVA CANCIÓN</h2>
+          <p class="side-panel__subtitle roboto-italic accent">Disponible</p>
+        </div>
+      </div>
+      <div class="side-panel__actions">
+        <a href="https://interceptmusic.lnk.to/ElGeneralVamosAGanar" target="_blank"
+          class="side-panel__cta">Escuchar</a>
+        <a href="https://www.youtube.com/watch?v=gInzfz5GNaY" target="_blank" class="side-panel__cta">Ver Video</a>
+      </div>
+    </div>
+
+
+
+    <!-- Challenge: Diálogos en loop + Animaciones de scroll -->
+    <script>
+      // ─── Rotación de Diálogos del Avatar ───
+      (function () {
+        var items = document.querySelectorAll('.dialogo-item');
+        if (!items.length) return;
+        var current = 0;
+        function showDialogo(idx) {
+          items.forEach(function (el, i) {
+            el.classList.toggle('active', i === idx);
+          });
+        }
+        showDialogo(0);
+        setInterval(function () {
+          current = (current + 1) % items.length;
+          showDialogo(current);
+        }, 4000);
+      })();
+
+      // ─── Animaciones de Scroll (Banner y Challenge) ───
+      (function () {
+        if (!('IntersectionObserver' in window)) {
+          document.querySelectorAll('.banner-anim, .ch-anim').forEach(function (el) {
+            el.classList.add('visible');
+          });
+          return;
+        }
+        var obs = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              var el = entry.target;
+              var delay = parseInt(el.dataset.animDelay || '0', 10);
+              setTimeout(function () { el.classList.add('visible'); }, delay);
+              obs.unobserve(el);
+            }
+          });
+        }, { threshold: 0.15 });
+        document.querySelectorAll('.banner-anim, .ch-anim').forEach(function (el) {
+          obs.observe(el);
+        });
+      })();
+    </script>
+
+    <script type="module" src="./src/main.js"></script>
+</body>
+
+</html>

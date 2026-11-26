@@ -1,0 +1,303 @@
+[
+  {
+    "id": "premios-ascap-2005",
+    "titulo": "Reconocimiento en los Premios ASCAP",
+    "categoria": "Fotografías",
+    "fecha": "2005",
+    "ubicacion": "Estados Unidos",
+    "imagenes": [
+      {
+        "nombre": "Premios ASCAP",
+        "url": [
+          "./galeria/ascap.jpg",
+          "./galeria/ascap.jpg"
+        ]
+      }
+    ],
+    "descripcion": "Fotografía histórica de Edgardo Franco (El General) durante la gala de los Premios ASCAP, donde fue homenajeado por su extraordinario aporte como pionero de la composición y difusión del reggae en español y la música urbana latina a nivel internacional.",
+    "autor": "Archivo Oficial El General",
+    "derechos": "Derechos Reservados — El General Legacy",
+    "etiquetas": [
+      "Premios",
+      "ASCAP",
+      "Reconocimiento",
+      "Legado"
+    ],
+    "likes_iniciales": 48,
+    "comentarios_iniciales": [
+      {
+        "id": "seed-1",
+        "autor": "Carlos Mendoza",
+        "fecha": "2026-09-14T18:30:00Z",
+        "mensaje": "Un orgullo panameño para el mundo entero. El verdadero padre del movimiento urbano en español."
+      }
+    ]
+  },
+  {
+    "id": "primer-concierto-atlapa-panama",
+    "titulo": "Primer Gran Concierto en el Centro de Convenciones Atlapa",
+    "categoria": "Fotografías",
+    "fecha": "1991",
+    "ubicacion": "Ciudad de Panamá, Panamá",
+    "imagenes": [
+      {
+        "nombre": "Concierto en Atlapa",
+        "url": [
+          "./galeria/atlapa.jpg",
+          "./galeria/atlapa.jpg"
+        ]
+      }
+    ],
+    "descripcion": "Registro fotográfico de una noche histórica en el Centro de Convenciones Atlapa en Panamá. Ante miles de seguidores eufóricos, El General consolidó en su propia tierra el fenómeno musical que ya estaba rompiendo récords en toda América Latina.",
+    "autor": "Fotografía de Época / Colección Privada",
+    "derechos": "Derechos Reservados — El General Legacy",
+    "etiquetas": [
+      "Panamá",
+      "Atlapa",
+      "Conciertos",
+      "Años90"
+    ],
+    "likes_iniciales": 64,
+    "comentarios_iniciales": [
+      {
+        "id": "seed-2",
+        "autor": "Marisol Batista",
+        "fecha": "2026-09-20T15:10:00Z",
+        "mensaje": "¡Yo estuve esa noche en Atlapa! La energía cuando sonó Muévelo fue inolvidable."
+      }
+    ]
+  },
+  {
+    "id": "vinilo-original-muevelo-con-el-general-1991",
+    "titulo": "Edición Original en Vinilo (LP) y Cinta Master — Muévelo con El General",
+    "categoria": "Discos y artículos de grabación",
+    "fecha": "1991",
+    "ubicacion": "Nueva York / Panamá",
+    "imagenes": [
+      {
+        "nombre": "Portada Frontal LP",
+        "url": [
+          "https://elgenerallegacy.com/discografia/albums/01muevelo1.webp",
+          "https://elgenerallegacy.com/discografia/albums/01muevelo1.jpg"
+        ]
+      },
+      {
+        "nombre": "Contraportada y Créditos LP",
+        "url": [
+          "https://elgenerallegacy.com/discografia/albums/01muevelo2.webp",
+          "https://elgenerallegacy.com/discografia/albums/01muevelo2.jpg"
+        ]
+      }
+    ],
+    "descripcion": "Pieza de colección del álbum debut 'Muévelo con El General' lanzado bajo el sello RCA en 1991. Producido junto a Michael F. Ellis y Denis D. Menace en Nueva York, este LP marcó el nacimiento comercial del dancehall y reggae en español en las listas internacionales de Billboard.",
+    "autor": "RCA Records / Archivo de Estudio",
+    "derechos": "Colección Oficial El General Legacy",
+    "etiquetas": [
+      "Vinilo",
+      "RCA",
+      "Estudio",
+      "Muevelo",
+      "1991"
+    ],
+    "likes_iniciales": 72,
+    "comentarios_iniciales": []
+  },
+  {
+    "id": "fiesta-en-broadway-nueva-york",
+    "titulo": "Presentación Especial en el Festival de Broadway",
+    "categoria": "Fotografías",
+    "fecha": "1992",
+    "ubicacion": "Nueva York, EE. UU.",
+    "imagenes": [
+      {
+        "nombre": "Broadway NYC",
+        "url": [
+          "./galeria/broadway.jpg",
+          "./galeria/broadway.jpg"
+        ]
+      }
+    ],
+    "descripcion": "El General durante su multitudinaria presentación en Broadway, Nueva York, ciudad clave donde grabó sus primeros éxitos junto a la comunidad caribeña y panameña residente en Brooklyn y Manhattan.",
+    "autor": "Archivo de Gira Internacional",
+    "derechos": "Derechos Reservados",
+    "etiquetas": [
+      "NuevaYork",
+      "Broadway",
+      "Conciertos",
+      "Años90"
+    ],
+    "likes_iniciales": 39,
+    "comentarios_iniciales": []
+  },
+  {
+    "id": "afiche-prensa-gira-europea-suiza",
+    "titulo": "Recorte de Prensa y Crónica de Gira Europea (Suiza)",
+    "categoria": "Prensa y posters",
+    "fecha": "1994",
+    "ubicacion": "Zúrich, Suiza",
+    "imagenes": [
+      {
+        "nombre": "El General en Suiza",
+        "url": [
+          "./galeria/suiza.jpg",
+          "./galeria/suiza.jpg"
+        ]
+      }
+    ],
+    "descripcion": " Cobertura internacional de la llegada de El General al continente europeo. Sus ritmos cruzaron el Atlántico llevando el reggae panameño a escenarios de Suiza, España, Italia y Alemania.",
+    "autor": "Archivo de Prensa Internacional",
+    "derechos": "Derechos Reservados — Hemeroteca Oficial",
+    "etiquetas": [
+      "Prensa",
+      "Europa",
+      "Suiza",
+      "GiraMundial"
+    ],
+    "likes_iniciales": 31,
+    "comentarios_iniciales": []
+  },
+  {
+    "id": "sencillo-12-pulgadas-te-ves-buena-1990",
+    "titulo": "Maxi-Single 12\" Gold Disc — Te Ves Buena / Pu Tun Tun",
+    "categoria": "Discos y artículos de grabación",
+    "fecha": "1990",
+    "ubicacion": "Nueva York, EE. UU.",
+    "imagenes": [
+      {
+        "nombre": "Vinilo Te Ves Buena",
+        "url": [
+          "https://elgenerallegacy.com/discografia/imagenes/tevesbuena.webp",
+          "https://elgenerallegacy.com/discografia/imagenes/tevesbuena.jpg"
+        ]
+      },
+      {
+        "nombre": "Vinilo Pu Tun Tun",
+        "url": [
+          "https://elgenerallegacy.com/discografia/imagenes/putuntun.webp",
+          "https://elgenerallegacy.com/discografia/imagenes/putuntun.jpg"
+        ]
+      }
+    ],
+    "descripcion": "Edición original en vinilo de 12 pulgadas prensada por el sello independiente Gold Disc en 1990 con la producción de Karl Miller. Estas copias se distribuían directamente en discotecas y emisoras latinas antes del salto a las grandes disqueras.",
+    "autor": "Gold Disc Records / Karl Miller",
+    "derechos": "Archivo Fonográfico El General Legacy",
+    "etiquetas": [
+      "Vinilo12",
+      "GoldDisc",
+      "Grabación",
+      "1990",
+      "Colección"
+    ],
+    "likes_iniciales": 55,
+    "comentarios_iniciales": []
+  },
+  {
+    "id": "poster-gira-centroamerica-guatemala",
+    "titulo": "Póster y Registro de la Primera Gira en Guatemala",
+    "categoria": "Prensa y posters",
+    "fecha": "1992",
+    "ubicacion": "Ciudad de Guatemala",
+    "imagenes": [
+      {
+        "nombre": "Gira Guatemala",
+        "url": [
+          "./galeria/guatemala.jpg",
+          "./galeria/guatemala.jpg"
+        ]
+      }
+    ],
+    "descripcion": "Material gráfico de la histórica visita de El General a Guatemala durante su primera gran gira centroamericana, donde fue recibido por multitudes en el aeropuerto y estadios llenos a capacidad.",
+    "autor": "Promotora Centroamericana / Archivo Oficial",
+    "derechos": "Derechos Reservados",
+    "etiquetas": [
+      "Poster",
+      "Guatemala",
+      "Gira",
+      "Centroamérica"
+    ],
+    "likes_iniciales": 42,
+    "comentarios_iniciales": []
+  },
+  {
+    "id": "indumentaria-mascara-de-dedos-iconica",
+    "titulo": "Gafas de Dedos y Accesorios Escénicos de Época",
+    "categoria": "Objetos y recuerdos",
+    "fecha": "1993",
+    "ubicacion": "Archivo Personal",
+    "imagenes": [
+      {
+        "nombre": "Máscara de dedos icónica",
+        "url": [
+          "./galeria/dedos.jpg",
+          "./galeria/dedos.jpg"
+        ]
+      }
+    ],
+    "descripcion": "Uno de los recuerdos más simpáticos e icónicos del vestuario irreverente de El General en sesiones fotográficas y programas de televisión de los años 90: las famosas gafas con forma de manos, símbolo de su carisma y cercanía con el público joven.",
+    "autor": "Colección Personal Edgardo Franco",
+    "derechos": "Derechos Reservados — El General Legacy",
+    "etiquetas": [
+      "Vestuario",
+      "Recuerdos",
+      "Icono",
+      "Años90"
+    ],
+    "likes_iniciales": 58,
+    "comentarios_iniciales": []
+  },
+  {
+    "id": "recuerdo-visita-oficial-peru",
+    "titulo": "Recuerdo de Gira Sudamericana — Visita a Perú",
+    "categoria": "Objetos y recuerdos",
+    "fecha": "1993",
+    "ubicacion": "Lima, Perú",
+    "imagenes": [
+      {
+        "nombre": "Visita a Perú",
+        "url": [
+          "./galeria/peru.jpg",
+          "./galeria/peru.jpg"
+        ]
+      }
+    ],
+    "descripcion": "Recuerdo conservado del paso de El General por el Perú durante el auge continental de 'El Poder de El General' y 'Caramelo'. En cada país visitado, Edgardo Franco compartía con las tradiciones locales y recibía obsequios de sus clubes de fans.",
+    "autor": "Archivo Personal de Viajes",
+    "derechos": "Derechos Reservados",
+    "etiquetas": [
+      "Perú",
+      "Sudamérica",
+      "Recuerdos",
+      "Fans"
+    ],
+    "likes_iniciales": 36,
+    "comentarios_iniciales": []
+  },
+  {
+    "id": "ensayo-con-la-banda-en-vivo",
+    "titulo": "Con la Banda Oficial en Vivo — Sesión de Escenario",
+    "categoria": "Fotografías",
+    "fecha": "1995",
+    "ubicacion": "Gira Internacional",
+    "imagenes": [
+      {
+        "nombre": "El General con su banda",
+        "url": [
+          "./galeria/concierto.jpg",
+          "./galeria/concierto.jpg"
+        ]
+      }
+    ],
+    "descripcion": "Fotografía de escenario junto a los músicos y coristas que acompañaron a El General en sus espectáculos en directo, fusionando la potencia de las pistas de dancehall con instrumentación latina en vivo.",
+    "autor": "Archivo Oficial El General",
+    "derechos": "Derechos Reservados",
+    "etiquetas": [
+      "Banda",
+      "EnVivo",
+      "Músicos",
+      "Escenario"
+    ],
+    "likes_iniciales": 44,
+    "comentarios_iniciales": []
+  }
+]
+

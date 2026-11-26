@@ -17,6 +17,38 @@
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lusitana:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="./src/style.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "MusicGroup",
+    "name": "El General",
+    "alternateName": ["Edgardo Franco"],
+    "url": "https://elgenerallegacy.com",
+    "logo": "https://elgenerallegacy.com/logo_general.png",
+    "image": "https://elgenerallegacy.com/images/el_general_oficial.jpg",
+    "description": "El General es considerado uno de los pioneros del reggae en español y una de las figuras más influyentes en la música latina urbana.",
+    "genre": [
+      "Reggae en Español",
+      "Dancehall",
+      "Reggae",
+      "Reggaeton"
+    ],
+    "foundingLocation": {
+      "@type": "Place",
+      "name": "Panamá"
+    },
+    "sameAs": [
+      "https://www.instagram.com/elgeneraloficial/",
+      "https://www.facebook.com/people/El-GeneralOficial/61578988854262/",
+      "https://www.youtube.com/@elgeneral-oficial",
+      "https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK?si=fKoeZmQQRQaDQcN7Z5jDfg",
+      "https://www.tiktok.com/@el_general.oficial",
+      "https://music.apple.com/us/artist/el-general/332027",
+      "https://www.amazon.com/music/player/artists/B000S2A10Y/el-general"
+    ]
+  }
+</script>
+
 </head>
 
 <body>
@@ -31,7 +63,7 @@
       </button>
       <div class="official-badge desktop-only">
         <img src="./oficial.svg" alt="Sitio oficial" class="badge-icon" />
-        <span class="badge-text">Sitio Web Oficial | <em class="arkipelago accent">El General</em></span>
+        <span class="badge-text">Cuartel Musical de | <em class="lusitana accent">El General</em></span>
       </div>
     </div>
 
@@ -43,19 +75,24 @@
 
     <div class="header-right">
       <nav class="social-nav desktop-only" aria-label="Redes sociales">
-        <a href="#" class="social-icon-btn" aria-label="YouTube" id="social-youtube">
+        <a href="https://www.youtube.com/@elgeneral-oficial" class="social-icon-btn" aria-label="YouTube"
+          id="social-youtube" target="_blank">
           <img src="./youtube.svg" alt="YouTube" />
         </a>
-        <a href="#" class="social-icon-btn" aria-label="Instagram" id="social-instagram">
+        <a href="https://www.instagram.com/elgeneraloficial/" class="social-icon-btn" aria-label="Instagram"
+          id="social-instagram" target="_blank">
           <img src="./instagram.svg" alt="Instagram" />
         </a>
-        <a href="#" class="social-icon-btn" aria-label="TikTok" id="social-tiktok">
+        <a href="https://www.tiktok.com/@el_general.oficial" class="social-icon-btn" aria-label="TikTok"
+          id="social-tiktok" target="_blank">
           <img src="./tiktok.svg" alt="TikTok" />
         </a>
-        <a href="#" class="social-icon-btn" aria-label="Spotify" id="social-spotify">
+        <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" class="social-icon-btn"
+          aria-label="Spotify" id="social-spotify" target="_blank">
           <img src="./spotify.svg" alt="Spotify" />
         </a>
-        <a href="#" class="social-icon-btn" aria-label="Apple Music" id="social-apple">
+        <a href="https://music.apple.com/us/artist/el-general/332027" class="social-icon-btn" aria-label="Apple Music"
+          id="social-apple" target="_blank">
           <img src="./apple.svg" alt="Apple Music" />
         </a>
       </nav>
@@ -76,29 +113,357 @@
 
     <div class="drawer-badge">
       <img src="./oficial.svg" alt="Sitio oficial" />
-      <span>Sitio Web Oficial | <em class="arkipelago accent">El General</em></span>
+      <span>Sitio Web Oficial | <em class="lusitana accent">El General</em></span>
     </div>
 
     <nav class="drawer-nav" aria-label="Navegación principal">
       <ul>
-        <li><a href="#hero-section" class="drawer-link">Inicio</a></li>
+        <li><a href="#cuartel-home" class="drawer-link">Inicio</a></li>
+        <li><a href="./discografia.html" class="drawer-link">Discografía</a></li>
+        <li><a href="./archivo.html" class="drawer-link">Archivo Histórico</a></li>
+        <li><a href="./curiosidades.html" class="drawer-link">Curiosidades</a></li>
         <li><a href="#sobre-general" class="drawer-link">Sobre "El General"</a></li>
         <li><a href="#galeria" class="drawer-link">Galería</a></li>
         <li><a href="#historia-scroll-wrapper" class="drawer-link">Historia</a></li>
+        <li><a href="#anecdotas" class="drawer-link">Tu Historia</a></li>
         <li><a href="#redes-scroll-wrapper" class="drawer-link">Redes</a></li>
+        <li><a href="#blog-section" class="drawer-link">Noticias</a></li>
+        <li><a href="#votaciones" class="drawer-link">Votaciones</a></li>
+        <li><a href="./biografia.html" target="_blank" class="drawer-link">Para el Lector</a></li>
         <li><a href="#comentarios" class="drawer-link">Comentarios</a></li>
       </ul>
     </nav>
 
     <!-- Redes sociales en el drawer (mobile) -->
     <nav class="drawer-social mobile-drawer-social" aria-label="Redes sociales">
-      <a href="#" class="social-icon-btn" aria-label="YouTube"><img src="./youtube.svg" alt="YouTube" /></a>
-      <a href="#" class="social-icon-btn" aria-label="Instagram"><img src="./instagram.svg" alt="Instagram" /></a>
-      <a href="#" class="social-icon-btn" aria-label="TikTok"><img src="./tiktok.svg" alt="TikTok" /></a>
-      <a href="#" class="social-icon-btn" aria-label="Spotify"><img src="./spotify.svg" alt="Spotify" /></a>
-      <a href="#" class="social-icon-btn" aria-label="Apple Music"><img src="./apple.svg" alt="Apple Music" /></a>
+      <a href="https://www.youtube.com/@elgeneral-oficial" class="social-icon-btn" aria-label="YouTube"><img
+          src="./youtube.svg" alt="YouTube" /></a>
+      <a href="https://www.instagram.com/elgeneraloficial/" class="social-icon-btn" aria-label="Instagram"><img
+          src="./instagram.svg" alt="Instagram" /></a>
+      <a href="https://www.tiktok.com/@el_general.oficial" class="social-icon-btn" aria-label="TikTok"><img
+          src="./tiktok.svg" alt="TikTok" /></a>
+      <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" class="social-icon-btn"
+        aria-label="Spotify"><img src="./spotify.svg" alt="Spotify" /></a>
+      <a href="https://music.apple.com/us/artist/el-general/332027" class="social-icon-btn"
+        aria-label="Apple Music"><img src="./apple.svg" alt="Apple Music" /></a>
     </nav>
   </aside>
+
+  <!-- ═══════════════════════════════════════════
+         HOME — ESCENA CUARTEL MUSICAL DE EL GENERAL
+    ═══════════════════════════════════════════ -->
+  <section class="cuartel-home is-loading" id="cuartel-home" aria-label="Cuartel Musical de El General">
+
+    <!-- Preloader de la escena del Cuartel (con Logo) -->
+    <div class="cuartel-preloader" id="cuartel-preloader" role="status" aria-live="polite"
+      aria-label="Cargando Cuartel Musical">
+      <div class="cuartel-preloader__inner">
+
+        <!-- Emblema original con el logo de El General -->
+        <div class="cuartel-preloader__emblem">
+          <span class="cuartel-preloader__ring"></span>
+          <img src="./logo_general.png" alt="El General Legacy" class="cuartel-preloader__logo" />
+        </div>
+
+        <!--
+          [CÓDIGO PRESERVADO — Animación SVG Ojo (1990) -> Sombrero (2026)]
+          <div class="cuartel-preloader__stage" id="cuartel-preloader-stage">
+            <span class="cuartel-preloader__year" id="cuartel-preloader-year" aria-hidden="true">1990</span>
+            <span class="cuartel-preloader__glow" aria-hidden="true"></span>
+            <img
+              src="./cuartel/ojo.svg"
+              width="300"
+              height="300"
+              fetchpriority="high"
+              alt=""
+              class="cuartel-preloader__svg cuartel-preloader__svg--ojo"
+              id="cuartel-preloader-ojo"
+              aria-hidden="true"
+            />
+            <img
+              src="./cuartel/sombrero.svg"
+              width="300"
+              height="300"
+              fetchpriority="high"
+              alt=""
+              class="cuartel-preloader__svg cuartel-preloader__svg--sombrero"
+              id="cuartel-preloader-sombrero"
+              aria-hidden="true"
+            />
+          </div>
+        -->
+
+        <!-- Barra de progreso inferior -->
+        <div class="cuartel-preloader__footer">
+          <p class="cuartel-preloader__title">CUARTEL MUSICAL</p>
+          <p class="cuartel-preloader__subtitle" id="cuartel-preloader-subtitle">Preparando la escena...</p>
+          <div class="cuartel-preloader__bar-track">
+            <div class="cuartel-preloader__bar-fill" id="cuartel-preloader-bar"></div>
+          </div>
+          <span class="cuartel-preloader__percent" id="cuartel-preloader-percent">0%</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Video de Intro (se reproduce al terminar la precarga, antes de mostrar la escena) -->
+    <div class="cuartel-intro" id="cuartel-intro" aria-label="Video de introducción del Cuartel Musical">
+      <video class="cuartel-intro__video" id="cuartel-intro-video" src="./cuartel/intro.webm" muted playsinline
+        preload="auto"></video>
+
+      <!-- Contenedor con leve transparencia oscura sobre el video -->
+      <div class="cuartel-intro__overlay">
+        <div class="cuartel-intro__controls">
+          <button type="button" class="cuartel-intro__btn cuartel-intro__btn--sound" id="cuartel-intro-sound"
+            aria-label="Activar sonido" aria-pressed="false">
+            <!-- Ícono sonido silenciado (por defecto) -->
+            <svg class="cuartel-intro__icon cuartel-intro__icon--muted" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="23" y1="9" x2="17" y2="15"></line>
+              <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <!-- Ícono sonido activo -->
+            <svg class="cuartel-intro__icon cuartel-intro__icon--unmuted" viewBox="0 0 24 24" fill="none"
+              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+            </svg>
+            <span id="cuartel-intro-sound-text">Activar sonido</span>
+          </button>
+
+          <button type="button" class="cuartel-intro__btn cuartel-intro__btn--skip" id="cuartel-intro-skip"
+            aria-label="Saltar intro">
+            <span>Saltar intro</span>
+            <svg class="cuartel-intro__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="5 4 15 12 5 20 5 4"></polygon>
+              <line x1="19" y1="5" x2="19" y2="19"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cuartel-viewport" id="cuartel-viewport">
+      <div class="cuartel-scene" id="cuartel-scene">
+
+        <!-- Capa 2: Piso (z-index: 10) -->
+        <div class="cuartel-layer cuartel-layer--static cuartel-piso">
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/piso.svg" type="image/svg+xml" />
+            <source srcset="./cuartel/piso.webp" type="image/webp" />
+            <img src="./cuartel/piso.png" width="1920" height="281" fetchpriority="high" decoding="async" alt=""
+              class="cuartel-img" aria-hidden="true" />
+          </picture>
+        </div>
+
+        <!-- Capa 3: Paredes en perspectiva (z-index: 20) -->
+        <div class="cuartel-layer cuartel-layer--static cuartel-paredes">
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/paredes.svg" type="image/svg+xml" />
+            <source srcset="./cuartel/paredes.webp" type="image/webp" />
+            <img src="./cuartel/paredes.png" width="1920" height="840" fetchpriority="high" decoding="async" alt=""
+              class="cuartel-img" aria-hidden="true" />
+          </picture>
+        </div>
+
+        <!-- LADO IZQUIERDO -->
+        <!-- Capa 4: Cartelera (z-index: 40) — ANÉCDOTAS -->
+        <a href="#anecdotas" data-cuartel-item="anecdotas"
+          class="cuartel-item cuartel-item--interactive cuartel-cartelera" aria-label="Anécdotas">
+          <span class="cuartel-label">ANÉCDOTAS</span>
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/cartelera.webp" type="image/webp" />
+            <img src="./cuartel/cartelera.png" width="268" height="240" fetchpriority="high" decoding="async"
+              alt="Cartelera de Anécdotas" class="cuartel-img" />
+          </picture>
+        </a>
+
+        <!-- Capa 9: Mueble 1 (z-index: 90) -->
+        <div class="cuartel-item cuartel-item--static cuartel-mueble1">
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/mueble1.webp" type="image/webp" />
+            <img src="./cuartel/mueble1.png" width="422" height="364" fetchpriority="high" decoding="async" alt=""
+              class="cuartel-img" aria-hidden="true" />
+          </picture>
+        </div>
+
+        <!-- Capa 13: Baúl (z-index: 130) — ARCHIVOS / REPOSITORIO -->
+        <a href="./archivo.html" data-cuartel-item="archivos"
+          class="cuartel-item cuartel-item--interactive cuartel-baul" aria-label="Archivos y Repositorio">
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/baul.webp" type="image/webp" />
+            <img src="./cuartel/baul.png" width="234" height="189" fetchpriority="high" decoding="async"
+              alt="Baúl de Archivos y Repositorio" class="cuartel-img" />
+          </picture>
+          <span class="cuartel-label">ARCHIVOS /<br />REPOSITORIO</span>
+        </a>
+
+        <!-- Capa 14: Tocadisco (z-index: 140) — DISCOGRAFÍA -->
+        <a href="./discografia.html" data-cuartel-item="discografia"
+          class="cuartel-item cuartel-item--interactive cuartel-tocadisco" aria-label="Discografía">
+          <span class="cuartel-label">DISCOGRAFÍA</span>
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/tocadisco.webp" type="image/webp" />
+            <img src="./cuartel/tocadisco.png" width="265" height="219" fetchpriority="high" decoding="async"
+              alt="Tocadisco — Discografía" class="cuartel-img" />
+          </picture>
+        </a>
+
+        <!-- Capa 15: Lámpara (z-index: 150) -->
+        <div class="cuartel-item cuartel-item--static cuartel-lampara">
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/lampara.webp" type="image/webp" />
+            <img src="./cuartel/lampara.png" width="116" height="515" fetchpriority="high" decoding="async" alt=""
+              class="cuartel-img" aria-hidden="true" />
+          </picture>
+        </div>
+
+        <!-- CENTRO -->
+        <!-- Capa 7: Escritorio (z-index: 70) -->
+        <div class="cuartel-item cuartel-item--static cuartel-escritorio">
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/escritorio.webp" type="image/webp" />
+            <img src="./cuartel/escritorio.png" width="410" height="310" fetchpriority="high" decoding="async"
+              alt="Escritorio de El General" class="cuartel-img" />
+          </picture>
+        </div>
+
+        <!-- Capa 16: Silla izquierda (z-index: 160) -->
+        <div class="cuartel-item cuartel-item--static cuartel-silla-izq">
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/silla.webp" type="image/webp" />
+            <img src="./cuartel/silla.png" width="150" height="214" fetchpriority="high" decoding="async" alt=""
+              class="cuartel-img" aria-hidden="true" />
+          </picture>
+        </div>
+
+        <!-- Capa 17: Silla derecha volteada (z-index: 170) -->
+        <div class="cuartel-item cuartel-item--static cuartel-silla-der">
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/silla.webp" type="image/webp" />
+            <img src="./cuartel/silla.png" width="150" height="214" fetchpriority="high" decoding="async" alt=""
+              class="cuartel-img" aria-hidden="true" />
+          </picture>
+        </div>
+
+        <!-- LADO DERECHO -->
+        <!-- Capa 5: Estante / Biblioteca (z-index: 50) — HISTORIA -->
+        <a href="./biografia.html" data-cuartel-item="historia"
+          class="cuartel-item cuartel-item--interactive cuartel-estante" aria-label="Historia">
+          <span class="cuartel-label">HISTORIA</span>
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/estante.webp" type="image/webp" />
+            <img src="./cuartel/estante.png" width="258" height="482" fetchpriority="high" decoding="async"
+              alt="Biblioteca — Historia" class="cuartel-img" />
+          </picture>
+        </a>
+
+        <!-- Capa 6: Fotos en la pared (z-index: 60) — GALERÍA -->
+        <a href="#galeria" data-cuartel-item="galeria" class="cuartel-item cuartel-item--interactive cuartel-fotos"
+          aria-label="Galería">
+          <span class="cuartel-label">GALERÍA</span>
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/fotos.webp" type="image/webp" />
+            <img src="./cuartel/fotos.png" width="360" height="271" fetchpriority="high" decoding="async"
+              alt="Fotos en la pared — Galería" class="cuartel-img" />
+          </picture>
+        </a>
+
+        <!-- Capa 8: Mueble 2 (z-index: 80) -->
+        <div class="cuartel-item cuartel-item--static cuartel-mueble2">
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/mueble2.webp" type="image/webp" />
+            <img src="./cuartel/mueble2.png" width="602" height="373" fetchpriority="high" decoding="async" alt=""
+              class="cuartel-img" aria-hidden="true" />
+          </picture>
+        </div>
+
+        <!-- Capa 10: Trofeos (z-index: 100) — CURIOSIDADES -->
+        <a href="./curiosidades.html" data-cuartel-item="curiosidades"
+          class="cuartel-item cuartel-item--interactive cuartel-trofeos" aria-label="Curiosidades">
+          <span class="cuartel-label">CURIOSIDADES</span>
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/trofeos.webp" type="image/webp" />
+            <img src="./cuartel/trofeos.png" width="219" height="166" fetchpriority="high" decoding="async"
+              alt="Trofeos — Curiosidades" class="cuartel-img" />
+          </picture>
+        </a>
+
+        <!-- Capa 11: Radio militar (z-index: 110) -->
+        <div class="cuartel-item cuartel-item--static cuartel-radio">
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/radio.webp" type="image/webp" />
+            <img src="./cuartel/radio.png" width="178" height="119" fetchpriority="high" decoding="async" alt=""
+              class="cuartel-img" aria-hidden="true" />
+          </picture>
+        </div>
+
+        <!-- Capa 12: Teléfono (z-index: 120) — CONTÁCTANOS -->
+        <a href="#comentarios" data-cuartel-item="contacto"
+          class="cuartel-item cuartel-item--interactive cuartel-telefono" aria-label="Contáctanos">
+          <span class="cuartel-label">CONTÁCTANOS</span>
+          <picture class="cuartel-picture">
+            <source srcset="./cuartel/telefono.webp" type="image/webp" />
+            <img src="./cuartel/telefono.png" width="172" height="122" fetchpriority="high" decoding="async"
+              alt="Teléfono — Contáctanos" class="cuartel-img" />
+          </picture>
+        </a>
+
+        <!-- Capa 20: Título (z-index: 200) -->
+        <h1 class="cuartel-title">
+          <span class="cuartel-title__line1">Cuartel Musical de</span>
+          <span class="cuartel-title__line2">El General</span>
+        </h1>
+
+      </div>
+    </div>
+
+    <!-- Popup Central de Objetos Interactivos del Cuartel -->
+    <div class="cuartel-popup-overlay" id="cuartel-popup-overlay" role="dialog" aria-modal="true" aria-hidden="true"
+      aria-labelledby="cuartel-popup-title">
+      <div class="cuartel-popup" id="cuartel-popup">
+        <div class="cuartel-popup__icon-wrap">
+          <img src="./cuartel/ico-discografia.svg" alt="" class="cuartel-popup__icon" id="cuartel-popup-icon"
+            aria-hidden="true" />
+        </div>
+        <h2 class="cuartel-popup__title" id="cuartel-popup-title">Discografía</h2>
+        <p class="cuartel-popup__desc" id="cuartel-popup-desc"></p>
+        <div class="cuartel-popup__actions">
+          <button type="button" class="cuartel-popup__btn cuartel-popup__btn--cancel" id="cuartel-popup-cancel"
+            aria-label="Cancelar y cerrar ventana">
+            <span>Cancelar</span>
+            <kbd class="cuartel-popup__kbd">Esc</kbd>
+          </button>
+          <a href="#" class="cuartel-popup__btn cuartel-popup__btn--go" id="cuartel-popup-go">
+            <span>Ir</span>
+            <svg class="cuartel-popup__go-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none"
+              stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Indicador de deslizamiento para pantallas verticales -->
+    <div class="cuartel-drag-hint" id="cuartel-drag-hint" aria-hidden="true">
+      <span class="cuartel-drag-hint__arrow cuartel-drag-hint__arrow--left">&#8592;</span>
+      <svg class="cuartel-drag-hint__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+        stroke-linecap="round" stroke-linejoin="round">
+        <path d='M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0' />
+        <path d='M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2' />
+        <path d='M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8' />
+        <path d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15' />
+      </svg>
+      <span>Desliza para explorar el cuartel</span>
+      <span class="cuartel-drag-hint__arrow cuartel-drag-hint__arrow--right">&#8594;</span>
+    </div>
+  </section>
 
   <!-- ═══════════════════════════════════════════
          HERO SECTION
@@ -228,6 +593,50 @@
   <div class="section-spacer" aria-hidden="true"></div>
 
   <!-- ═══════════════════════════════════════════
+         ANÉCDOTAS — Tu Historia con El General
+    ═══════════════════════════════════════════ -->
+  <section class="anecdotas-section" id="anecdotas" aria-label="Tu Historia con El General">
+
+    <!-- HEADER -->
+    <div class="anecdotas-header">
+      <p class="anecdotas-subtitulo bebas">TU HISTORIA CON EL GENERAL</p>
+      <h2 class="anecdotas-titulo lusitana">Vive el Recuerdo</h2>
+      <a href="./anecdota.html" class="anecdotas-cta-btn" id="btn-compartir-historia">
+        COMPARTE TU HISTORIA
+      </a>
+    </div>
+
+    <!-- CAPA DE FONDO (VaultBackground) -->
+    <div class="vault-background" id="vault-background" aria-hidden="true">
+      <div class="vault-grid" id="vault-grid"></div>
+      <div class="vault-overlay"></div>
+    </div>
+
+    <!-- CAPA ACTIVA (FeatureGrid) -->
+    <div class="feature-grid-wrapper">
+      <div class="feature-grid" id="feature-grid"></div>
+
+      <!-- Paginación -->
+      <div class="anecdotas-pagination" id="anecdotas-pagination">
+        <button class="anec-page-btn" id="anec-prev" aria-label="Ver historias anteriores">&#8592; Anteriores</button>
+        <span class="anec-page-info" id="anec-page-info"></span>
+        <button class="anec-page-btn" id="anec-next" aria-label="Ver más historias">Siguientes &#8594;</button>
+      </div>
+    </div>
+
+    <!-- MODAL DE DETALLE -->
+    <div class="anec-modal-overlay" id="anec-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+      <div class="anec-modal" id="anec-modal">
+        <button class="anec-modal-close" id="anec-modal-close" aria-label="Cerrar historia">✕</button>
+        <div class="anec-modal-content" id="anec-modal-content"></div>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="section-spacer" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
          TRANSICIÓN 1 — Parallax Disco
     ═══════════════════════════════════════════ -->
   <section class="transicion-1" id="transicion-1" aria-label="Transición visual">
@@ -259,9 +668,11 @@
   </section>
 
   <!-- ═══════════════════════════════════════════
-         ESPACIADOR — ENTRE TRANSICIÓN 1 Y SOBRE
+         ESPACIADOR — TRANSICIÓN 1 → VOTACIONES
     ═══════════════════════════════════════════ -->
   <div class="section-spacer" aria-hidden="true"></div>
+
+
 
   <!-- ═══════════════════════════════════════════
          SOBRE EL GENERAL — Parte 1
@@ -287,16 +698,17 @@
 
         <!-- Columna izquierda: texto animado línea a línea -->
         <div class="sobre-left" id="sobre-left" aria-label="Biografía">
-          <p class="sobre-linea" data-line="0">Originario de <span class="accent">Panamá</span>. El General revolucionó
+          <p class="sobre-linea" data-line="0">Originario de <span class="accent">Panamá</span>. El General
+            revolucionó
           </p>
           <p class="sobre-linea" data-line="1">la industria al fusionar ritmos</p>
           <p class="sobre-linea" data-line="2">jamaicanos con el</p>
           <p class="sobre-linea" data-line="3"><span class="accent">sabor tropical</span> y líricas en</p>
           <p class="sobre-linea" data-line="4">español e inglés.</p>
-          <p class="sobre-linea" data-line="5">Esta música no solo definió el sonido de la</p>
-          <p class="sobre-linea" data-line="6">década de los 90, sino que estableció las</p>
-          <p class="sobre-linea" data-line="7"><span class="accent">estructuras rítmicas</span> sobre las cuales se</p>
-          <p class="sobre-linea" data-line="8">construye el reguetón contemporáneo.</p>
+          <p class="sobre-linea" data-line="5">Fueron las</p>
+          <p class="sobre-linea" data-line="6"><span class="accent">estructuras rítmicas</span> sobre las cuales se
+          </p>
+          <p class="sobre-linea" data-line="7">construyó el reguetón contemporáneo.</p>
         </div>
 
         <!-- Columna derecha: card polaroid -->
@@ -360,7 +772,8 @@
               posible</p>
             <p class="sobre-frase-linea bebas" data-fline="3">este movimiento musical</p>
             <p class="sobre-frase-linea bebas" data-fline="4">que aún vive en</p>
-            <p class="sobre-frase-linea bebas" data-fline="5">el <span class="arkipelago accent">Ritmo Latino</span></p>
+            <p class="sobre-frase-linea bebas" data-fline="5">el <span class="arkipelago accent">Ritmo Latino</span>
+            </p>
           </div>
         </div>
 
@@ -507,7 +920,7 @@
 
           <div class="h-txt-block t1" id="h-txt-1">
             <p class="roboto-regular"><span class="accent">El General, pionero del reggae en español</span>, nació en
-              Panamá, sus raices fueron de Jamaica y Trinidad y Tobago.</p>
+              Panamá, sus raices fueron de Jamaica, Trinidad y Colombia .</p>
           </div>
           <img src="./historia/separador1.svg" class="h-sep" id="h-sep-1" />
 
@@ -526,14 +939,15 @@
 
           <div class="h-txt-block t4" id="h-txt-4">
             <p class="roboto-regular">De vender diarios y bebidas, en Río Abajo <span class="accent">(Panamá)</span> a
-              grabar canciones en Cassettes y repartirlas en colectivos.</p>
+              grabar canciones en Cassettes y repartirlas en el transporte público.</p>
           </div>
           <img src="./historia/separador3.svg" class="h-sep" id="h-sep-3" />
 
           <div class="h-txt-block t5" id="h-txt-5">
-            <p class="bebas-small accent mb-1">OBTIENE UNA BECA Y...</p>
-            <p class="roboto-regular">Se muda a New York, graduándose en la Universidad y comienza su carrera como <span
-                class="accent">rapero deejay</span></p>
+            <p class="bebas-small accent mb-1">EN 1985...</p>
+            <p style="margin-left:10px" class="roboto-regular">Se muda a New York, asiste a la Academia de Arte y
+              Música <span class="accent">Erasmus Hall</span>, y
+              comienza su carrera <span class="accent">musical</span></p>
           </div>
           <img src="./historia/separador4.svg" class="h-sep" id="h-sep-4" />
 
@@ -542,14 +956,16 @@
             <div class="h-date-group row">
               <span class="roboto-small">En</span>
               <span class="lusitana-huge accent">1990</span>
-              <span class="roboto-tiny offset-bottom">Grabando los temas</span>
+              <span class="roboto-tiny offset-bottom">Que incluía</span>
             </div>
           </div>
           <img src="./historia/separador5.svg" class="h-sep" id="h-sep-5" />
 
           <div class="h-txt-block t7" id="h-txt-7">
-            <p class="roboto-regular"><span class="accent">“Pu Tun Tun” y “Te ves Buena”</span>, basado en canciones de
-              reggae jamaiquinas, con un estilo <span class="accent">latino.</span></p>
+            <p class="roboto-regular">Sus dos primeras canciones <span class="accent">“Tu Pun Pun” y “Te ves
+                Buena”</span>, mezclando sonido de
+              Jamaica con el Dancehall, un toque de sabor <span class="accent">latino</span> y líricas en <span
+                class="accent">español.</span></p>
           </div>
           <img src="./historia/separador6.svg" class="h-sep" id="h-sep-6" />
 
@@ -563,16 +979,17 @@
           <img src="./historia/separador7.svg" class="h-sep" id="h-sep-7" />
 
           <div class="h-txt-block t9" id="h-txt-9">
-            <p class="roboto-regular"><span class="accent">“Muévelo con el General”</span> le permitió recorrer América
+            <p class="roboto-regular"><span class="accent">“Muévelo con el General”</span> le permitió recorrer
+              América
               Latina, y parte del mundo.</p>
           </div>
           <img src="./historia/separador8.svg" class="h-sep" id="h-sep-8" />
 
           <div class="h-txt-block t10" id="h-txt-10">
-            <p class="bebas-small mb-1">GANANDO reconocimiento y los premios</p>
+            <p class="bebas-small mb-1">OBTENIENDO nominaciones y premios</p>
             <div class="awards-grid">
               <div class="awards-col">
-                <p>MTV International Award</p>
+                <p>Grammy</p>
                 <p>6 Billboard</p>
                 <p>12 Premios lo Nuestro</p>
                 <p>Gaviota de Plata (Viña del Mar)</p>
@@ -581,6 +998,7 @@
                 <p>32 Discos de Oro</p>
                 <p>17 Discos de Platino</p>
                 <p>12 Llaves de Ciudad</p>
+                <p>MTV International Award</p>
               </div>
             </div>
           </div>
@@ -596,17 +1014,17 @@
           <img src="./historia/separador10.svg" class="h-sep" id="h-sep-10" />
 
           <div class="h-txt-block t12" id="h-txt-12">
-            <p class="roboto-regular"><span class="accent">Retirarse</span> de la industria musical, realizando su
-              última gira en el año 2006</p>
+            <p class="roboto-regular"><span class="accent">Retirarse</span> de la industria musical, en la mejor parte
+              de su carrera artística</p>
           </div>
           <img src="./historia/separador11.svg" class="h-sep" id="h-sep-11" />
 
           <div class="h-txt-block t13" id="h-txt-13">
             <p class="bebas-small mb-1">EN LA ACTUALIDAD</p>
             <div class="h-date-group row">
-              <span class="roboto-small">En</span>
+              <span class="roboto-small"></span>
               <span class="lusitana-huge accent">2026</span>
-              <span class="roboto-tiny offset-bottom">Dejamos</span>
+              <span class="roboto-small offset-bottom">Deja</span>
             </div>
           </div>
 
@@ -701,56 +1119,63 @@
             <!-- Item: Instagram -->
             <div class="redes-item">
               <div class="cassette-wrapper">
-                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
-                <a href="#" class="btn-link"><img src="./redes/instagram.png" alt="Instagram" /></a>
+                <img src="./redes/redes1.png" class="cassette-img" alt="Redes 1" />
+                <a href="https://www.instagram.com/elgeneraloficial/" class="btn-link" target="_blank"><img
+                    src="./redes/instagram.png" alt="Instagram" /></a>
               </div>
               <p class="social-name">Instagram</p>
             </div>
             <!-- Item: TikTok -->
             <div class="redes-item">
               <div class="cassette-wrapper">
-                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
-                <a href="#" class="btn-link"><img src="./redes/tiktok.png" alt="TikTok" /></a>
+                <img src="./redes/redes2.png" class="cassette-img" alt="Redes 2" />
+                <a href="https://www.tiktok.com/@el_general.oficial" class="btn-link" target="_blank"><img
+                    src="./redes/tiktok.png" alt="TikTok" /></a>
               </div>
               <p class="social-name">TikTok</p>
             </div>
             <!-- Item: YouTube -->
             <div class="redes-item">
               <div class="cassette-wrapper">
-                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
-                <a href="#" class="btn-link"><img src="./redes/youtube.png" alt="YouTube" /></a>
+                <img src="./redes/redes3.png" class="cassette-img" alt="Redes 3" />
+                <a href="https://www.youtube.com/@elgeneral-oficial" class="btn-link" target="_blank"><img
+                    src="./redes/youtube.png" alt="YouTube" /></a>
               </div>
               <p class="social-name">YouTube</p>
             </div>
             <!-- Item: Facebook -->
             <div class="redes-item">
               <div class="cassette-wrapper">
-                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
-                <a href="#" class="btn-link"><img src="./redes/facebook.png" alt="Facebook" /></a>
+                <img src="./redes/redes4.png" class="cassette-img" alt="Redes 4" />
+                <a href="https://www.facebook.com/people/El-GeneralOficial/61578988854262/" class="btn-link"
+                  target="_blank"><img src="./redes/facebook.png" alt="Facebook" /></a>
               </div>
               <p class="social-name">Facebook</p>
             </div>
             <!-- Item: Spotify -->
             <div class="redes-item">
               <div class="cassette-wrapper">
-                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
-                <a href="#" class="btn-link"><img src="./redes/spotify.png" alt="Spotify" /></a>
+                <img src="./redes/redes5.png" class="cassette-img" alt="Redes 5" />
+                <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" class="btn-link"
+                  target="_blank"><img src="./redes/spotify.png" alt="Spotify" /></a>
               </div>
               <p class="social-name">Spotify</p>
             </div>
             <!-- Item: Apple Music -->
             <div class="redes-item">
               <div class="cassette-wrapper">
-                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
-                <a href="#" class="btn-link"><img src="./redes/apple.png" alt="Apple Music" /></a>
+                <img src="./redes/redes6.png" class="cassette-img" alt="Redes 6" />
+                <a href="https://music.apple.com/us/artist/el-general/332027" class="btn-link" target="_blank"><img
+                    src="./redes/apple.png" alt="Apple Music" /></a>
               </div>
               <p class="social-name">Apple Music</p>
             </div>
             <!-- Item: Amazon Music -->
             <div class="redes-item">
               <div class="cassette-wrapper">
-                <img src="./redes/cassette.png" class="cassette-img" alt="Cassette" />
-                <a href="#" class="btn-link"><img src="./redes/amazon.png" alt="Amazon Music" /></a>
+                <img src="./redes/redes7.png" class="cassette-img" alt="Redes 7" />
+                <a href="https://www.amazon.com/music/player/artists/B000S2A10Y?fbclid=PAZ" class="btn-link"
+                  target="_blank"><img src="./redes/amazon.png" alt="Amazon Music" /></a>
               </div>
               <p class="social-name">Amazon Music</p>
             </div>
@@ -762,7 +1187,45 @@
   </div><!-- /redes-scroll-wrapper -->
 
   <!-- ═══════════════════════════════════════════
-         ESPACIADOR — REDES → COMENTARIOS
+         ESPACIADOR — REDES → BLOG
+    ═══════════════════════════════════════════ -->
+  <div class="section-spacer" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+         BLOG / NOTICIAS DEL LEGADO
+    ═══════════════════════════════════════════ -->
+  <section class="blog-home-section" id="blog-section" aria-label="Noticias del Legado">
+    <div class="blog-home-bg-radial" aria-hidden="true">
+      <img src="./dorado_radial.png" alt="" />
+    </div>
+
+    <div class="blog-home-container">
+      <div class="blog-home-header">
+        <p class="blog-home-subtitulo bebas">HISTORIAS & NOVEDADES</p>
+        <h2 class="blog-home-titulo lusitana gold-gradient-text">NOTICIAS DEL LEGADO</h2>
+        <p class="blog-home-desc roboto-regular">Descubre los momentos más memorables, lanzamientos exclusivos y
+          testimonios de la trayectoria del Rey del Reggae en Español.</p>
+      </div>
+
+      <div class="blog-cards-grid" id="blog-cards-grid">
+        <!-- Renderizado dinámico por blog-section.js -->
+      </div>
+
+      <div class="blog-home-cta-wrap">
+        <a href="./blog.html" class="blog-home-all-btn">
+          VER TODAS LAS NOTICIAS
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         ESPACIADOR — BLOG → COMENTARIOS
     ═══════════════════════════════════════════ -->
   <div class="section-spacer" aria-hidden="true"></div>
 
@@ -784,31 +1247,76 @@
 
     <!-- Contenedor (Formato Tablet Dorada) -->
     <div class="tablet-container">
-      <!-- Detalle superior de la tablet (cámara/sensor) -->
       <div class="tablet-sensor"></div>
 
-      <!-- Pantalla (Fondo Negro) -->
       <div class="tablet-screen">
         <p class="form-subtitulo bebas">ESCRIBE TU MENSAJE</p>
         <hr class="form-divider" />
         <h3 class="form-titulo lusitana gold-text">VIP BACKSTAGE</h3>
 
-        <form class="comentarios-form" onsubmit="event.preventDefault(); alert('Mensaje enviado exitosamente');">
+        <form class="comentarios-form" id="contactForm" novalidate>
+
+          <!-- honeypot: oculto para humanos, los bots lo rellenan -->
+          <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
+            <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" />
+          </div>
+
           <label for="nombre" class="roboto-regular">Nombre</label>
-          <input type="text" id="nombre" name="nombre" placeholder="Escribe tu Nombre" class="form-input" required />
+          <input type="text" id="nombre" name="nombre" placeholder="Escribe tu Nombre" class="form-input"
+            maxlength="100" />
+          <span class="form-error" id="err-nombre"></span>
 
           <label for="email" class="roboto-regular">Email</label>
-          <input type="email" id="email" name="email" placeholder="Escribe tu Email" class="form-input" required />
+          <input type="email" id="email" name="email" placeholder="Escribe tu Email" class="form-input"
+            maxlength="254" />
+          <span class="form-error" id="err-email"></span>
 
           <label for="mensaje" class="roboto-regular">Mensaje</label>
           <textarea id="mensaje" name="mensaje" placeholder="Escribe tu Mensaje" class="form-textarea" rows="2"
-            required></textarea>
+            maxlength="2000"></textarea>
+          <span class="form-error" id="err-mensaje"></span>
 
-          <button type="submit" class="form-submit">Enviar</button>
+          <button type="submit" class="form-submit" id="submitBtn">Enviar</button>
         </form>
       </div>
     </div>
   </section>
+
+  <!-- Alert personalizado -->
+  <div id="customAlert" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  z-index:9999;
+  align-items:center;
+  justify-content:center;
+">
+    <div style="
+    background:#111;
+    border:1px solid #c9a84c;
+    border-radius:12px;
+    padding:36px 40px;
+    max-width:420px;
+    width:90%;
+    text-align:center;
+    box-shadow:0 0 40px rgba(201,168,76,0.3);
+  ">
+      <div id="alertIcon" style="font-size:48px;margin-bottom:12px;">✅</div>
+      <p id="alertTitle" style="color:#c9a84c;font-size:20px;font-weight:bold;margin:0 0 8px;"></p>
+      <p id="alertMessage" style="color:#eee;font-size:15px;margin:0 0 24px;line-height:1.5;"></p>
+      <button onclick="document.getElementById('customAlert').style.display='none'" style="
+      background:linear-gradient(135deg,#c9a84c,#f0d080);
+      color:#111;
+      border:none;
+      padding:10px 32px;
+      border-radius:6px;
+      font-weight:bold;
+      cursor:pointer;
+      font-size:15px;
+    ">Cerrar</button>
+    </div>
+  </div>
 
   <!-- ═══════════════════════════════════════════
          FOOTER
@@ -819,11 +1327,14 @@
         <img src="./logo_general.png" alt="El General Legacy" />
       </div>
       <div class="footer-links">
-        <a href="#home">Inicio</a>
-        <a href="#sobre">Sobre el General</a>
+        <a href="#hero-section">Inicio</a>
+        <a href="./discografia.html">Discografía</a>
+        <a href="./archivo.html">Archivo Histórico</a>
+        <a href="#sobre-general">Sobre el General</a>
         <a href="#galeria">Galería</a>
-        <a href="#historia">Historia</a>
-        <a href="#redes">Redes Sociales</a>
+        <a href="#historia-scroll-wrapper">Historia</a>
+        <a href="#redes-scroll-wrapper">Redes Sociales</a>
+        <a href="#votaciones">Votaciones</a>
       </div>
       <p class="footer-copyright roboto-small">
         &copy; 2026 El General Legacy. Todos los derechos reservados.
@@ -831,8 +1342,6 @@
     </div>
   </footer>
 
-  MODAL SUSCRÍBETE
-  ═══════════════════════════════════════════ -->
 
   <div class="modal-overlay" id="subscribe-modal-overlay">
     <div class="subscribe-modal" id="subscribe-modal" role="dialog" aria-modal="true"
@@ -866,6 +1375,105 @@
             <button class="subscribe-submit-btn" id="submit-phone">Unirme</button>
           </div>
         </div>
+      </div>
+    </div>
+  </div>
+
+
+
+  <!-- ═══════════════════════════════════════════
+     PANEL IZQUIERDO — AL LECTOR
+     Pega este bloque justo antes de </body>
+═══════════════════════════════════════════ -->
+
+  <!-- ── Botón fijo izquierdo ─────────────────── -->
+  <button class="side-btn side-btn--left" id="btn-lector" aria-label="Abrir sección Al Lector">
+    <img src="./libro.svg" alt="Libro" class="side-btn__icon" />
+  </button>
+
+  <!-- ── Panel deslizante izquierdo ───────────── -->
+  <div class="side-panel side-panel--left" id="panel-lector" aria-hidden="true">
+    <button class="side-panel__close" id="close-lector" aria-label="Cerrar panel Al Lector">✕</button>
+    <img src="./libro.png" alt="Biografía El General" class="side-panel__img" />
+    <h2 class="side-panel__title bebas">DISPONIBLE AHORA</h2>
+    <p class="side-panel__subtitle roboto-italic accent">Biografía para lectores</p>
+    <a href="./biografia.html" target="_blank" class="side-panel__cta">Ver Biografía</a>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
+     PANEL DERECHO — NUEVO TEMA
+     Pega este bloque justo antes de </body>
+═══════════════════════════════════════════ -->
+
+  <!-- ── Botón fijo derecho ────────────────────── -->
+  <button class="side-btn side-btn--right" id="btn-tema" aria-label="Abrir sección Nuevo Tema">
+    <img src="./tema.svg" alt="Música" class="side-btn__icon" />
+  </button>
+
+  <!-- ── Panel deslizante derecho ─────────────── -->
+  <div class="side-panel side-panel--right" id="panel-tema" aria-hidden="true">
+    <button class="side-panel__close" id="close-tema" aria-label="Cerrar panel Nuevo Tema">✕</button>
+    <div class="side-panel__img-wrap">
+      <img src="./a_ganar.png" alt="A Ganar — Nueva Canción" class="side-panel__img side-panel__img--cover" />
+      <div class="side-panel__overlay">
+        <h2 class="side-panel__title bebas">NUEVA CANCIÓN</h2>
+        <p class="side-panel__subtitle roboto-italic accent">Disponible</p>
+      </div>
+    </div>
+    <div class="side-panel__actions">
+      <a href="https://interceptmusic.lnk.to/ElGeneralVamosAGanar" target="_blank" class="side-panel__cta">Escuchar</a>
+      <a href="https://www.youtube.com/watch?v=gInzfz5GNaY" target="_blank" class="side-panel__cta">Ver Video</a>
+    </div>
+  </div>
+
+
+
+  <!-- ═══════════════════════════════════════════
+     AVATAR GUÍA — BOTÓN LATERAL Y DIÁLOGO
+═══════════════════════════════════════════ -->
+
+  <!-- ── Botón fijo derecho (debajo de btn-tema) ─ -->
+  <button class="side-btn side-btn--right side-btn--avatar titilar-avatar" id="btn-avatar"
+    aria-label="Abrir guía virtual">
+    <img src="./avatar/mensaje.svg" alt="Mensaje del guía" class="side-btn__icon" />
+  </button>
+
+  <!-- ── Widget del Avatar Guía ────────────────── -->
+  <div class="avatar-guide" id="avatar-guide" aria-hidden="true" role="region" aria-label="Guía virtual de El General">
+    <!-- Botón de cerrar arriba a la derecha del avatar -->
+    <button class="avatar-close-btn" id="avatar-close" aria-label="Cerrar guía">
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"
+        stroke-linecap="round" stroke-linejoin="round">
+        <line x1="18" y1="6" x2="6" y2="18"></line>
+        <line x1="6" y1="6" x2="18" y2="18"></line>
+      </svg>
+    </button>
+
+    <!-- Cuadro de diálogo dinámico -->
+    <div class="avatar-dialog" id="avatar-dialog">
+      <button class="avatar-nav-btn avatar-nav-btn--prev" id="avatar-prev" aria-label="Texto anterior">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+      </button>
+
+      <div class="avatar-dialog__content" id="avatar-dialog-content" aria-live="polite"></div>
+
+      <button class="avatar-nav-btn avatar-nav-btn--next" id="avatar-next" aria-label="Siguiente texto">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="9 18 15 12 9 6"></polyline>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Contenedor cuadrado 1/1 con máscara circular para el video -->
+    <div class="avatar-video-square">
+      <div class="avatar-video-circle">
+        <video class="avatar-video" id="avatar-video" src="./avatar/avatar.webm" autoplay loop muted playsinline
+          preload="auto"></video>
       </div>
     </div>
   </div>

@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Centro de Votación oficial de El General Legacy. Vota por tu participante favorito en TikTok, Instagram, Facebook y YouTube." />
+  <title>Centro de Votación — El General Legacy</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lusitana:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./src/votaciones-centro.css" />
+</head>
+
+<body>
+
+  <!-- ═══════════════════════════════════════════
+         VIDEO FONDO
+    ═══════════════════════════════════════════ -->
+  <div class="cv-bg" aria-hidden="true">
+    <video class="cv-bg__video" autoplay muted loop playsinline preload="none">
+      <source src="/votaciones/votaciones.mp4" type="video/mp4" />
+    </video>
+    <div class="cv-bg__overlay"></div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+         HEADER
+    ═══════════════════════════════════════════ -->
+  <header class="cv-header" id="cv-header">
+    <a href="./index.html" class="cv-header__logo" aria-label="El General Legacy — Inicio">
+      <img src="/logo_general.png" alt="El General Legacy" />
+    </a>
+    <h1 class="cv-header__titulo bebas">CENTRO DE VOTACIÓN</h1>
+    <a href="./index.html" class="cv-header__back" id="btn-ir-web">IR A LA WEB</a>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+         MAIN
+    ═══════════════════════════════════════════ -->
+  <main class="cv-main">
+
+    <!-- BLOQUE 1 — Instrucciones + botón VOTAR -->
+    <div class="cv-bloque1" id="cv-bloque1">
+      <p class="cv-instruccion" id="cv-instruccion">
+        <span class="cv-instruccion__icon" aria-hidden="true">👆</span>
+        Seleccione uno de los participantes y haga clic en votar.
+      </p>
+
+      <div class="cv-patrocinador">
+        <span class="cv-patrocinador__texto">Patrocinado por:</span>
+        <picture>
+          <source srcset="./challenge/logo-bancomundial.webp" type="image/webp" />
+          <img src="./challenge/logo-bancomundial.webp" alt="Banco Mundial" class="cv-patrocinador__logo" style="width: 140px; filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.7));" />
+        </picture>
+      </div>
+      <button class="cv-btn-votar cv-btn-votar--inactivo" id="cv-btn-votar" disabled aria-label="Votar">
+        VOTAR
+      </button>
+    </div>
+
+    <!-- BLOQUE 2 — Carrusel de cards -->
+    <div class="cv-carrusel" id="cv-carrusel" role="list" aria-label="Participantes">
+
+      <!-- Card 1 — Rey Ruiz (TikTok) -->
+      <article class="cv-card" id="cv-card-1" data-idx="1" data-nombre="Rey Ruiz" data-red="TikTok" role="listitem"
+        tabindex="0" aria-selected="false">
+        <div class="cv-card__header">
+          <span class="cv-card__radio" aria-hidden="true"></span>
+          <div class="cv-card__name-wrap">
+            <p class="cv-card__nombre">Rey Ruiz</p>
+            <span class="cv-card__badge">
+              <img src="/tiktok.svg" alt="" aria-hidden="true" /> TIKTOK
+            </span>
+          </div>
+        </div>
+        <div class="cv-card__video-wrap">
+          <video class="cv-card__video" id="cv-video-1" preload="none" loop playsinline>
+            <source src="/votaciones/videos/video1.mp4" type="video/mp4" />
+          </video>
+          <img class="cv-card__thumb" src="/votaciones/cuadro1.jpg" alt="Rey Ruiz" />
+          <div class="cv-card__controls">
+            <button class="cv-ctrl-btn cv-ctrl-play" data-vid="cv-video-1" aria-label="Reproducir">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d='M8 5v14l11-7z' />
+              </svg>
+            </button>
+            <button class="cv-ctrl-btn cv-ctrl-loop" data-vid="cv-video-1" aria-label="Repetir">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d='M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z' />
+              </svg>
+            </button>
+            <button class="cv-ctrl-btn cv-ctrl-audio" data-vid="cv-video-1" aria-label="Activar audio">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d='M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z' />
+              </svg>
+            </button>
+            <button class="cv-ctrl-btn cv-ctrl-full" data-vid="cv-video-1" aria-label="Pantalla completa">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d='M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z' />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="cv-card__desc">Short mas visto de la semana con alta creatividad</p>
+      </article>
+
+      <!-- Card 2 — Pedro Martinez (Instagram) -->
+      <article class="cv-card" id="cv-card-2" data-idx="2" data-nombre="Pedro Martinez" data-red="Instagram"
+        role="listitem" tabindex="0" aria-selected="false">
+        <div class="cv-card__header">
+          <span class="cv-card__radio" aria-hidden="true"></span>
+          <div class="cv-card__name-wrap">
+            <p class="cv-card__nombre">Pedro Martinez</p>
+            <span class="cv-card__badge">
+              <img src="/instagram.svg" alt="" aria-hidden="true" /> INSTAGRAM
+            </span>
+          </div>
+        </div>
+        <div class="cv-card__video-wrap">
+          <video class="cv-card__video" id="cv-video-2" preload="none" loop playsinline>
+            <source src="/votaciones/videos/video2.mp4" type="video/mp4" />
+          </video>
+          <img class="cv-card__thumb" src="/votaciones/cuadro2.jpg" alt="Pedro Martinez" />
+          <div class="cv-card__controls">
+            <button class="cv-ctrl-btn cv-ctrl-play" data-vid="cv-video-2" aria-label="Reproducir">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d='M8 5v14l11-7z' />
+              </svg>
+            </button>
+            <button class="cv-ctrl-btn cv-ctrl-loop" data-vid="cv-video-2" aria-label="Repetir">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d='M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z' />
+              </svg>
+            </button>
+            <button class="cv-ctrl-btn cv-ctrl-audio" data-vid="cv-video-2" aria-label="Activar audio">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d='M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z' />
+              </svg>
+            </button>
+            <button class="cv-ctrl-btn cv-ctrl-full" data-vid="cv-video-2" aria-label="Pantalla completa">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d='M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z' />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="cv-card__desc">Short mas visto de la semana con alta creatividad</p>
+      </article>
+
+      <!-- Card 3 — Carlos Tejada (Facebook) -->
+      <article class="cv-card" id="cv-card-3" data-idx="3" data-nombre="Carlos Tejada" data-red="Facebook"
+        role="listitem" tabindex="0" aria-selected="false">
+        <div class="cv-card__header">
+          <span class="cv-card__radio" aria-hidden="true"></span>
+          <div class="cv-card__name-wrap">
+            <p class="cv-card__nombre">Carlos Tejada</p>
+            <span class="cv-card__badge">
+              <img src="/redes/facebook.png" alt="" aria-hidden="true" /> FACEBOOK
+            </span>
+          </div>
+        </div>
+        <div class="cv-card__video-wrap">
+          <video class="cv-card__video" id="cv-video-3" preload="none" loop playsinline>
+            <source src="/votaciones/videos/video3.mp4" type="video/mp4" />
+          </video>
+          <img class="cv-card__thumb" src="/votaciones/cuadro3.jpg" alt="Carlos Tejada" />
+          <div class="cv-card__controls">
+            <button class="cv-ctrl-btn cv-ctrl-play" data-vid="cv-video-3" aria-label="Reproducir">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d='M8 5v14l11-7z' />
+              </svg>
+            </button>
+            <button class="cv-ctrl-btn cv-ctrl-loop" data-vid="cv-video-3" aria-label="Repetir">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d='M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z' />
+              </svg>
+            </button>
+            <button class="cv-ctrl-btn cv-ctrl-audio" data-vid="cv-video-3" aria-label="Activar audio">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d='M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z' />
+              </svg>
+            </button>
+            <button class="cv-ctrl-btn cv-ctrl-full" data-vid="cv-video-3" aria-label="Pantalla completa">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d='M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z' />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="cv-card__desc">Short mas visto de la semana con alta creatividad</p>
+      </article>
+
+      <!-- Card 4 — Edgar López (YouTube) -->
+      <article class="cv-card" id="cv-card-4" data-idx="4" data-nombre="Edgar López" data-red="YouTube" role="listitem"
+        tabindex="0" aria-selected="false">
+        <div class="cv-card__header">
+          <span class="cv-card__radio" aria-hidden="true"></span>
+          <div class="cv-card__name-wrap">
+            <p class="cv-card__nombre">Edgar López</p>
+            <span class="cv-card__badge">
+              <img src="/youtube.svg" alt="" aria-hidden="true" /> YOUTUBE
+            </span>
+          </div>
+        </div>
+        <div class="cv-card__video-wrap">
+          <video class="cv-card__video" id="cv-video-4" preload="none" loop playsinline>
+            <source src="/votaciones/videos/video4.mp4" type="video/mp4" />
+          </video>
+          <img class="cv-card__thumb" src="/votaciones/cuadro4.jpg" alt="Edgar López" />
+          <div class="cv-card__controls">
+            <button class="cv-ctrl-btn cv-ctrl-play" data-vid="cv-video-4" aria-label="Reproducir">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d='M8 5v14l11-7z' />
+              </svg>
+            </button>
+            <button class="cv-ctrl-btn cv-ctrl-loop" data-vid="cv-video-4" aria-label="Repetir">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d='M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z' />
+              </svg>
+            </button>
+            <button class="cv-ctrl-btn cv-ctrl-audio" data-vid="cv-video-4" aria-label="Activar audio">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d='M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z' />
+              </svg>
+            </button>
+            <button class="cv-ctrl-btn cv-ctrl-full" data-vid="cv-video-4" aria-label="Pantalla completa">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d='M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z' />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <p class="cv-card__desc">Short mas visto en Youtube con alta creatividad</p>
+      </article>
+
+    </div><!-- /cv-carrusel -->
+
+    <!-- BLOQUE 3 — Normas + Penalizaciones -->
+    <div class="cv-reglas" id="cv-reglas">
+
+      <div class="cv-reglas__col cv-reglas__normas">
+        <h2 class="cv-reglas__titulo cv-reglas__titulo--verde">📜 NORMAS DE TRANSPARENCIA</h2>
+        <ul class="cv-reglas__lista">
+          <li><strong>Un voto</strong> por persona, verificado por sistema.</li>
+          <li>Obligatorio usar el audio oficial de <strong>"Vamos a Ganar"</strong>.</li>
+          <li><strong>Prohibido</strong> el uso de cuentas múltiples o similares.</li>
+          <li><strong>Fair Play</strong> en todo momento con la comunidad.</li>
+        </ul>
+      </div>
+
+      <div class="cv-reglas__arbitro">
+        <p>El General y el Banco Mundial apoyando la transparencia</p>
+        <picture>
+          <source srcset="./votaciones/arbitro.webp" type="image/webp" />
+          <img src="./votaciones/arbitro.png" alt="Árbitro de Transparencia" />
+        </picture>
+      </div>
+
+      <div class="cv-reglas__col cv-reglas__penalizaciones">
+        <h2 class="cv-reglas__titulo cv-reglas__titulo--rojo">🟥 PENALIZACIONES</h2>
+        <ul class="cv-reglas__lista">
+          <li><strong>Descalificación</strong> inmediata por uso de bots o automatización.</li>
+          <li>Cero tolerancia a campañas de <strong>odio o difamación</strong>.</li>
+          <li><strong>Anulación</strong> de votos por comportamiento fraudulento.</li>
+          <li>El organizador tiene la <strong>última decisión</strong> en casos disputados.</li>
+        </ul>
+      </div>
+
+    </div><!-- /cv-reglas -->
+
+    <!-- BLOQUE 4 — Formulario -->
+    <div class="cv-form-wrap" id="cv-form-wrap">
+      <form class="cv-form" id="cv-form" novalidate>
+
+        <p class="cv-form__selected-label" id="cv-form__selected-label">
+          Votando por: <strong id="cv-form__selected-nombre">—</strong>
+        </p>
+
+        <div class="cv-form__row">
+          <label for="cv-nombre" class="cv-form__label">Nombre Completo:</label>
+          <input type="text" id="cv-nombre" name="nombre" class="cv-form__input" placeholder="Tu nombre completo"
+            maxlength="100" />
+          <span class="cv-form__error" id="err-cv-nombre"></span>
+        </div>
+
+        <div class="cv-form__row">
+          <label for="cv-email" class="cv-form__label">Correo Electrónico:</label>
+          <input type="email" id="cv-email" name="email" class="cv-form__input" placeholder="ejemplo@correo.com"
+            maxlength="254" />
+          <span class="cv-form__error" id="err-cv-email"></span>
+        </div>
+
+        <div class="cv-form__row">
+          <label for="cv-phone" class="cv-form__label">WhatsApp / Celular:</label>
+          <div class="cv-form__phone-wrap">
+            <span class="cv-form__flag">🇵🇦 +507</span>
+            <input type="tel" id="cv-phone" name="phone" class="cv-form__input cv-form__input--phone"
+              placeholder="+Código" maxlength="20" />
+          </div>
+          <span class="cv-form__error" id="err-cv-phone"></span>
+        </div>
+
+        <div class="cv-form__row">
+          <label for="cv-mensaje" class="cv-form__label">Mensaje de Apoyo <em>(Opcional):</em></label>
+          <textarea id="cv-mensaje" name="mensaje" class="cv-form__textarea"
+            placeholder="Escribe un mensaje de aliento..." rows="3" maxlength="200"></textarea>
+        </div>
+
+        <!-- Captcha visual -->
+        <div class="cv-form__captcha-row">
+          <div class="cv-captcha-box" id="cv-captcha-box" aria-label="Código de verificación">
+            <span class="cv-captcha-code" id="cv-captcha-display">G-2026</span>
+          </div>
+          <input type="text" id="cv-captcha-input" name="captcha" class="cv-form__input cv-form__input--captcha"
+            placeholder="Transcripción" maxlength="10" autocomplete="off" />
+        </div>
+        <span class="cv-form__error" id="err-cv-captcha"></span>
+
+        <div class="cv-form__robot-row">
+          <label class="cv-form__robot-label">
+            <input type="checkbox" id="cv-robot-check" name="robot" />
+            <span class="cv-form__robot-box"></span>
+            No soy un robot
+          </label>
+        </div>
+        <span class="cv-form__error" id="err-cv-robot"></span>
+
+        <button type="submit" class="cv-btn-confirmar" id="cv-btn-confirmar">
+          CONFIRMAR MI VOTO ⚽
+        </button>
+
+      </form>
+
+      <!-- BLOQUE 5 — Confirmación (oculto hasta enviar) -->
+      <div class="cv-exito" id="cv-exito" hidden>
+        <div class="cv-exito__box">
+          <p class="cv-exito__titulo">¡VOTO REGISTRADO CORRECTAMENTE!</p>
+          <p class="cv-exito__desc">
+            Tu apoyo ha sido contabilizado de forma segura bajo el protocolo Fair Play.
+            Hemos enviado un correo de confirmación a tu bandeja de entrada.
+          </p>
+          <p class="cv-exito__share-label">Comparte esta votación:</p>
+          <div class="cv-exito__share-btns">
+            <a href="https://wa.me/?text=¡Vota%20en%20El%20General%20Legacy!" target="_blank"
+              class="cv-share-btn cv-share-btn--wa" aria-label="Compartir en WhatsApp">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d='M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z' />
+              </svg>
+            </a>
+            <a href="https://www.facebook.com/sharer/sharer.php?u=https://elgenerallegacy.com/votaciones.html"
+              target="_blank" class="cv-share-btn cv-share-btn--fb" aria-label="Compartir en Facebook">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d='M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z' />
+              </svg>
+            </a>
+            <a href="https://twitter.com/intent/tweet?text=¡Vota%20en%20El%20General%20Legacy!&url=https://elgenerallegacy.com/votaciones.html"
+              target="_blank" class="cv-share-btn cv-share-btn--x" aria-label="Compartir en X/Twitter">
+              <svg viewBox="0 0 24 24" fill="currentColor">
+                <path
+                  d='M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.744l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z' />
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div><!-- /cv-exito -->
+
+    </div><!-- /cv-form-wrap -->
+
+  </main><!-- /cv-main -->
+
+  <!-- ═══════════════════════════════════════════
+         POPUP VIDEO
+    ═══════════════════════════════════════════ -->
+  <div class="cv-popup" id="cv-popup" aria-hidden="true">
+    <div class="cv-popup__overlay" id="cv-popup-overlay"></div>
+    <div class="cv-popup__content">
+      <button class="cv-popup__close" id="cv-popup-close" aria-label="Cerrar video">✕</button>
+      <div class="cv-popup__header">
+        <p class="cv-popup__nombre bebas" id="cv-popup-nombre"></p>
+        <span class="cv-popup__badge" id="cv-popup-red"></span>
+      </div>
+      <div class="cv-popup__video-wrap">
+        <video class="cv-popup__video" id="cv-popup-video" controls playsinline preload="none">
+          <source src="" type="video/mp4" />
+        </video>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/votaciones-centro.js"></script>
+</body>
+
+</html>

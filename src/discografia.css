@@ -1,0 +1,1911 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   DISCOGRAFÍA, DISCO Y CANCIÓN — ESTILOS OFICIALES (EL GENERAL LEGACY)
+═══════════════════════════════════════════════════════════════════════════ */
+
+@import url('https://fonts.googleapis.com/css2?family=Roboto+Mono:wght@400;500;700&display=swap');
+
+:root {
+  --disc-bg: #0b0b0b;
+  --disc-card-bg: linear-gradient(180deg, #1b1a16 0%, #121210 100%);
+  --disc-card-inner-bg: #111111;
+  --disc-gold: #f3bb33;
+  --disc-gold-light: #fbe8ae;
+  --disc-gold-dark: #c9931b;
+  --disc-border: rgba(243, 187, 51, 0.45);
+  --disc-border-subtle: rgba(243, 187, 51, 0.25);
+  --disc-text: #ffffff;
+  --disc-text-muted: #cccccc;
+  --disc-container-width: 1140px;
+  --disc-gradient-gold: linear-gradient(180deg, #fbe8ae 0%, #f9c837 50%, #e29627 100%);
+}
+
+.discografia-body {
+  background-color: var(--disc-bg);
+  color: var(--disc-text);
+  font-family: 'Roboto', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.disc-picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+img.is-fallback-icon {
+  object-fit: contain !important;
+  padding: 20%;
+  background: #141412;
+}
+
+/* ─────────────────────────────────────────────
+   HEADER COMPARTIDO (DISCOGRAFÍA / DISCO / CANCIÓN)
+───────────────────────────────────────────── */
+.disc-header {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  height: 86px;
+  background: rgba(11, 11, 11, 0.94);
+  backdrop-filter: blur(10px);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  padding: 0 36px;
+  border-bottom: 1px solid rgba(243, 187, 51, 0.15);
+}
+
+.disc-header-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.disc-menu-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  color: #fff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  cursor: pointer;
+  background: none;
+  border: none;
+  padding: 6px 8px;
+  transition: opacity 0.2s ease;
+}
+
+.disc-menu-trigger:hover {
+  opacity: 0.85;
+}
+
+.disc-menu-bars {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 24px;
+}
+
+.disc-menu-bars span {
+  display: block;
+  width: 100%;
+  height: 2px;
+  background: #ffffff;
+  border-radius: 2px;
+}
+
+.disc-header-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.disc-header-logo {
+  height: 66px;
+  width: auto;
+  object-fit: contain;
+  transition: transform 0.25s ease;
+}
+
+.disc-header-logo:hover {
+  transform: scale(1.04);
+}
+
+.disc-header-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 16px;
+}
+
+.disc-volver-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 10px 26px;
+  border: 1px solid var(--disc-gold);
+  border-radius: 4px;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  background: rgba(20, 20, 20, 0.6);
+  transition: all 0.22s ease;
+}
+
+.disc-volver-btn:hover {
+  background: var(--disc-gold);
+  color: #0b0b0b;
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────
+   MIGAS DE PAN (BREADCRUMBS)
+───────────────────────────────────────────── */
+.disc-breadcrumbs-bar {
+  width: 100%;
+  border-top: 1px solid var(--disc-border);
+  border-bottom: 1px solid var(--disc-border);
+  background: #0e0e0e;
+  padding: 11px 24px;
+}
+
+.disc-breadcrumbs-inner {
+  max-width: var(--disc-container-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 13px;
+  font-family: 'Roboto', sans-serif;
+}
+
+.disc-breadcrumbs-inner a {
+  color: #d8d8d8;
+  transition: color 0.2s ease;
+}
+
+.disc-breadcrumbs-inner a:hover {
+  color: var(--disc-gold);
+}
+
+.disc-bc-sep {
+  color: #777;
+}
+
+.disc-bc-current {
+  color: var(--disc-gold);
+  font-weight: 500;
+}
+
+/* ─────────────────────────────────────────────
+   HERO — PÁGINA PRINCIPAL DE DISCOGRAFÍA
+───────────────────────────────────────────── */
+.disc-hero {
+  text-align: center;
+  padding: 48px 20px 38px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+/* BEBAS_NEUE_TITLE_LARGE: 80px, uppercase, letter-spacing: 4px */
+.disc-gold-gradient-text {
+  background: var(--disc-gradient-gold);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.disc-hero-kicker {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(16px, 2vw, 30px);
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 4px;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+/* LUSITANA_ACCENT: 40px+, dorado lusitana */
+.disc-hero-title {
+  font-family: 'Lusitana', serif;
+  font-size: clamp(36px, 5vw, 68px);
+  font-weight: 700;
+  line-height: 1.12;
+  margin-bottom: 18px;
+}
+
+/* ROBOTO_SUBTITLE: 16px, blanco, Roboto Light */
+.disc-hero-subtitle {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 300;
+  color: #ffffff;
+  max-width: 580px;
+  margin: 0 auto;
+  line-height: 1.5;
+}
+
+.disc-hero-subtitle strong {
+  color: var(--disc-gold);
+  font-weight: 600;
+}
+
+/* ─────────────────────────────────────────────
+   BARRA DE FILTROS Y BUSCADOR DE CANCIONES
+───────────────────────────────────────────── */
+.disc-filter-bar {
+  width: 100%;
+  border-top: 1px solid var(--disc-border);
+  border-bottom: 1px solid var(--disc-border);
+  background: #0d0d0d;
+  padding: 14px 20px;
+}
+
+.disc-filter-inner {
+  max-width: var(--disc-container-width);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.disc-filter-group {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.disc-filter-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 1px;
+  color: #ffffff;
+  margin-right: 6px;
+}
+
+.disc-filter-btn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  padding: 8px 22px;
+  border-radius: 999px;
+  border: 1px solid var(--disc-gold);
+  background: linear-gradient(180deg, #23221f 0%, #0f0f0d 100%);
+  color: #ffffff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.disc-filter-btn:hover {
+  border-color: var(--disc-gold-light);
+  transform: translateY(-1px);
+}
+
+.disc-filter-btn.active {
+  background: var(--disc-gold);
+  color: #0b0b0b;
+  border-color: var(--disc-gold);
+  font-weight: 700;
+  box-shadow: 0 0 14px rgba(243, 187, 51, 0.35);
+}
+
+.disc-search-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.disc-search-tag {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  padding: 8px 20px;
+  border-radius: 999px;
+  border: 1px solid var(--disc-gold);
+  background: linear-gradient(180deg, #23221f 0%, #0f0f0d 100%);
+  color: var(--disc-gold);
+  text-transform: uppercase;
+}
+
+.disc-search-input-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.disc-search-icon {
+  position: absolute;
+  left: 14px;
+  width: 15px;
+  height: 15px;
+  color: var(--disc-gold);
+  pointer-events: none;
+}
+
+.disc-search-input {
+  width: 240px;
+  padding: 8px 32px 8px 38px;
+  border-radius: 999px;
+  border: 1px solid var(--disc-gold);
+  background: #141412;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  outline: none;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.disc-search-input::placeholder {
+  color: #777777;
+}
+
+.disc-search-input:focus {
+  box-shadow: 0 0 12px rgba(243, 187, 51, 0.3);
+  border-color: var(--disc-gold-light);
+}
+
+.disc-search-clear {
+  position: absolute;
+  right: 11px;
+  color: #999;
+  font-size: 13px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  display: none;
+}
+
+.disc-search-clear:hover {
+  color: #fff;
+}
+
+/* ─────────────────────────────────────────────
+   CONTENEDOR PRINCIPAL Y BOTÓN EXPANDIR TODO
+───────────────────────────────────────────── */
+.disc-main-container {
+  width: 100%;
+  max-width: var(--disc-container-width);
+  margin: 0 auto;
+  padding: 22px 20px 80px;
+  flex: 1;
+}
+
+.disc-controls-row {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.disc-expand-all-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border: 1.5px solid var(--disc-gold);
+  border-radius: 8px;
+  background: #161512;
+  color: #ffffff;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.disc-expand-all-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+.disc-expand-all-btn:hover {
+  background: rgba(243, 187, 51, 0.15);
+  box-shadow: 0 0 12px rgba(243, 187, 51, 0.25);
+}
+
+/* ─────────────────────────────────────────────
+   CARD DE DISCO EXPANDIBLE (discografia.html)
+───────────────────────────────────────────── */
+.disc-albums-list {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.disc-album-card {
+  background: var(--disc-card-bg);
+  border: 1px solid var(--disc-border);
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  transition: border-color 0.25s ease;
+}
+
+.disc-album-card:hover {
+  border-color: rgba(243, 187, 51, 0.75);
+}
+
+.disc-album-top {
+  display: grid;
+  grid-template-columns: 108px minmax(220px, 1.5fr) 0.7fr 0.7fr 1.2fr auto;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 26px 18px;
+}
+
+.disc-album-cover-wrap {
+  width: 100px;
+  height: 100px;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: #0a0a0a;
+  flex-shrink: 0;
+}
+
+.disc-album-cover {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.disc-album-identity {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.disc-category-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 25px;
+  letter-spacing: 1px;
+  color: var(--disc-gold);
+  line-height: 1;
+}
+
+.disc-category-badge img {
+  width: 22px;
+  height: 22px;
+}
+
+.disc-album-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 25px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+}
+
+.disc-album-title a:hover {
+  color: var(--disc-gold);
+}
+
+.disc-stat-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 6px;
+}
+
+.disc-stat-header {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.8px;
+  color: var(--disc-gold);
+}
+
+.disc-stat-header img {
+  width: 16px;
+  height: 16px;
+}
+
+.disc-stat-value {
+  font-family: 'Roboto', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.disc-formats-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.disc-format-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 3px;
+}
+
+.disc-format-item img {
+  width: 20px;
+  height: 20px;
+}
+
+.disc-format-item span {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.disc-ver-info-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 30px;
+  border-radius: 8px;
+  background: var(--disc-gold);
+  color: #0b0b0b;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 19px;
+  letter-spacing: 1px;
+  box-shadow: 0 0 18px rgba(243, 187, 51, 0.45);
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.disc-ver-info-btn:hover {
+  background: var(--disc-gold-light);
+  transform: translateY(-1px);
+  box-shadow: 0 0 24px rgba(243, 187, 51, 0.7);
+}
+
+/* Barra divisora y botón toggle "CANCIONES" */
+.disc-toggle-divider {
+  position: relative;
+  border-top: 1px solid var(--disc-border);
+  padding: 18px 26px 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.disc-toggle-circle-btn {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #171612;
+  border: 1.5px solid var(--disc-gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.22s ease;
+}
+
+.disc-toggle-circle-btn img {
+  width: 18px;
+  height: 18px;
+  transition: transform 0.25s ease;
+}
+
+.disc-album-card.is-collapsed .disc-toggle-circle-btn img {
+  transform: rotate(180deg);
+}
+
+.disc-toggle-label-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.8px;
+  color: var(--disc-gold);
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 2px 10px;
+}
+
+.disc-toggle-label-btn img {
+  width: 15px;
+  height: 15px;
+}
+
+.disc-toggle-label-btn:hover {
+  color: var(--disc-gold-light);
+}
+
+/* ─────────────────────────────────────────────
+   TABLA / GRID DE CANCIONES (COMPARTIDO)
+───────────────────────────────────────────── */
+.disc-tracks-panel {
+  padding: 0 26px 14px;
+}
+
+.disc-album-card.is-collapsed .disc-tracks-panel {
+  display: none;
+}
+
+.disc-tracks-header {
+  display: grid;
+  grid-template-columns: 1fr 95px 95px 95px 105px;
+  align-items: center;
+  padding: 6px 8px 10px;
+  border-bottom: 1px solid var(--disc-border);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.8px;
+  color: var(--disc-gold);
+}
+
+.disc-tracks-header span:first-child {
+  padding-left: 52px;
+}
+
+.disc-tracks-header span:not(:first-child) {
+  text-align: center;
+}
+
+.disc-track-row {
+  display: grid;
+  grid-template-columns: 1fr 95px 95px 95px 105px;
+  align-items: center;
+  padding: 11px 8px;
+  border-bottom: 1px solid var(--disc-border-subtle);
+  transition: background 0.18s ease;
+}
+
+.disc-track-row:last-child {
+  border-bottom: none;
+}
+
+.disc-track-row:hover {
+  background: rgba(243, 187, 51, 0.05);
+}
+
+.disc-track-row.is-search-match {
+  background: rgba(243, 187, 51, 0.11);
+}
+
+.disc-track-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.disc-track-play-btn {
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: transform 0.18s ease;
+}
+
+.disc-track-play-btn:hover {
+  transform: scale(1.08);
+}
+
+.disc-track-play-btn .track-play-icon {
+  width: 34px;
+  height: 34px;
+}
+
+.disc-track-name {
+  font-family: 'Roboto', sans-serif;
+  font-size: 15.5px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.disc-track-name a:hover {
+  color: var(--disc-gold);
+}
+
+.disc-track-cell {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  text-align: center;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.disc-track-cell img {
+  width: 15px;
+  height: 15px;
+}
+
+.disc-track-action-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.18s ease, transform 0.18s ease;
+}
+
+.disc-track-action-link img {
+  width: 15px;
+  height: 15px;
+}
+
+.disc-track-action-link:hover {
+  color: var(--disc-gold);
+  transform: translateY(-1px);
+}
+
+.disc-track-ver-mas-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6px 16px;
+  border-radius: 6px;
+  background: var(--disc-gold);
+  color: #0b0b0b;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 13px;
+  letter-spacing: 0.7px;
+  transition: all 0.18s ease;
+  margin: 0 auto;
+}
+
+.disc-track-ver-mas-btn:hover {
+  background: var(--disc-gold-light);
+  transform: translateY(-1px);
+}
+
+/* Botón CARGAR MÁS / Scroll Infinito */
+.disc-load-more-wrap {
+  margin-top: 28px;
+  text-align: center;
+}
+
+.disc-load-more-btn {
+  width: 100%;
+  padding: 13px 24px;
+  border-radius: 8px;
+  border: 1px solid var(--disc-gold);
+  background: #111110;
+  color: var(--disc-gold);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 17px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.disc-load-more-btn:hover {
+  background: rgba(243, 187, 51, 0.14);
+}
+
+/* Estado vacío de búsqueda */
+.disc-empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  border: 1px dashed var(--disc-border);
+  border-radius: 14px;
+  background: rgba(20, 20, 18, 0.6);
+}
+
+.disc-empty-state h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  color: var(--disc-gold);
+  margin-bottom: 8px;
+}
+
+.disc-empty-state p {
+  color: #cccccc;
+  font-size: 15px;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PÁGINA DE DETALLE DEL DISCO (disco.html)
+═══════════════════════════════════════════════════════════════════════════ */
+.disco-hero-card {
+  background: var(--disc-card-bg);
+  border: 1px solid var(--disc-border);
+  border-radius: 14px;
+  padding: 28px 32px;
+  display: grid;
+  grid-template-columns: 270px 1.2fr 1fr;
+  gap: 36px;
+  align-items: start;
+  margin-bottom: 36px;
+}
+
+.disco-gallery-col {
+  background: #0d0d0d;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.disco-main-img-btn {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  border-radius: 4px;
+  overflow: hidden;
+  display: block;
+  cursor: zoom-in;
+  background: #050505;
+}
+
+.disco-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.disco-main-img-btn:hover .disco-main-img {
+  transform: scale(1.03);
+}
+
+.disco-thumbs-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.disco-thumb-btn {
+  width: 46px;
+  height: 46px;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.7;
+  transition: all 0.2s ease;
+}
+
+.disco-thumb-btn.active,
+.disco-thumb-btn:hover {
+  border-color: var(--disc-gold);
+  opacity: 1;
+}
+
+.disco-thumb-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.disco-info-center {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 6px;
+}
+
+.disco-main-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: clamp(26px, 3vw, 34px);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.18;
+  margin-bottom: 8px;
+}
+
+.disco-meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.disco-meta-row {
+  display: grid;
+  grid-template-columns: 125px 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.disco-meta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.8px;
+  color: var(--disc-gold);
+}
+
+.disco-meta-label img {
+  width: 18px;
+  height: 18px;
+}
+
+.disco-meta-value {
+  font-family: 'Roboto', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.disco-info-right {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-top: 72px;
+}
+
+.disco-right-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.disco-right-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 0.8px;
+  color: var(--disc-gold);
+}
+
+.disco-right-title img {
+  width: 20px;
+  height: 20px;
+}
+
+.disco-right-content {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.4;
+}
+
+/* Secciones con título dorado + icono (CANCIONES, CRÉDITOS, VIDEOS, DATOS) */
+.disc-section-block {
+  margin-bottom: 36px;
+}
+
+.disc-section-heading {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 25px;
+  letter-spacing: 1px;
+  color: var(--disc-gold);
+  margin-bottom: 12px;
+  padding-left: 4px;
+}
+
+.disc-section-heading img {
+  width: 22px;
+  height: 22px;
+}
+
+.disc-section-card {
+  background: var(--disc-card-bg);
+  border: 1px solid var(--disc-border);
+  border-radius: 14px;
+  padding: 18px 26px;
+}
+
+/* Grid de Créditos */
+.disco-credits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 24px;
+  padding: 8px 4px;
+}
+
+.disco-credit-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.disco-credit-photo-wrap {
+  width: 92px;
+  height: 92px;
+  border-radius: 4px;
+  overflow: hidden;
+  flex-shrink: 0;
+  background: #0d0d0d;
+  border: 1px solid rgba(243, 187, 51, 0.25);
+}
+
+.disco-credit-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.disco-credit-text {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.disco-credit-name {
+  font-family: 'Roboto', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--disc-gold);
+}
+
+.disco-credit-role {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  color: #ffffff;
+}
+
+/* Grid de Videos de YouTube */
+.disco-videos-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+  gap: 22px;
+  padding: 8px 4px;
+}
+
+.disco-video-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  cursor: pointer;
+  text-align: left;
+  background: none;
+  border: none;
+  color: inherit;
+}
+
+.disco-video-thumb-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  background: #050505;
+  border-radius: 4px;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.disco-video-thumb {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.25s ease;
+}
+
+.disco-video-card:hover .disco-video-thumb {
+  transform: scale(1.05);
+}
+
+.disco-video-play-badge {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.32);
+  opacity: 0.85;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+
+.disco-video-card:hover .disco-video-play-badge {
+  opacity: 1;
+  background: rgba(0, 0, 0, 0.15);
+}
+
+.disco-video-play-badge img {
+  width: 44px;
+  height: 44px;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.7));
+}
+
+.disco-video-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--disc-gold);
+  line-height: 1.35;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   PÁGINA DE DETALLE DE CANCIÓN (cancion.html)
+═══════════════════════════════════════════════════════════════════════════ */
+.cancion-hero-card {
+  background: var(--disc-card-bg);
+  border: 1px solid var(--disc-border);
+  border-radius: 14px;
+  padding: 26px 32px;
+  margin-bottom: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.cancion-top-grid {
+  display: grid;
+  grid-template-columns: 170px 1fr;
+  gap: 30px;
+  align-items: center;
+}
+
+.cancion-default-img-box {
+  width: 170px;
+  height: 170px;
+  border-radius: 6px;
+  background: #141414;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+}
+
+.cancion-default-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cancion-meta-col {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.cancion-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+  color: var(--disc-gold);
+  line-height: 1;
+}
+
+.cancion-kicker img {
+  width: 22px;
+  height: 22px;
+}
+
+.cancion-main-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: clamp(24px, 3vw, 32px);
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 6px;
+}
+
+.cancion-info-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cancion-info-row {
+  display: grid;
+  grid-template-columns: 115px 1fr;
+  align-items: center;
+  gap: 12px;
+}
+
+.cancion-info-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 0.7px;
+  color: var(--disc-gold);
+}
+
+.cancion-info-label img {
+  width: 15px;
+  height: 15px;
+}
+
+.cancion-info-val {
+  font-family: 'Roboto', sans-serif;
+  font-size: 17px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cancion-info-val a {
+  color: #ffffff;
+  text-decoration: none;
+  border-bottom: 1px dashed rgba(243, 187, 51, 0.5);
+  transition: color 0.2s ease;
+}
+
+.cancion-info-val a:hover {
+  color: var(--disc-gold);
+}
+
+/* Reproductor de Audio Inferior (Ancho Completo de la Card) */
+.cancion-player-bar {
+  display: grid;
+  grid-template-columns: 170px 1fr auto;
+  align-items: center;
+  gap: 30px;
+  padding-top: 6px;
+}
+
+.cancion-play-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  background: none;
+  border: none;
+  transition: transform 0.18s ease;
+}
+
+.cancion-play-toggle-btn:hover {
+  transform: scale(1.03);
+}
+
+.cancion-play-toggle-btn img,
+.cancion-play-toggle-btn svg {
+  width: 40px;
+  height: 40px;
+}
+
+.cancion-timeline-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+.cancion-timeline-range {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 3px;
+  background: rgba(243, 187, 51, 0.3);
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+.cancion-timeline-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--disc-gold);
+  cursor: pointer;
+  box-shadow: 0 0 8px rgba(243, 187, 51, 0.8);
+}
+
+.cancion-timeline-range::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--disc-gold);
+  cursor: pointer;
+  border: none;
+}
+
+.cancion-time-display {
+  font-family: 'Roboto', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  color: #ffffff;
+  min-width: 52px;
+  text-align: right;
+}
+
+/* Sección Letra en cancion.html */
+.cancion-lyrics-card {
+  background: var(--disc-card-bg);
+  border: 1px solid var(--disc-border);
+  border-radius: 14px;
+  padding: 20px 26px 26px;
+  margin-bottom: 32px;
+}
+
+.cancion-lyrics-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 14px;
+}
+
+.cancion-lyrics-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.cancion-lyrics-title img {
+  width: 22px;
+  height: 22px;
+}
+
+.cancion-copy-btn {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 6px;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.cancion-copy-btn img {
+  width: 22px;
+  height: 22px;
+  filter: brightness(1.2);
+}
+
+.cancion-copy-btn:hover {
+  background: rgba(243, 187, 51, 0.16);
+  transform: scale(1.06);
+}
+
+/* Canvas de Letra (tipo mono) */
+.disc-lyrics-canvas {
+  background: #111111;
+  border: 1px solid var(--disc-border);
+  border-radius: 10px;
+  padding: 26px 30px;
+  max-height: 490px;
+  overflow-y: auto;
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  color: #f0f0f0;
+}
+
+.disc-lyrics-canvas::-webkit-scrollbar {
+  width: 6px;
+}
+
+.disc-lyrics-canvas::-webkit-scrollbar-track {
+  background: #161616;
+  border-radius: 6px;
+}
+
+.disc-lyrics-canvas::-webkit-scrollbar-thumb {
+  background: #e0e0e0;
+  border-radius: 6px;
+}
+
+.disc-lyrics-heading {
+  font-family: 'Roboto', sans-serif;
+  font-size: 22px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 22px;
+}
+
+.disc-lyrics-pre {
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  font-size: 16px;
+  line-height: 1.65;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  color: #eaeaea;
+  margin: 0;
+}
+
+/* Canvas de Datos de Interés / Información (.md) */
+.cancion-datos-canvas {
+  background: #111111;
+  border: 1px solid var(--disc-border);
+  border-radius: 10px;
+  padding: 24px 28px;
+  font-family: 'Roboto Mono', 'Courier New', monospace;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #eaeaea;
+}
+
+.cancion-datos-canvas h1,
+.cancion-datos-canvas h2,
+.cancion-datos-canvas h3,
+.cancion-datos-canvas strong {
+  font-family: 'Roboto', sans-serif;
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.cancion-datos-canvas p {
+  margin-bottom: 14px;
+}
+
+.cancion-datos-canvas p:last-child {
+  margin-bottom: 0;
+}
+
+.cancion-datos-canvas a {
+  color: var(--disc-gold);
+  text-decoration: underline;
+}
+
+/* ─────────────────────────────────────────────
+   MODALES (POPUP DE LETRA, VIDEO Y LIGHTBOX)
+───────────────────────────────────────────── */
+.disc-modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(6px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.disc-modal-overlay.active {
+  display: flex;
+}
+
+.disc-modal-card {
+  width: 100%;
+  max-width: 720px;
+  background: linear-gradient(180deg, #1b1a16 0%, #10100e 100%);
+  border: 1px solid var(--disc-gold);
+  border-radius: 14px;
+  padding: 22px 26px 26px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.85);
+}
+
+.disc-video-modal-card {
+  max-width: 860px;
+}
+
+.disc-image-modal-card {
+  max-width: 640px;
+}
+
+.disc-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.disc-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.disc-modal-icon {
+  width: 26px;
+  height: 26px;
+}
+
+.disc-modal-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 26px;
+  letter-spacing: 1px;
+  color: var(--disc-gold);
+  line-height: 1.1;
+}
+
+.disc-modal-subtitle {
+  font-size: 13px;
+  color: #bbbbbb;
+}
+
+.disc-modal-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.disc-icon-action-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--disc-border);
+  background: #141412;
+}
+
+.disc-icon-action-btn img {
+  width: 18px;
+  height: 18px;
+}
+
+.disc-icon-action-btn:hover {
+  border-color: var(--disc-gold);
+}
+
+.disc-modal-close {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+  border: 1px solid var(--disc-border);
+  background: #141412;
+  color: #ffffff;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.disc-modal-close:hover {
+  background: var(--disc-gold);
+  color: #0b0b0b;
+}
+
+.disc-video-embed-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #000;
+}
+
+.disc-video-embed-wrap iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.disc-image-lightbox-body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #090909;
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.disc-lightbox-img {
+  max-width: 100%;
+  max-height: 72vh;
+  object-fit: contain;
+  border-radius: 6px;
+}
+
+/* Toast Flotante */
+.disc-toast {
+  position: fixed;
+  bottom: 28px;
+  right: 28px;
+  z-index: 1500;
+  background: #171612;
+  border: 1px solid var(--disc-gold);
+  color: #ffffff;
+  padding: 12px 22px;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+  transition: all 0.25s ease;
+}
+
+.disc-toast.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ─────────────────────────────────────────────
+   RESPONSIVE DESIGN (TABLET Y MOBILE)
+───────────────────────────────────────────── */
+@media (max-width: 992px) {
+  .disc-album-top {
+    grid-template-columns: 92px 1fr 1fr;
+    gap: 16px;
+  }
+
+  .disc-ver-info-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+
+  .disco-hero-card {
+    grid-template-columns: 220px 1fr;
+  }
+
+  .disco-info-right {
+    grid-column: 1 / -1;
+    padding-top: 8px;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 32px;
+  }
+}
+
+@media (max-width: 768px) {
+  .disc-header {
+    padding: 0 16px;
+    height: 72px;
+  }
+
+  .disc-header-logo {
+    height: 50px;
+  }
+
+  .disc-filter-inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .disc-search-group {
+    width: 100%;
+  }
+
+  .disc-search-input-wrap,
+  .disc-search-input {
+    width: 100%;
+    flex: 1;
+  }
+
+  .disc-album-top {
+    grid-template-columns: 80px 1fr;
+    padding: 16px;
+  }
+
+  .disc-stat-col {
+    align-items: flex-start;
+    text-align: left;
+  }
+
+  .disc-tracks-panel {
+    padding: 0 14px 12px;
+    overflow-x: auto;
+  }
+
+  .disc-tracks-header,
+  .disc-track-row {
+    min-width: 540px;
+  }
+
+  .disco-hero-card {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+
+  .disco-gallery-col {
+    max-width: 300px;
+    margin: 0 auto;
+  }
+
+  .cancion-top-grid {
+    grid-template-columns: 1fr;
+    text-align: left;
+  }
+
+  .cancion-default-img-box {
+    margin: 0 auto;
+  }
+
+  .cancion-player-bar {
+    grid-template-columns: auto 1fr auto;
+    gap: 14px;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   SECCIÓN DE COMENTARIOS MODERADOS (DISCO Y CANCIÓN)
+───────────────────────────────────────────── */
+.disc-comments-count-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 26px;
+  height: 24px;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: rgba(243, 187, 51, 0.16);
+  border: 1px solid var(--disc-gold);
+  color: var(--disc-gold);
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.disc-comments-grid-layout {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.disc-comments-subhead {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 0.8px;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.disc-comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+.disc-comments-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.disc-comments-list::-webkit-scrollbar-thumb {
+  background: rgba(243, 187, 51, 0.45);
+  border-radius: 6px;
+}
+
+.disc-comment-item {
+  background: #111110;
+  border: 1px solid rgba(243, 187, 51, 0.25);
+  border-radius: 10px;
+  padding: 13px 16px;
+}
+
+.disc-comment-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 6px;
+}
+
+.disc-comment-author {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--disc-gold);
+}
+
+.disc-comment-date {
+  font-size: 12px;
+  color: #888888;
+}
+
+.disc-comment-body {
+  font-size: 14px;
+  line-height: 1.5;
+  color: #e8e8e8;
+  word-wrap: break-word;
+}
+
+.disc-comments-empty {
+  background: #111110;
+  border: 1px dashed rgba(243, 187, 51, 0.28);
+  border-radius: 10px;
+  padding: 24px 18px;
+  text-align: center;
+  color: #aaaaaa;
+  font-size: 14px;
+}
+
+.disc-comment-form {
+  background: #121210;
+  border: 1px solid rgba(243, 187, 51, 0.3);
+  border-radius: 10px;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.disc-comment-moderation-note {
+  font-size: 12.5px;
+  color: #b8b8b8;
+  line-height: 1.4;
+  margin-top: -4px;
+}
+
+.disc-comment-input,
+.disc-comment-textarea {
+  width: 100%;
+  padding: 10px 13px;
+  border-radius: 7px;
+  border: 1px solid rgba(243, 187, 51, 0.38);
+  background: #0b0b0a;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  outline: none;
+}
+
+.disc-comment-input:focus,
+.disc-comment-textarea:focus {
+  border-color: var(--disc-gold);
+  box-shadow: 0 0 10px rgba(243, 187, 51, 0.22);
+}
+
+.disc-comment-textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.disc-comment-pending-banner {
+  background: rgba(39, 174, 96, 0.14);
+  border: 1px solid rgba(46, 204, 113, 0.5);
+  color: #e8f8f0;
+  border-radius: 8px;
+  padding: 10px 13px;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.disc-comment-submit-btn {
+  align-self: flex-end;
+  padding: 10px 24px;
+  border-radius: 7px;
+  background: var(--disc-gold);
+  color: #0b0b0b;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.9px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.disc-comment-submit-btn:hover {
+  background: var(--disc-gold-light);
+  transform: translateY(-1px);
+}
+
+.disc-comment-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 820px) {
+  .disc-comments-grid-layout {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Explora la carrera musical de El General (Edgardo Franco): discografía oficial, álbumes, sencillos, EPs, colaboraciones, historia de cada tema y letras." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Discografía & Música — El General Legacy" />
+  <meta property="og:description"
+    content="Explora la carrera musical de El General, sus lanzamientos, historia de cada tema, letras y discos." />
+  <meta property="og:type" content="website" />
+  <title>Discografía & Música | El General Legacy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lusitana:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <link rel="stylesheet" href="./src/discografia.css" />
+</head>
+
+<body class="discografia-body">
+
+  <!-- ═══════════════════════════════════════════
+         HEADER PRINCIPAL (ESTILO INDEX + DESIGN)
+    ═══════════════════════════════════════════ -->
+  <header class="disc-header" id="site-header">
+    <div class="disc-header-left">
+      <button class="disc-menu-trigger" id="hamburger-btn" aria-label="Abrir menú">
+        <span class="disc-menu-bars">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+
+      <div class="official-badge desktop-only">
+        <img src="./oficial.svg" alt="Sitio oficial" class="badge-icon" />
+        <span class="badge-text">Sitio Web Oficial | <em class="lusitana accent">El General</em></span>
+      </div>
+    </div>
+
+    <div class="disc-header-center">
+      <a href="./index.html" class="logo-link" aria-label="El General Legacy — Inicio">
+        <img src="./logo_general.png" alt="El General Legacy" class="disc-header-logo" />
+      </a>
+    </div>
+
+    <div class="disc-header-right">
+      <nav class="social-nav desktop-only" aria-label="Redes sociales">
+        <a href="https://www.youtube.com/@elgeneral-oficial" class="social-icon-btn" aria-label="YouTube"
+          target="_blank" rel="noopener noreferrer">
+          <img src="./youtube.svg" alt="YouTube" />
+        </a>
+        <a href="https://www.instagram.com/elgeneraloficial/" class="social-icon-btn" aria-label="Instagram"
+          target="_blank" rel="noopener noreferrer">
+          <img src="./instagram.svg" alt="Instagram" />
+        </a>
+        <a href="https://www.tiktok.com/@el_general.oficial" class="social-icon-btn" aria-label="TikTok" target="_blank"
+          rel="noopener noreferrer">
+          <img src="./tiktok.svg" alt="TikTok" />
+        </a>
+        <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" class="social-icon-btn"
+          aria-label="Spotify" target="_blank" rel="noopener noreferrer">
+          <img src="./spotify.svg" alt="Spotify" />
+        </a>
+        <a href="https://music.apple.com/us/artist/el-general/332027" class="social-icon-btn" aria-label="Apple Music"
+          target="_blank" rel="noopener noreferrer">
+          <img src="./apple.svg" alt="Apple Music" />
+        </a>
+      </nav>
+      <button class="subscribe-btn" id="subscribe-btn">Suscríbete</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+         DRAWER (MENÚ LATERAL)
+    ═══════════════════════════════════════════ -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" aria-label="Cerrar menú">✕</button>
+
+    <div class="drawer-logo">
+      <img src="./logo_general.png" alt="El General Legacy" />
+    </div>
+
+    <div class="drawer-badge">
+      <img src="./oficial.svg" alt="Sitio oficial" />
+      <span>Sitio Web Oficial | <em class="lusitana accent">El General</em></span>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="./index.html" class="drawer-link">Inicio</a></li>
+        <li><a href="./discografia.html" class="drawer-link">Discografía</a></li>
+        <li><a href="./archivo.html" class="drawer-link">Archivo Histórico</a></li>
+        <li><a href="./curiosidades.html" class="drawer-link">Curiosidades</a></li>
+        <li><a href="./blog.html" class="drawer-link">Blog y Noticias</a></li>
+        <li><a href="./index.html#sobre-general" class="drawer-link">Sobre "El General"</a></li>
+        <li><a href="./index.html#galeria" class="drawer-link">Galería</a></li>
+        <li><a href="./index.html#historia-scroll-wrapper" class="drawer-link">Historia</a></li>
+        <li><a href="./index.html#anecdotas" class="drawer-link">Tu Historia</a></li>
+        <li><a href="./biografia.html" class="drawer-link">Para el Lector</a></li>
+      </ul>
+    </nav>
+
+    <nav class="drawer-social mobile-drawer-social" aria-label="Redes sociales">
+      <a href="https://www.youtube.com/@elgeneral-oficial" class="social-icon-btn" aria-label="YouTube"
+        target="_blank"><img src="./youtube.svg" alt="YouTube" /></a>
+      <a href="https://www.instagram.com/elgeneraloficial/" class="social-icon-btn" aria-label="Instagram"
+        target="_blank"><img src="./instagram.svg" alt="Instagram" /></a>
+      <a href="https://www.tiktok.com/@el_general.oficial" class="social-icon-btn" aria-label="TikTok"
+        target="_blank"><img src="./tiktok.svg" alt="TikTok" /></a>
+      <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" class="social-icon-btn"
+        aria-label="Spotify" target="_blank"><img src="./spotify.svg" alt="Spotify" /></a>
+      <a href="https://music.apple.com/us/artist/el-general/332027" class="social-icon-btn" aria-label="Apple Music"
+        target="_blank"><img src="./apple.svg" alt="Apple Music" /></a>
+    </nav>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+         HERO DISCOGRAFÍA
+    ═══════════════════════════════════════════ -->
+  <section class="disc-hero">
+    <p class="disc-hero-kicker">CARRERA ARTÍSTICA</p>
+    <h1 class="disc-hero-title disc-gold-gradient-text">Discografía &amp; Música</h1>
+    <p class="disc-hero-subtitle">
+      Explora la carrera musical de <strong>El General</strong>, sus lanzamientos, historia de cada tema, letras,
+      discos.
+    </p>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         BARRA DE FILTROS Y BÚSQUEDA
+    ═══════════════════════════════════════════ -->
+  <section class="disc-filter-bar" aria-label="Filtros de discografía">
+    <div class="disc-filter-inner">
+      <div class="disc-filter-group" id="disc-filter-buttons">
+        <span class="disc-filter-label">FILTRAR POR</span>
+        <button type="button" class="disc-filter-btn active" data-filter="todos">TODOS</button>
+        <button type="button" class="disc-filter-btn" data-filter="albums">ALBUMS</button>
+        <button type="button" class="disc-filter-btn" data-filter="sencillos">SENCILLOS Y EPS</button>
+        <button type="button" class="disc-filter-btn" data-filter="colaboraciones">COLABORACIONES</button>
+      </div>
+
+      <div class="disc-search-group">
+        <label for="disc-song-search" class="disc-search-tag">BUSCAR CANCIÓN</label>
+        <div class="disc-search-input-wrap">
+          <svg class="disc-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="disc-song-search" class="disc-search-input" placeholder="Nombre de canción"
+            autocomplete="off" />
+          <button type="button" id="disc-song-search-clear" class="disc-search-clear"
+            aria-label="Limpiar búsqueda">✕</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         LISTADO DE DISCOS (CARDS EXPANDIBLES)
+    ═══════════════════════════════════════════ -->
+  <main class="disc-main-container">
+    <!-- Botón Expandir Todo / Contraer Todo en nueva línea a la izquierda -->
+    <div class="disc-controls-row">
+      <button type="button" class="disc-expand-all-btn" id="disc-toggle-all-btn" data-state="expanded">
+        <img src="./discografia/iconos/expand.svg" alt="" />
+        <span id="disc-toggle-all-text">CONTRAER TODO</span>
+      </button>
+    </div>
+
+    <!-- Contenedor de cards de discos -->
+    <div class="disc-albums-list" id="disc-albums-list">
+      <!-- Renderizado dinámico por src/discografia.js -->
+    </div>
+
+    <!-- Estado vacío si ninguna canción/categoría coincide -->
+    <div class="disc-empty-state" id="disc-empty-state" style="display: none;">
+      <h3>No se encontraron discos</h3>
+      <p>Prueba seleccionando otra categoría o buscando otro nombre de canción.</p>
+    </div>
+
+    <!-- Botón Cargar Más + Sentinel para Scroll Infinito (8 discos por página) -->
+    <div class="disc-load-more-wrap" id="disc-load-more-wrap" style="display: none;">
+      <button type="button" class="disc-load-more-btn" id="disc-load-more-btn">CARGAR MÁS</button>
+    </div>
+    <div id="disc-infinite-sentinel" style="height: 1px;"></div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+         MODAL SUSCRÍBETE
+    ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="subscribe-modal-overlay">
+    <div class="subscribe-modal" id="subscribe-modal" role="dialog" aria-modal="true"
+      aria-label="Suscríbete a El General">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
+      <div class="modal-logo">
+        <img src="./Logo.svg" alt="El General Legacy" />
+      </div>
+      <h2 class="modal-title">Únete al <span class="accent">Legado</span></h2>
+      <p class="modal-subtitle">Elige cómo quieres mantenerte conectado</p>
+
+      <div class="subscribe-options">
+        <div class="subscribe-option" id="option-email">
+          <div class="option-icon">✉</div>
+          <h3>Por Email</h3>
+          <p>Recibe noticias y contenido exclusivo en tu correo</p>
+          <div class="option-form" id="email-form">
+            <input type="email" placeholder="tu@email.com" class="subscribe-input" id="subscribe-email" />
+            <button class="subscribe-submit-btn" id="submit-email">Suscribirme</button>
+          </div>
+        </div>
+
+        <div class="subscribe-divider">ó</div>
+
+        <div class="subscribe-option" id="option-phone">
+          <div class="option-icon">📱</div>
+          <h3>Por WhatsApp / Telegram</h3>
+          <p>Únete a nuestros canales y grupos oficiales</p>
+          <div class="option-form" id="phone-form">
+            <input type="tel" placeholder="+1 (000) 000-0000" class="subscribe-input" id="subscribe-phone" />
+            <button class="subscribe-submit-btn" id="submit-phone">Unirme</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+  <footer class="blog-footer">
+    <div class="blog-footer-container">
+      <div class="blog-footer-brand">
+        <img src="./logo_general.png" alt="El General Legacy" class="blog-footer-logo" />
+        <p class="blog-footer-tagline lusitana accent">El Legado de "El General"</p>
+      </div>
+
+      <nav class="blog-footer-nav" aria-label="Navegación del pie">
+        <a href="./index.html">Inicio</a>
+        <a href="./discografia.html">Discografía</a>
+        <a href="./archivo.html">Archivo Histórico</a>
+        <a href="./blog.html">Blog y Noticias</a>
+        <a href="./index.html#sobre-general">Sobre El General</a>
+        <a href="./index.html#galeria">Galería</a>
+        <a href="./biografia.html">Para el Lector</a>
+      </nav>
+
+      <p class="blog-footer-copy">
+        © 2026 El General Legacy. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/discografia.js"></script>
+</body>
+
+</html>

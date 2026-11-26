@@ -1,0 +1,204 @@
+<section class="comentarios-section" id="comentarios" aria-label="Sección de Comentarios">
+
+  <!-- Fondo Degradado Radial -->
+  <div class="comentarios-bg-radial" aria-hidden="true">
+    <img src="./dorado_radial.png" alt="" />
+  </div>
+
+  <!-- Titular -->
+  <div class="comentarios-header">
+    <p class="comentarios-subtitulo bebas">DEJA TU HUELLA</p>
+    <h2 class="comentarios-titulo lusitana gold-gradient-text">Comentarios</h2>
+  </div>
+
+  <!-- Contenedor (Formato Tablet Dorada) -->
+  <div class="tablet-container">
+    <div class="tablet-sensor"></div>
+
+    <div class="tablet-screen">
+      <p class="form-subtitulo bebas">ESCRIBE TU MENSAJE</p>
+      <hr class="form-divider" />
+      <h3 class="form-titulo lusitana gold-text">VIP BACKSTAGE</h3>
+
+      <form class="comentarios-form" id="contactForm" novalidate>
+
+        <!-- honeypot: oculto para humanos, los bots lo rellenan -->
+        <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
+          <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" />
+        </div>
+
+        <label for="nombre" class="roboto-regular">Nombre</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Escribe tu Nombre"
+          class="form-input" maxlength="100" />
+        <span class="form-error" id="err-nombre"></span>
+
+        <label for="email" class="roboto-regular">Email</label>
+        <input type="email" id="email" name="email" placeholder="Escribe tu Email"
+          class="form-input" maxlength="254" />
+        <span class="form-error" id="err-email"></span>
+
+        <label for="mensaje" class="roboto-regular">Mensaje</label>
+        <textarea id="mensaje" name="mensaje" placeholder="Escribe tu Mensaje"
+          class="form-textarea" rows="2" maxlength="2000"></textarea>
+        <span class="form-error" id="err-mensaje"></span>
+
+        <button type="submit" class="form-submit" id="submitBtn">Enviar</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Alert personalizado -->
+<div id="customAlert" style="
+  display:none;
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.7);
+  z-index:9999;
+  align-items:center;
+  justify-content:center;
+">
+  <div style="
+    background:#111;
+    border:1px solid #c9a84c;
+    border-radius:12px;
+    padding:36px 40px;
+    max-width:420px;
+    width:90%;
+    text-align:center;
+    box-shadow:0 0 40px rgba(201,168,76,0.3);
+  ">
+    <div id="alertIcon" style="font-size:48px;margin-bottom:12px;">✅</div>
+    <p id="alertTitle" style="color:#c9a84c;font-size:20px;font-weight:bold;margin:0 0 8px;"></p>
+    <p id="alertMessage" style="color:#eee;font-size:15px;margin:0 0 24px;line-height:1.5;"></p>
+    <button onclick="document.getElementById('customAlert').style.display='none'" style="
+      background:linear-gradient(135deg,#c9a84c,#f0d080);
+      color:#111;
+      border:none;
+      padding:10px 32px;
+      border-radius:6px;
+      font-weight:bold;
+      cursor:pointer;
+      font-size:15px;
+    ">Cerrar</button>
+  </div>
+</div>
+
+<style>
+  .form-error {
+    display: block;
+    color: #ff6b6b;
+    font-size: 12px;
+    margin: -6px 0 8px;
+    min-height: 16px;
+  }
+  .form-input.input-error,
+  .form-textarea.input-error {
+    border-color: #ff6b6b !important;
+  }
+  #submitBtn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+</style>
+
+<script>
+  const CONTACT_API = 'https://contact.tecnubi.com/api/contact';
+
+  const form = document.getElementById('contactForm');
+  const submitBtn = document.getElementById('submitBtn');
+
+  // ── Mostrar alert personalizado ──────────────────────────────
+  function showAlert(type, title, message) {
+    document.getElementById('alertIcon').textContent = type === 'success' ? '✅' : '❌';
+    document.getElementById('alertTitle').textContent = title;
+    document.getElementById('alertMessage').textContent = message;
+    const alert = document.getElementById('customAlert');
+    alert.style.display = 'flex';
+    // Cerrar al hacer clic en el fondo
+    alert.onclick = (e) => { if (e.target === alert) alert.style.display = 'none'; };
+  }
+
+  // ── Validación ───────────────────────────────────────────────
+  function validateForm(nombre, email, mensaje) {
+    let valid = true;
+
+    // Limpiar errores previos
+    ['nombre', 'email', 'mensaje'].forEach(f => {
+      document.getElementById(`err-${f}`).textContent = '';
+      document.getElementById(f === 'email' ? 'email' : f)
+        ?.classList.remove('input-error');
+    });
+
+    if (!nombre || nombre.trim().length < 2) {
+      document.getElementById('err-nombre').textContent = 'El nombre debe tener al menos 2 caracteres.';
+      document.getElementById('nombre').classList.add('input-error');
+      valid = false;
+    }
+
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!email || !emailRegex.test(email.trim())) {
+      document.getElementById('err-email').textContent = 'Ingresa un correo electrónico válido.';
+      document.getElementById('email').classList.add('input-error');
+      valid = false;
+    }
+
+    if (!mensaje || mensaje.trim().length < 10) {
+      document.getElementById('err-mensaje').textContent = 'El mensaje debe tener al menos 10 caracteres.';
+      document.getElementById('mensaje').classList.add('input-error');
+      valid = false;
+    }
+
+    return valid;
+  }
+
+  // ── Submit ───────────────────────────────────────────────────
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+
+    const nombre  = document.getElementById('nombre').value;
+    const correo  = document.getElementById('email').value;
+    const mensaje = document.getElementById('mensaje').value;
+    const website = document.getElementById('website').value; // honeypot
+
+    if (!validateForm(nombre, correo, mensaje)) return;
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Enviando...';
+
+    try {
+      const res = await fetch(CONTACT_API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ nombre, correo, mensaje, website })
+      });
+
+      const data = await res.json();
+
+      if (data.success) {
+        form.reset();
+        showAlert('success', '¡Mensaje enviado!', data.message);
+      } else if (res.status === 422 && data.errors) {
+        // Errores de validación del servidor → mostrar campo a campo
+        data.errors.forEach(err => {
+          const fieldMap = { correo: 'email' };
+          const fieldId = fieldMap[err.field] || err.field;
+          const errEl = document.getElementById(`err-${fieldId}`);
+          const inputEl = document.getElementById(fieldId);
+          if (errEl) errEl.textContent = err.message;
+          if (inputEl) inputEl.classList.add('input-error');
+        });
+      } else if (res.status === 429) {
+        showAlert('error', 'Demasiados intentos', data.error);
+      } else {
+        showAlert('error', 'Error al enviar', data.error || 'Intenta de nuevo más tarde.');
+      }
+
+    } catch (err) {
+      showAlert('error', 'Sin conexión', 'No se pudo conectar con el servidor. Verifica tu conexión e intenta de nuevo.');
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Enviar';
+    }
+  });
+</script>

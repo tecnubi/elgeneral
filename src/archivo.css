@@ -1,0 +1,786 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   ARCHIVO HISTÓRICO DE EL GENERAL — ESTILOS (PATRÓN DISCOGRAFÍA / MUSEO)
+═══════════════════════════════════════════════════════════════════════════ */
+
+/* Estadísticas rápidas en el Hero y barra de etiquetas */
+.arch-stats-strip {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-top: 26px;
+}
+
+.arch-stat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 18px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 187, 51, 0.4);
+  background: rgba(24, 23, 19, 0.85);
+  font-size: 13.5px;
+  color: #e8e8e8;
+}
+
+.arch-stat-pill strong {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 19px;
+  letter-spacing: 0.8px;
+  color: var(--disc-gold);
+}
+
+/* Barra secundaria de Etiquetas y Ordenamiento */
+.arch-subtoolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 26px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid rgba(243, 187, 51, 0.22);
+}
+
+.arch-tags-cloud {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.arch-tags-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.8px;
+  color: var(--disc-gold);
+  margin-right: 4px;
+}
+
+.arch-tag-chip {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  padding: 5px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 187, 51, 0.35);
+  background: #141310;
+  color: #dddddd;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.arch-tag-chip:hover {
+  border-color: var(--disc-gold);
+  color: var(--disc-gold);
+}
+
+.arch-tag-chip.active {
+  background: var(--disc-gold);
+  color: #0b0b0b;
+  border-color: var(--disc-gold);
+  font-weight: 700;
+}
+
+.arch-sort-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arch-sort-label {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 17px;
+  letter-spacing: 0.8px;
+  color: var(--disc-gold);
+}
+
+.arch-sort-select {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--disc-gold);
+  background: #141412;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  outline: none;
+  cursor: pointer;
+}
+
+/* ─────────────────────────────────────────────
+   GALERÍA MODERNA DE PIEZAS HISTÓRICAS (GRID)
+───────────────────────────────────────────── */
+.arch-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(335px, 1fr));
+  gap: 26px;
+}
+
+.arch-item-card {
+  background: var(--disc-card-bg);
+  border: 1px solid var(--disc-border);
+  border-radius: 14px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55);
+  transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.arch-item-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(243, 187, 51, 0.85);
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.75), 0 0 20px rgba(243, 187, 51, 0.14);
+}
+
+/* Media / Imagen de la Card */
+.arch-card-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: #090909;
+  overflow: hidden;
+  cursor: pointer;
+  border-bottom: 1px solid rgba(243, 187, 51, 0.28);
+}
+
+.arch-card-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.45s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.arch-item-card:hover .arch-card-img {
+  transform: scale(1.06);
+}
+
+.arch-card-badges {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.arch-badge-cat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(11, 11, 11, 0.86);
+  border: 1px solid var(--disc-gold);
+  color: var(--disc-gold);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.8px;
+  backdrop-filter: blur(6px);
+}
+
+.arch-badge-year {
+  padding: 4px 10px;
+  border-radius: 6px;
+  background: var(--disc-gold);
+  color: #0b0b0b;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.6px;
+  font-weight: 700;
+}
+
+.arch-multi-photo-indicator {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: rgba(11, 11, 11, 0.82);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+/* Cuerpo de la Card */
+.arch-card-body {
+  padding: 18px 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.arch-card-title {
+  font-family: 'Roboto', sans-serif;
+  font-size: 19px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.3;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.arch-card-title:hover {
+  color: var(--disc-gold);
+}
+
+.arch-card-desc {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+  color: #d4d4d4;
+  line-height: 1.55;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Autor y Derechos */
+.arch-card-rights {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding: 9px 12px;
+  border-radius: 8px;
+  background: rgba(12, 12, 10, 0.65);
+  border: 1px solid rgba(243, 187, 51, 0.18);
+  font-size: 12px;
+}
+
+.arch-rights-author {
+  color: var(--disc-gold);
+  font-weight: 700;
+}
+
+.arch-rights-copy {
+  color: #aaaaaa;
+}
+
+/* Etiquetas de la Card */
+.arch-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 4px;
+}
+
+.arch-card-tag {
+  font-size: 11.5px;
+  color: var(--disc-gold);
+  background: rgba(243, 187, 51, 0.1);
+  border: 1px solid rgba(243, 187, 51, 0.3);
+  padding: 3px 9px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.arch-card-tag:hover {
+  background: var(--disc-gold);
+  color: #0b0b0b;
+  font-weight: 600;
+}
+
+/* Pie de la Card: Like con contador, Comentarios y Ver Detalle */
+.arch-card-footer {
+  padding: 12px 20px;
+  border-top: 1px solid var(--disc-border-subtle);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  background: rgba(14, 14, 12, 0.6);
+}
+
+.arch-interactions-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.arch-like-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(243, 187, 51, 0.45);
+  background: #171612;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.arch-like-btn svg {
+  width: 16px;
+  height: 16px;
+  stroke: var(--disc-gold);
+  fill: transparent;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1), fill 0.2s ease;
+}
+
+.arch-like-btn:hover {
+  border-color: var(--disc-gold);
+  background: rgba(243, 187, 51, 0.12);
+}
+
+.arch-like-btn.is-liked {
+  background: rgba(243, 187, 51, 0.18);
+  border-color: var(--disc-gold);
+  color: var(--disc-gold);
+}
+
+.arch-like-btn.is-liked svg {
+  fill: var(--disc-gold);
+  transform: scale(1.18);
+}
+
+.arch-comment-count-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: #141412;
+  color: #e0e0e0;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.arch-comment-count-btn:hover {
+  border-color: var(--disc-gold);
+  color: var(--disc-gold);
+}
+
+.arch-open-detail-btn {
+  padding: 7px 16px;
+  border-radius: 6px;
+  background: var(--disc-gold);
+  color: #0b0b0b;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.8px;
+  transition: all 0.2s ease;
+}
+
+.arch-open-detail-btn:hover {
+  background: var(--disc-gold-light);
+  transform: translateY(-1px);
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   MODAL / VISOR INTERACTIVO TIPO MUSEO (DETALLE + LIKES + COMENTARIOS)
+═══════════════════════════════════════════════════════════════════════════ */
+.arch-museum-modal-card {
+  width: 100%;
+  max-width: 1080px;
+  max-height: 90vh;
+  background: linear-gradient(180deg, #1b1a16 0%, #10100e 100%);
+  border: 1px solid var(--disc-gold);
+  border-radius: 16px;
+  overflow: hidden;
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  box-shadow: 0 25px 75px rgba(0, 0, 0, 0.9);
+}
+
+/* Columna Izquierda: Visor de Imagen y Miniaturas */
+.arch-museum-media-col {
+  background: #080808;
+  border-right: 1px solid var(--disc-border);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px;
+  position: relative;
+  min-height: 440px;
+}
+
+.arch-museum-stage {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 8px;
+  background: #050505;
+  max-height: 62vh;
+}
+
+.arch-museum-main-img {
+  max-width: 100%;
+  max-height: 60vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  transition: transform 0.3s ease;
+  cursor: zoom-in;
+}
+
+.arch-museum-stage.is-zoomed .arch-museum-main-img {
+  transform: scale(1.65);
+  cursor: zoom-out;
+}
+
+.arch-nav-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(15, 15, 13, 0.85);
+  border: 1px solid var(--disc-gold);
+  color: var(--disc-gold);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 5;
+  transition: all 0.2s ease;
+}
+
+.arch-nav-arrow:hover {
+  background: var(--disc-gold);
+  color: #0b0b0b;
+}
+
+.arch-nav-arrow.prev {
+  left: 12px;
+}
+
+.arch-nav-arrow.next {
+  right: 12px;
+}
+
+.arch-museum-thumbs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.arch-museum-thumbs-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  overflow-x: auto;
+}
+
+.arch-museum-thumb-btn {
+  width: 52px;
+  height: 52px;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 2px solid transparent;
+  opacity: 0.65;
+  flex-shrink: 0;
+  transition: all 0.2s ease;
+}
+
+.arch-museum-thumb-btn.active,
+.arch-museum-thumb-btn:hover {
+  border-color: var(--disc-gold);
+  opacity: 1;
+}
+
+.arch-museum-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.arch-zoom-hint {
+  font-size: 12px;
+  color: #999;
+  white-space: nowrap;
+}
+
+/* Columna Derecha: Ficha Histórica, Derechos, Likes y Comentarios */
+.arch-museum-info-col {
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px 26px;
+}
+
+.arch-museum-info-col::-webkit-scrollbar {
+  width: 6px;
+}
+
+.arch-museum-info-col::-webkit-scrollbar-thumb {
+  background: rgba(243, 187, 51, 0.45);
+  border-radius: 6px;
+}
+
+.arch-museum-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.arch-museum-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1px;
+  color: var(--disc-gold);
+}
+
+.arch-museum-title {
+  font-family: 'Lusitana', serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.22;
+  margin-bottom: 14px;
+}
+
+.arch-museum-description {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: #e6e6e6;
+  margin-bottom: 18px;
+}
+
+.arch-museum-meta-box {
+  background: #121210;
+  border: 1px solid var(--disc-border-subtle);
+  border-radius: 10px;
+  padding: 13px 16px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px 16px;
+  margin-bottom: 16px;
+  font-size: 13px;
+}
+
+.arch-meta-item span {
+  display: block;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 14px;
+  letter-spacing: 0.7px;
+  color: var(--disc-gold);
+}
+
+.arch-meta-item strong {
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.arch-museum-actions-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 0;
+  border-top: 1px solid var(--disc-border-subtle);
+  border-bottom: 1px solid var(--disc-border-subtle);
+  margin-bottom: 18px;
+}
+
+.arch-share-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--disc-border);
+  background: #141412;
+  color: #ffffff;
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.arch-share-btn:hover {
+  border-color: var(--disc-gold);
+  color: var(--disc-gold);
+}
+
+/* Sección de Comentarios dentro del Modal */
+.arch-comments-section {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.arch-comments-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 21px;
+  letter-spacing: 0.8px;
+  color: var(--disc-gold);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.arch-comments-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-height: 220px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+.arch-comment-item {
+  background: #121210;
+  border: 1px solid rgba(243, 187, 51, 0.2);
+  border-radius: 8px;
+  padding: 10px 13px;
+}
+
+.arch-comment-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.arch-comment-author {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--disc-gold);
+}
+
+.arch-comment-date {
+  font-size: 11px;
+  color: #888888;
+}
+
+.arch-comment-text {
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: #e4e4e4;
+  word-wrap: break-word;
+}
+
+.arch-comments-empty {
+  text-align: center;
+  padding: 16px;
+  color: #999;
+  font-size: 13px;
+  background: #121210;
+  border-radius: 8px;
+  border: 1px dashed rgba(243, 187, 51, 0.22);
+}
+
+/* Formulario de Nuevo Comentario */
+.arch-comment-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #141310;
+  border: 1px solid var(--disc-border-subtle);
+  border-radius: 10px;
+  padding: 14px;
+}
+
+.arch-comment-form-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.7px;
+  color: #ffffff;
+}
+
+.arch-form-input,
+.arch-form-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  border-radius: 6px;
+  border: 1px solid rgba(243, 187, 51, 0.35);
+  background: #0d0d0b;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13.5px;
+  outline: none;
+}
+
+.arch-form-input:focus,
+.arch-form-textarea:focus {
+  border-color: var(--disc-gold);
+}
+
+.arch-form-textarea {
+  min-height: 68px;
+  resize: vertical;
+}
+
+.arch-comment-submit-btn {
+  align-self: flex-end;
+  padding: 8px 22px;
+  border-radius: 6px;
+  background: var(--disc-gold);
+  color: #0b0b0b;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.arch-comment-submit-btn:hover {
+  background: var(--disc-gold-light);
+}
+
+.arch-comment-submit-btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 920px) {
+  .arch-museum-modal-card {
+    grid-template-columns: 1fr;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+
+  .arch-museum-media-col {
+    border-right: none;
+    border-bottom: 1px solid var(--disc-border);
+    min-height: 300px;
+  }
+
+  .arch-museum-info-col {
+    max-height: none;
+    overflow-y: visible;
+  }
+}
+
+@media (max-width: 600px) {
+  .arch-gallery-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .arch-museum-meta-box {
+    grid-template-columns: 1fr;
+  }
+}
+

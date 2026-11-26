@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Curiosidades de El General (Edgardo Franco): diferentes momentos de su carrera, sus experiencias, sus grandes éxitos y algunas historias poco conocidas en video." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Curiosidades de El General — El General Legacy" />
+  <meta property="og:description"
+    content="Diferentes momentos de su carrera, sus experiencias, sus grandes éxitos y algunas historias poco conocidas." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="/blog/art01.PNG" />
+  <title>Curiosidades de El General | El General Legacy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lusitana:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <link rel="stylesheet" href="./src/discografia.css" />
+</head>
+
+<body class="blog-page-body">
+
+  <!-- ═══════════════════════════════════════════
+         HEADER NAVEGACIÓN
+    ═══════════════════════════════════════════ -->
+  <header class="blog-nav-header">
+    <div class="blog-nav-left">
+      <a href="./index.html" class="blog-nav-logo-link" aria-label="El General Legacy — Inicio">
+        <img src="./logo_general.png" alt="El General Legacy" class="blog-nav-logo" />
+      </a>
+      <div class="official-badge desktop-only" style="margin-left: 20px;">
+        <img src="./oficial.svg" alt="Sitio oficial" class="badge-icon" />
+        <span class="badge-text">Sitio Web Oficial | <em class="lusitana accent">El General</em></span>
+      </div>
+    </div>
+
+    <div class="blog-nav-right">
+      <a href="./index.html" class="blog-nav-back-btn">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round">
+          <line x1="19" y1="12" x2="5" y2="12"></line>
+          <polyline points="12 19 5 12 12 5"></polyline>
+        </svg>
+        Ir a Página Principal
+      </a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+         HERO CABECERA CURIOSIDADES
+    ═══════════════════════════════════════════ -->
+  <section class="blog-hero-section">
+    <div class="blog-hero-bg-glow" aria-hidden="true"></div>
+    <div class="blog-hero-container">
+      <span class="blog-hero-subtitle bebas">Los momentos y detalles interesantes de El General</span>
+      <h1 class="blog-hero-title lusitana gold-gradient-text">Curiosidades de El General</h1>
+      <p class="blog-hero-description roboto-regular">
+        Diferentes momentos de su carrera, sus experiencias, sus grandes éxitos y algunas historias poco conocidas
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         CURIOSIDAD DESTACADA (FEATURED VIDEO POST)
+    ═══════════════════════════════════════════ -->
+  <section class="blog-featured-section">
+    <div class="blog-featured-wrapper" id="curiosidades-featured-container">
+      <!-- Inyectado dinámicamente por curiosidades.js -->
+      <div class="blog-featured-loading">
+        <div class="admin-spinner-large"></div>
+        <p>Cargando curiosidad destacada...</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         BARRA DE HERRAMIENTAS, BÚSQUEDA Y ORDENAMIENTO
+    ═══════════════════════════════════════════ -->
+  <section class="blog-toolbar-section">
+    <div class="blog-toolbar-container">
+
+      <!-- Buscador -->
+      <div class="blog-search-box" style="flex: 1; max-width: 520px;">
+        <svg class="blog-search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+          stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="curiosidades-search-input" class="blog-search-input"
+          placeholder="Buscar curiosidades, momentos, historias..." aria-label="Buscar curiosidades" />
+        <button id="curiosidades-search-clear" class="blog-search-clear" aria-label="Limpiar búsqueda"
+          style="display: none;">✕</button>
+      </div>
+
+      <!-- Ordenamiento -->
+      <div class="blog-sort-box">
+        <label for="curiosidades-sort-select" class="blog-sort-label">Ordenar:</label>
+        <select id="curiosidades-sort-select" class="blog-sort-select">
+          <option value="recent">Más recientes primero</option>
+          <option value="oldest">Más antiguos primero</option>
+          <option value="alpha">Alfabéticamente (A-Z)</option>
+        </select>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         GRID DE CURIOSIDADES
+    ═══════════════════════════════════════════ -->
+  <main class="blog-grid-section">
+    <div class="blog-grid-container">
+
+      <!-- Contador de resultados -->
+      <div class="blog-results-meta" id="curiosidades-results-meta">
+        <!-- Mostrando X curiosidades -->
+      </div>
+
+      <!-- Cuadrícula 3 Columnas -->
+      <div class="blog-main-grid" id="curiosidades-main-grid">
+        <!-- Inyectado dinámicamente por curiosidades.js -->
+      </div>
+
+      <!-- Mensaje si no hay resultados -->
+      <div class="blog-empty-state" id="curiosidades-empty-state" style="display: none;">
+        <span class="blog-empty-icon">🎬</span>
+        <h3 class="bebas">No se encontraron curiosidades</h3>
+        <p class="roboto-regular">Intenta con otro término de búsqueda.</p>
+        <button id="curiosidades-reset-filters-btn" class="blog-reset-btn">Restablecer búsqueda</button>
+      </div>
+
+      <!-- Paginación -->
+      <div class="blog-pagination" id="curiosidades-pagination" style="display: none;">
+        <button id="curiosidades-page-prev" class="blog-page-btn" aria-label="Página anterior">
+          ← Anteriores
+        </button>
+        <span id="curiosidades-page-info" class="blog-page-info">Página 1 de 1</span>
+        <button id="curiosidades-page-next" class="blog-page-btn" aria-label="Página siguiente">
+          Siguientes →
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+  <footer class="blog-footer">
+    <div class="blog-footer-container">
+      <div class="blog-footer-brand">
+        <img src="./logo_general.png" alt="El General Legacy" class="blog-footer-logo" />
+        <p class="blog-footer-tagline lusitana accent">El Legado de "El General"</p>
+      </div>
+
+      <nav class="blog-footer-nav" aria-label="Navegación del pie">
+        <a href="./index.html">Inicio</a>
+        <a href="./discografia.html">Discografía</a>
+        <a href="./archivo.html">Archivo Histórico</a>
+        <a href="./curiosidades.html">Curiosidades</a>
+        <a href="./blog.html">Blog y Noticias</a>
+        <a href="./biografia.html">Para el Lector</a>
+      </nav>
+
+      <p class="blog-footer-copy">
+        © 2026 El General Legacy. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/curiosidades.js"></script>
+</body>
+
+</html>
+

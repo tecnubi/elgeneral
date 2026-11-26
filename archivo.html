@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Archivo Histórico Oficial de El General (Edgardo Franco): galería interactiva de fotografías inéditas, discos y artículos de grabación, prensa, posters, objetos y recuerdos." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Archivo Histórico de El General | El General Legacy" />
+  <meta property="og:description"
+    content="Explora fotografías históricas, artículos de grabación, recortes de prensa, posters y objetos icónicos de la carrera de El General." />
+  <meta property="og:type" content="website" />
+  <title>Archivo Histórico de El General | El General Legacy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lusitana:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <link rel="stylesheet" href="./src/discografia.css" />
+  <link rel="stylesheet" href="./src/archivo.css" />
+</head>
+
+<body class="discografia-body">
+
+  <!-- ═══════════════════════════════════════════
+         HEADER PRINCIPAL (ESTILO DISCOGRAFÍA)
+    ═══════════════════════════════════════════ -->
+  <header class="disc-header" id="site-header">
+    <div class="disc-header-left">
+      <button class="disc-menu-trigger" id="hamburger-btn" aria-label="Abrir menú">
+        <span class="disc-menu-bars">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menu</span>
+      </button>
+
+      <div class="official-badge desktop-only">
+        <img src="./oficial.svg" alt="Sitio oficial" class="badge-icon" />
+        <span class="badge-text">Sitio Web Oficial | <em class="lusitana accent">El General</em></span>
+      </div>
+    </div>
+
+    <div class="disc-header-center">
+      <a href="./index.html" class="logo-link" aria-label="El General Legacy — Inicio">
+        <img src="./logo_general.png" alt="El General Legacy" class="disc-header-logo" />
+      </a>
+    </div>
+
+    <div class="disc-header-right">
+      <nav class="social-nav desktop-only" aria-label="Redes sociales">
+        <a href="https://www.youtube.com/@elgeneral-oficial" class="social-icon-btn" aria-label="YouTube"
+          target="_blank" rel="noopener noreferrer">
+          <img src="./youtube.svg" alt="YouTube" />
+        </a>
+        <a href="https://www.instagram.com/elgeneraloficial/" class="social-icon-btn" aria-label="Instagram"
+          target="_blank" rel="noopener noreferrer">
+          <img src="./instagram.svg" alt="Instagram" />
+        </a>
+        <a href="https://www.tiktok.com/@el_general.oficial" class="social-icon-btn" aria-label="TikTok"
+          target="_blank" rel="noopener noreferrer">
+          <img src="./tiktok.svg" alt="TikTok" />
+        </a>
+        <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" class="social-icon-btn"
+          aria-label="Spotify" target="_blank" rel="noopener noreferrer">
+          <img src="./spotify.svg" alt="Spotify" />
+        </a>
+        <a href="https://music.apple.com/us/artist/el-general/332027" class="social-icon-btn" aria-label="Apple Music"
+          target="_blank" rel="noopener noreferrer">
+          <img src="./apple.svg" alt="Apple Music" />
+        </a>
+      </nav>
+      <button class="subscribe-btn" id="subscribe-btn">Suscríbete</button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+         DRAWER (MENÚ LATERAL)
+    ═══════════════════════════════════════════ -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" aria-label="Cerrar menú">✕</button>
+
+    <div class="drawer-logo">
+      <img src="./logo_general.png" alt="El General Legacy" />
+    </div>
+
+    <div class="drawer-badge">
+      <img src="./oficial.svg" alt="Sitio oficial" />
+      <span>Sitio Web Oficial | <em class="lusitana accent">El General</em></span>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="./index.html" class="drawer-link">Inicio</a></li>
+        <li><a href="./discografia.html" class="drawer-link">Discografía</a></li>
+        <li><a href="./archivo.html" class="drawer-link">Archivo Histórico</a></li>
+        <li><a href="./curiosidades.html" class="drawer-link">Curiosidades</a></li>
+        <li><a href="./blog.html" class="drawer-link">Blog y Noticias</a></li>
+        <li><a href="./index.html#sobre-general" class="drawer-link">Sobre "El General"</a></li>
+        <li><a href="./index.html#galeria" class="drawer-link">Galería</a></li>
+        <li><a href="./index.html#historia-scroll-wrapper" class="drawer-link">Historia</a></li>
+        <li><a href="./index.html#anecdotas" class="drawer-link">Tu Historia</a></li>
+        <li><a href="./biografia.html" class="drawer-link">Para el Lector</a></li>
+      </ul>
+    </nav>
+
+    <nav class="drawer-social mobile-drawer-social" aria-label="Redes sociales">
+      <a href="https://www.youtube.com/@elgeneral-oficial" class="social-icon-btn" aria-label="YouTube" target="_blank"><img
+          src="./youtube.svg" alt="YouTube" /></a>
+      <a href="https://www.instagram.com/elgeneraloficial/" class="social-icon-btn" aria-label="Instagram" target="_blank"><img
+          src="./instagram.svg" alt="Instagram" /></a>
+      <a href="https://www.tiktok.com/@el_general.oficial" class="social-icon-btn" aria-label="TikTok" target="_blank"><img
+          src="./tiktok.svg" alt="TikTok" /></a>
+      <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" class="social-icon-btn"
+        aria-label="Spotify" target="_blank"><img src="./spotify.svg" alt="Spotify" /></a>
+      <a href="https://music.apple.com/us/artist/el-general/332027" class="social-icon-btn"
+        aria-label="Apple Music" target="_blank"><img src="./apple.svg" alt="Apple Music" /></a>
+    </nav>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+         HERO ARCHIVO HISTÓRICO
+    ═══════════════════════════════════════════ -->
+  <section class="disc-hero">
+    <p class="disc-hero-kicker">MUSEO DOCUMENTAL DEL LEGADO</p>
+    <h1 class="disc-hero-title">Archivo Histórico de El General</h1>
+    <p class="disc-hero-subtitle">
+      Explora la colección oficial de <strong>El General</strong>: fotografías inéditas, discos y artículos de grabación, prensa y posters, y objetos y recuerdos que marcaron historia.
+    </p>
+
+    <div class="arch-stats-strip">
+      <div class="arch-stat-pill">
+        <strong id="arch-total-items">0</strong>
+        <span>Piezas Documentadas</span>
+      </div>
+      <div class="arch-stat-pill">
+        <strong>4</strong>
+        <span>Colecciones Históricas</span>
+      </div>
+      <div class="arch-stat-pill">
+        <strong id="arch-total-likes">0</strong>
+        <span>Valoraciones de la Comunidad</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         BARRA DE FILTROS Y BÚSQUEDA (ESTILO DISCOGRAFÍA)
+    ═══════════════════════════════════════════ -->
+  <section class="disc-filter-bar" aria-label="Filtros del archivo histórico">
+    <div class="disc-filter-inner">
+      <div class="disc-filter-group" id="arch-filter-buttons">
+        <span class="disc-filter-label">FILTRAR POR</span>
+        <button type="button" class="disc-filter-btn active" data-category="todos">TODOS</button>
+        <button type="button" class="disc-filter-btn" data-category="fotografias">FOTOGRAFÍAS</button>
+        <button type="button" class="disc-filter-btn" data-category="grabacion">DISCOS Y ARTÍCULOS DE GRABACIÓN</button>
+        <button type="button" class="disc-filter-btn" data-category="prensa">PRENSA Y POSTERS</button>
+        <button type="button" class="disc-filter-btn" data-category="objetos">OBJETOS Y RECUERDOS</button>
+      </div>
+
+      <div class="disc-search-group">
+        <div class="disc-search-input-wrap">
+          <svg class="disc-search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            type="text"
+            id="arch-search-input"
+            class="disc-search-input"
+            placeholder="Buscar pieza, año, etiqueta..."
+            autocomplete="off"
+          />
+          <button type="button" id="arch-search-clear" class="disc-search-clear" aria-label="Limpiar búsqueda">✕</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         GALERÍA DEL ARCHIVO HISTÓRICO
+    ═══════════════════════════════════════════ -->
+  <main class="disc-main-container">
+    <!-- Barra de Etiquetas Populares y Ordenamiento -->
+    <div class="arch-subtoolbar">
+      <div class="arch-tags-cloud" id="arch-tags-cloud">
+        <span class="arch-tags-label">ETIQUETAS:</span>
+        <!-- Generado dinámicamente por src/archivo.js -->
+      </div>
+
+      <div class="arch-sort-wrap">
+        <label for="arch-sort-select" class="arch-sort-label">ORDENAR:</label>
+        <select id="arch-sort-select" class="arch-sort-select">
+          <option value="featured">Destacados del Archivo</option>
+          <option value="likes">Más Valorados (Likes)</option>
+          <option value="newest">Año (Más recientes)</option>
+          <option value="oldest">Año (Cronológico 90s → Hoy)</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Grid de Piezas del Archivo -->
+    <div class="arch-gallery-grid" id="arch-gallery-grid">
+      <!-- Renderizado dinámico por src/archivo.js -->
+    </div>
+
+    <!-- Estado Vacío -->
+    <div class="disc-empty-state" id="arch-empty-state" style="display: none;">
+      <h3>No se encontraron piezas en el archivo</h3>
+      <p>Prueba seleccionando otra colección, etiqueta o término de búsqueda.</p>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+         MODAL / VISOR INTERACTIVO TIPO MUSEO
+    ═══════════════════════════════════════════ -->
+  <div class="disc-modal-overlay" id="arch-museum-modal" role="dialog" aria-modal="true" aria-labelledby="arch-modal-title">
+    <div class="arch-museum-modal-card">
+      <!-- Columna Izquierda: Imagen con Zoom y Miniaturas -->
+      <div class="arch-museum-media-col">
+        <div class="arch-museum-stage" id="arch-museum-stage">
+          <button type="button" class="arch-nav-arrow prev" id="arch-prev-item-btn" title="Pieza anterior" aria-label="Pieza anterior">‹</button>
+          <div id="arch-museum-img-container" style="display:flex;align-items:center;justify-content:center;width:100%;height:100%;"></div>
+          <button type="button" class="arch-nav-arrow next" id="arch-next-item-btn" title="Siguiente pieza" aria-label="Siguiente pieza">›</button>
+        </div>
+
+        <div class="arch-museum-thumbs-bar">
+          <div class="arch-museum-thumbs-list" id="arch-museum-thumbs-list"></div>
+          <span class="arch-zoom-hint">🔍 Clic en la imagen para hacer zoom</span>
+        </div>
+      </div>
+
+      <!-- Columna Derecha: Descripción Histórica, Derechos, Etiquetas, Likes y Comentarios -->
+      <div class="arch-museum-info-col">
+        <div class="arch-museum-header">
+          <span class="arch-museum-kicker" id="arch-modal-category">FOTOGRAFÍAS</span>
+          <button type="button" class="disc-modal-close" id="arch-modal-close-btn" aria-label="Cerrar visor">✕</button>
+        </div>
+
+        <h2 class="arch-museum-title" id="arch-modal-title">Título de la Pieza</h2>
+
+        <p class="arch-museum-description" id="arch-modal-description"></p>
+
+        <!-- Ficha de Autor, Derechos, Año y Ubicación -->
+        <div class="arch-museum-meta-box">
+          <div class="arch-meta-item">
+            <span>AUTOR / FUENTE</span>
+            <strong id="arch-modal-author">—</strong>
+          </div>
+          <div class="arch-meta-item">
+            <span>DERECHOS</span>
+            <strong id="arch-modal-rights">—</strong>
+          </div>
+          <div class="arch-meta-item">
+            <span>AÑO / ÉPOCA</span>
+            <strong id="arch-modal-date">—</strong>
+          </div>
+          <div class="arch-meta-item">
+            <span>UBICACIÓN</span>
+            <strong id="arch-modal-location">—</strong>
+          </div>
+        </div>
+
+        <!-- Etiquetas de la pieza -->
+        <div class="arch-card-tags" id="arch-modal-tags" style="margin-bottom: 14px;"></div>
+
+        <!-- Barra de Like y Compartir -->
+        <div class="arch-museum-actions-bar">
+          <button type="button" class="arch-like-btn" id="arch-modal-like-btn">
+            <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+            </svg>
+            <span id="arch-modal-like-count">0</span>
+            <span>Me gusta</span>
+          </button>
+
+          <button type="button" class="arch-share-btn" id="arch-modal-share-btn">
+            <span>🔗</span>
+            <span>Compartir ficha</span>
+          </button>
+        </div>
+
+        <!-- Sección de Comentarios -->
+        <div class="arch-comments-section">
+          <div class="arch-comments-title">
+            <span>COMENTARIOS E HISTORIAS</span>
+            <span id="arch-modal-comments-badge" style="font-size:15px;color:#fff;">0</span>
+          </div>
+
+          <div class="arch-comments-list" id="arch-modal-comments-list"></div>
+
+          <form class="arch-comment-form" id="arch-comment-form">
+            <span class="arch-comment-form-title">DEJA TU COMENTARIO SOBRE ESTA PIEZA</span>
+            <input
+              type="text"
+              id="arch-comment-author-input"
+              class="arch-form-input"
+              placeholder="Tu nombre *"
+              maxlength="80"
+              required
+            />
+            <input
+              type="email"
+              id="arch-comment-email-input"
+              class="arch-form-input"
+              placeholder="Tu email / correo (opcional, para recibir notificación)"
+              maxlength="120"
+            />
+            <textarea
+              id="arch-comment-text-input"
+              class="arch-form-textarea"
+              placeholder="Comparte tu recuerdo, dato histórico o comentario..."
+              maxlength="1000"
+              required
+            ></textarea>
+            <button type="submit" class="arch-comment-submit-btn" id="arch-comment-submit-btn">
+              PUBLICAR COMENTARIO
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+         MODAL SUSCRÍBETE
+    ═══════════════════════════════════════════ -->
+  <div class="modal-overlay" id="subscribe-modal-overlay">
+    <div class="subscribe-modal" id="subscribe-modal" role="dialog" aria-modal="true"
+      aria-label="Suscríbete a El General">
+      <button class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
+      <div class="modal-logo">
+        <img src="./Logo.svg" alt="El General Legacy" />
+      </div>
+      <h2 class="modal-title">Únete al <span class="accent">Legado</span></h2>
+      <p class="modal-subtitle">Elige cómo quieres mantenerte conectado</p>
+
+      <div class="subscribe-options">
+        <div class="subscribe-option" id="option-email">
+          <div class="option-icon">✉</div>
+          <h3>Por Email</h3>
+          <p>Recibe noticias y contenido exclusivo en tu correo</p>
+          <div class="option-form" id="email-form">
+            <input type="email" placeholder="tu@email.com" class="subscribe-input" id="subscribe-email" />
+            <button class="subscribe-submit-btn" id="submit-email">Suscribirme</button>
+          </div>
+        </div>
+
+        <div class="subscribe-divider">ó</div>
+
+        <div class="subscribe-option" id="option-phone">
+          <div class="option-icon">📱</div>
+          <h3>Por WhatsApp / Telegram</h3>
+          <p>Únete a nuestros canales y grupos oficiales</p>
+          <div class="option-form" id="phone-form">
+            <input type="tel" placeholder="+1 (000) 000-0000" class="subscribe-input" id="subscribe-phone" />
+            <button class="subscribe-submit-btn" id="submit-phone">Unirme</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+  <footer class="blog-footer">
+    <div class="blog-footer-container">
+      <div class="blog-footer-brand">
+        <img src="./logo_general.png" alt="El General Legacy" class="blog-footer-logo" />
+        <p class="blog-footer-tagline lusitana accent">El Legado de "El General"</p>
+      </div>
+
+      <nav class="blog-footer-nav" aria-label="Navegación del pie">
+        <a href="./index.html">Inicio</a>
+        <a href="./discografia.html">Discografía</a>
+        <a href="./archivo.html">Archivo Histórico</a>
+        <a href="./blog.html">Blog y Noticias</a>
+        <a href="./index.html#sobre-general">Sobre El General</a>
+        <a href="./biografia.html">Para el Lector</a>
+      </nav>
+
+      <p class="blog-footer-copy">
+        © 2026 El General Legacy. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/archivo.js"></script>
+</body>
+
+</html>
+
