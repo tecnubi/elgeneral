@@ -1,0 +1,341 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   NUEVA GALERÍA DE ARTE 3D (galeria.html)
+   Estética Oscuro + Dorado — Pasillo en perspectiva 3D + Slider horizontal
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.galeria-art-scroll {
+  position: relative;
+  width: 100%;
+  background: #060606;
+}
+
+.galeria-art-stage {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 48%, rgba(242, 196, 121, 0.1) 0%, rgba(16, 13, 8, 0.55) 38%, #050505 78%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.galeria-art-header {
+  position: absolute;
+  top: calc(var(--header-height) + 18px);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 20;
+  text-align: center;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.galeria-art-stage.is-slider-mode .galeria-art-header {
+  opacity: 0.55;
+  transform: translateX(-50%) scale(0.86);
+}
+
+.galeria-art-subtitulo {
+  font-size: clamp(12px, 1.2vw, 15px);
+  letter-spacing: 0.24em;
+  color: rgba(245, 240, 230, 0.85);
+  margin-bottom: 2px;
+}
+
+.galeria-art-titulo {
+  font-size: clamp(32px, 4.2vw, 54px);
+  font-weight: 700;
+  line-height: 1;
+}
+
+/* ─── ESCENARIO 3D CON PERSPECTIVA ──────────────────────────────────────── */
+.galeria-art-viewport {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  perspective: 1050px;
+  perspective-origin: 50% 50%;
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.galeria-art-world {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+}
+
+/* Cada cuadro de la galería de arte */
+.art-frame {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: clamp(240px, 31vw, 460px);
+  aspect-ratio: 4 / 3;
+  margin-left: calc(clamp(240px, 31vw, 460px) / -2);
+  margin-top: calc(clamp(240px, 31vw, 460px) * 0.75 / -2);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  cursor: pointer;
+  border-radius: 10px;
+  padding: 8px;
+  background: linear-gradient(145deg, rgba(28, 22, 14, 0.92), rgba(10, 9, 7, 0.96));
+  border: 1.5px solid rgba(242, 196, 121, 0.32);
+  box-shadow:
+    0 22px 55px rgba(0, 0, 0, 0.85),
+    0 0 22px rgba(242, 196, 121, 0.08);
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+}
+
+.art-frame:hover,
+.art-frame:focus-visible,
+.art-frame.is-focused {
+  border-color: #f2c479;
+  box-shadow:
+    0 26px 65px rgba(0, 0, 0, 0.92),
+    0 0 36px rgba(242, 196, 121, 0.32);
+  outline: none;
+}
+
+.art-frame picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 5px;
+  background: #0e0e0e;
+}
+
+.art-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.art-frame:hover img {
+  transform: scale(1.04);
+}
+
+/* ─── POPUP TRANSLÚCIDO EN HOVER (Perspectiva) / PIE EN SLIDER ─────────── */
+.art-frame-popup {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%) translateY(10px);
+  width: calc(100% - 28px);
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(10, 9, 7, 0.72);
+  border: 1px solid rgba(242, 196, 121, 0.48);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f5f2eb;
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.28s ease, transform 0.28s ease;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.75);
+}
+
+.art-frame:hover .art-frame-popup,
+.art-frame:focus-visible .art-frame-popup {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+.galeria-art-stage.is-slider-mode .art-frame.is-focused .art-frame-popup {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+  bottom: -68px;
+  background: rgba(12, 10, 7, 0.85);
+}
+
+.art-frame-popup__nombre {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(18px, 1.5vw, 22px);
+  letter-spacing: 0.06em;
+  color: #f2c479;
+  line-height: 1.05;
+  margin-bottom: 2px;
+}
+
+.art-frame-popup__titulo {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  color: rgba(245, 240, 232, 0.9);
+  margin-bottom: 2px;
+}
+
+.art-frame-popup__derechos {
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  color: rgba(242, 196, 121, 0.65);
+}
+
+/* ─── TARJETA GUÍA INICIAL ("CÓMO EXPLORAR") ────────────────────────────── */
+.galeria-guide-card {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(1);
+  z-index: 30;
+  width: min(88vw, 370px);
+  padding: 24px 24px 20px;
+  border-radius: 16px;
+  background: rgba(12, 10, 8, 0.82);
+  border: 1px solid rgba(242, 196, 121, 0.55);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow: 0 22px 55px rgba(0, 0, 0, 0.85), 0 0 32px rgba(242, 196, 121, 0.18);
+  text-align: center;
+  transition: opacity 0.35s ease, transform 0.35s ease, visibility 0.35s ease;
+}
+
+.galeria-guide-card.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transform: translate(-50%, -46%) scale(0.94);
+}
+
+.galeria-guide-card__title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  color: #f2c479;
+  margin-bottom: 10px;
+}
+
+.galeria-guide-card__text {
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  line-height: 1.55;
+  color: rgba(242, 238, 230, 0.88);
+  margin-bottom: 18px;
+}
+
+.galeria-guide-card__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 24px;
+  border-radius: 999px;
+  border: 1px solid #ffe1ad;
+  background: linear-gradient(135deg, #f7d794 0%, #f2c479 50%, #d9934c 100%);
+  color: #140f08;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.galeria-guide-card__btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(242, 196, 121, 0.45);
+}
+
+/* ─── BARRA INFERIOR DE CONTROLES (Botón "Ver galería completa" + Contador) ─ */
+.galeria-art-controls {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 40;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: rgba(12, 10, 8, 0.85);
+  border: 1px solid rgba(242, 196, 121, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8);
+}
+
+.galeria-ctrl-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 196, 121, 0.35);
+  background: rgba(255, 255, 255, 0.04);
+  color: #f2c479;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.galeria-ctrl-btn:hover {
+  background: rgba(242, 196, 121, 0.2);
+  border-color: #f2c479;
+  transform: scale(1.06);
+}
+
+.galeria-ctrl-counter {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: rgba(245, 240, 232, 0.9);
+  padding: 0 6px;
+  min-width: 56px;
+  text-align: center;
+}
+
+.galeria-back-corridor-btn {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 999px;
+  border: 1px solid #ffe1ad;
+  background: linear-gradient(135deg, #f7d794 0%, #f2c479 50%, #d9934c 100%);
+  color: #140f08;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: 0 4px 16px rgba(242, 196, 121, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.galeria-back-corridor-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 22px rgba(242, 196, 121, 0.55);
+}
+
+.galeria-art-stage.is-slider-mode .galeria-back-corridor-btn {
+  display: inline-flex;
+}
+
+@media (max-width: 640px) {
+  .art-frame {
+    width: min(76vw, 310px);
+    margin-left: calc(min(76vw, 310px) / -2);
+    margin-top: calc(min(76vw, 310px) * 0.75 / -2);
+  }
+
+  .galeria-art-controls {
+    bottom: 16px;
+    padding: 6px 10px;
+    gap: 6px;
+  }
+
+  .galeria-back-corridor-btn {
+    padding: 7px 14px;
+    font-size: 12px;
+  }
+}

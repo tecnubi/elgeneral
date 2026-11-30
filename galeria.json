@@ -1,56 +1,140 @@
 [
-    {
-        "archivo": "ascap.jpg",
-        "nombre": "Premios Ascap",
-        "titulo": "El General 2005",
-        "derechos": "Derechos Reservados"
-    },
-    {
-        "archivo": "atlapa.jpg",
-        "nombre": "Primer Concierto",
-        "titulo": "Atlapa - Panamá",
-        "derechos": "Derechos Reservados"
-    },
-    {
-        "archivo": "broadway.jpg",
-        "nombre": "Fiesta en Broadway",
-        "titulo": "Concierto en Broadway",
-        "derechos": "Derechos Reservados"
-    },
-    {
-        "archivo": "concierto.jpg",
-        "nombre": "Con la Banda",
-        "titulo": "El General con banda",
-        "derechos": "Derechos Reservados"
-    },
-    {
-        "archivo": "dedos.jpg",
-        "nombre": "Mascara de dedos",
-        "titulo": "El general cruzando dedos",
-        "derechos": "Derechos Reservados"
-    },
-    {
-        "archivo": "guatemala.jpg",
-        "nombre": "Primeros conciertos",
-        "titulo": "Visitando Guatemala",
-        "derechos": "Derechos Reservados"
-    },
-    {
-        "archivo": "mover.jpg",
-        "nombre": "Tom Up",
-        "titulo": "Un regalo para mover",
-        "derechos": "Derechos Reservados"
-    },
-    {
-        "archivo": "peru.jpg",
-        "nombre": "Visitando Perú",
-        "titulo": "Nueva Mascpota en Perú",
-        "derechos": "Derechos Reservados"
-    },
-    {
-        "archivo": "suiza.jpg",
-        "nombre": "Buena vista en Suiza",
-        "titulo": "El General en Europa",
-        "derechos": "Derechos Reservados"
-    }
+  {
+    "archivo": "ascap.jpg",
+    "nombre": "Premios Ascap",
+    "titulo": "El General 2005",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "atlapa.jpg",
+    "nombre": "Primer Concierto",
+    "titulo": "Atlapa - Panamá",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "broadway.jpg",
+    "nombre": "Fiesta en Broadway",
+    "titulo": "Concierto en Broadway",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "chespirito.jpg",
+    "nombre": "Encuentro Histórico",
+    "titulo": "Junto a Chespirito",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "comienzos.jpg",
+    "nombre": "Los Comienzos",
+    "titulo": "Inicios de su Carrera",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "concierto.jpg",
+    "nombre": "Con la Banda",
+    "titulo": "El General con banda",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "Concierto-Todos-por-Colon.jpg",
+    "nombre": "Todos por Colón",
+    "titulo": "Concierto Benéfico en Panamá",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "Concierto-Traje-Rojo.jpg",
+    "nombre": "En Escenario",
+    "titulo": "Concierto Traje Rojo",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "dedos.jpg",
+    "nombre": "Máscara de dedos",
+    "titulo": "El General cruzando dedos",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "El General Saludando.jpg",
+    "nombre": "Saludo al Público",
+    "titulo": "El General en Vivo",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "En Colombia.jpg",
+    "nombre": "Gira Internacional",
+    "titulo": "El General en Colombia",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "gradpa1.jpg",
+    "nombre": "Legado en Familia",
+    "titulo": "Recuerdos con su Abuelo I",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "gradpa2.jpg",
+    "nombre": "Legado en Familia",
+    "titulo": "Recuerdos con su Abuelo II",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "gradpa3.jpg",
+    "nombre": "Legado en Familia",
+    "titulo": "Recuerdos con su Abuelo III",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "gradpa4.jpg",
+    "nombre": "Legado en Familia",
+    "titulo": "Recuerdos con su Abuelo IV",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "gradpa5.jpg",
+    "nombre": "Legado en Familia",
+    "titulo": "Recuerdos con su Abuelo V",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "guatemala.jpg",
+    "nombre": "Primeros conciertos",
+    "titulo": "Visitando Guatemala",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "karl_miller.jpg",
+    "nombre": "Producción Musical",
+    "titulo": "Junto a Karl Miller",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "mover.jpg",
+    "nombre": "Tom Up",
+    "titulo": "Un regalo para mover",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "panama.jpg",
+    "nombre": "Raíces Panameñas",
+    "titulo": "El General en Panamá",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "peru.jpg",
+    "nombre": "Visitando Perú",
+    "titulo": "Nueva Mascota en Perú",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "Video-Mami-sexy.jpg",
+    "nombre": "Detrás de Cámaras",
+    "titulo": "Grabación Video Mami Sexy",
+    "derechos": "Derechos Reservados"
+  },
+  {
+    "archivo": "suiza.jpg",
+    "nombre": "Buena vista en Suiza",
+    "titulo": "El General en Europa",
+    "derechos": "Derechos Reservados"
+  }
 ]

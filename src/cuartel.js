@@ -459,7 +459,7 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
       title: 'Galería Visual',
       icon: icoGaleria,
       description: 'Un recorrido fotográfico por conciertos, portadas, backstage y momentos inolvidables de una época dorada.',
-      href: '#galeria',
+      href: './galeria.html',
       sectionId: 'galeria',
       avatarComment: 'Cada foto en esta pared guarda un momento inolvidable en tarima y en el estudio. ¡Pasa a ver la galería!'
     },
@@ -467,7 +467,7 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
       title: 'Contáctanos',
       icon: icoContacto,
       description: '¿Tienes un mensaje, saludo o consulta? Déjanos tu huella directamente en nuestro libro de visitas y contacto.',
-      href: '#comentarios',
+      href: './contactanos.html',
       sectionId: 'comentarios',
       avatarComment: '¡El teléfono del cuartel está directo! Déjanos tu mensaje o comentario para seguir conectados.'
     }

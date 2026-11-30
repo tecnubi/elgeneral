@@ -29,20 +29,25 @@ const videoAvatar3 = new URL('../avatar/avatar3.webm', import.meta.url).href;
   /* ── Videos del avatar según la sección ─────────────── */
   const DEFAULT_VIDEO = videoAvatar1;
   const SECTION_VIDEOS = {
-    'anecdotas': videoAvatar2,
-    'galeria':   videoAvatar3
+    'anecdotas':    videoAvatar2,
+    'galeria':      videoAvatar3,
+    'galeria-home': videoAvatar3
   };
 
   /* ── Mensajes contextuales según la sección de la web ─ */
   const SECTION_MESSAGES = {
     'cuartel-home': 'Hola! te doy la bienvenida al Cuartel Musical de El General, yo seré tu guía',
-    'hero-section': 'Hola! te doy la bienvenida al Cuartel Musical de El General, yo seré tu guía',
+    'hero-section': '¡Dale play a los videos y revive la energía de nuestra música!',
     'anecdotas': '¡Estás en el Mural de Anécdotas! Aquí los fans comparten sus recuerdos con El General.',
-    'sobre-general': 'Conoce las raíces panameñas de Edgardo Franco y cómo revolucionó el ritmo latino.',
+    'sobre-general': 'Recordemos juntos la energía y alegría de una generación inolvidable.',
     'galeria': 'Explora la Galería Visual con momentos inolvidables de una época dorada.',
+    'galeria-home': 'Explora la Galería Visual con momentos inolvidables de una época dorada.',
+    'historia-home': 'Conoce cada detalle de el Legado Latino y recorre la historia de El General.',
+    'musica-home': 'Explora la discografía completa y el archivo histórico musical de El General.',
     'historia-scroll-wrapper': 'Recorre paso a paso la historia y los premios internacionales de El General.',
     'redes-scroll-wrapper': '¡Sigue el ritmo! Conéctate a los canales y plataformas oficiales de El General.',
     'blog-section': 'Descubre las últimas noticias, artículos e historias del legado musical.',
+    'contactenos-home': '¡Ahora tienes línea directa para comunicarte con El General! Pulsa el botón para ir al formulario o ver sus redes sociales oficiales.',
     'comentarios': '¡Deja tu huella en el VIP Backstage! Escríbenos tu mensaje o saludo.'
   };
 

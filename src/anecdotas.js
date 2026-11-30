@@ -36,12 +36,61 @@ function init() {
   loadFeatureGrid(0);
   setupPagination();
   setupModal();
+  observeMuralReveal();
 
   // Rotación automática cada 10s
   rotateTimer = setInterval(() => {
     const nextPage = Math.floor(Math.random() * Math.max(1, Math.ceil(totalAprobadas / FEATURE_PAGE_SIZE)));
     loadFeatureGrid(nextPage, true);
   }, ROTATE_INTERVAL);
+}
+
+function observeMuralReveal() {
+  if (!section || !('IntersectionObserver' in window)) {
+    section?.classList.add('is-mural-visible');
+    return;
+  }
+  const obs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          section.classList.add('is-mural-visible');
+        }
+      });
+    },
+    { threshold: 0.08 }
+  );
+  obs.observe(section);
+
+  // Efecto parallax perceptible con el scroll para la imagen del mural
+  const muralPicture = section.querySelector('.anecdotas-mural-picture');
+  if (!muralPicture) return;
+
+  let parallaxRaf = null;
+  function updateMuralParallax() {
+    parallaxRaf = null;
+    const rect = section.getBoundingClientRect();
+    const viewH = window.innerHeight;
+    if (rect.bottom < 0 || rect.top > viewH) return;
+
+    // Desplaza el fondo a distinta velocidad respecto al scroll de página (~0.4x)
+    const centerOffset = rect.top + rect.height / 2 - viewH / 2;
+    const rawShift = -centerOffset * 0.42;
+    const maxShift = Math.max(120, rect.height * 0.24);
+    const offsetY = Math.max(-maxShift, Math.min(maxShift, rawShift));
+
+    muralPicture.style.setProperty('--mural-parallax-y', `${offsetY.toFixed(1)}px`);
+  }
+
+  function scheduleParallax() {
+    if (!parallaxRaf) {
+      parallaxRaf = requestAnimationFrame(updateMuralParallax);
+    }
+  }
+
+  window.addEventListener('scroll', scheduleParallax, { passive: true });
+  window.addEventListener('resize', scheduleParallax, { passive: true });
+  updateMuralParallax();
 }
 
 /* ═══════════════════════════════════════════════════

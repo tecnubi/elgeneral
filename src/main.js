@@ -5,11 +5,15 @@
 
 import './style.css';
 import './cuartel.css';
+import './reestructuracion.css';
 import './cuartel.js';
 import './geolocalizacion.js';
 import { Carousel } from './carousel.js';
 import './transicion1.js';
 import './sobre.js';
+import './galeria-home.js';
+import './historia-home.js';
+import './musica-home.js';
 import './galeria.js';
 import './transicion2.js';
 import './historia.js';
@@ -325,5 +329,48 @@ function runLoadSequence() {
   }, 3300);
 }
 
-// Esperar fuentes antes de animar
-document.fonts.ready.then(runLoadSequence);
+// Esperar fuentes antes de animar: como #hero-section está al final del home,
+// disparamos la secuencia cinematográfica cuando el usuario entra a la sección.
+const heroSectionEl = document.getElementById('hero-section');
+let heroSequenceStarted = false;
+
+function startHeroWhenReady() {
+  if (heroSequenceStarted) return;
+  heroSequenceStarted = true;
+  document.fonts.ready.then(runLoadSequence);
+}
+
+if (heroSectionEl && 'IntersectionObserver' in window) {
+  const heroObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          startHeroWhenReady();
+          heroObserver.disconnect();
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  heroObserver.observe(heroSectionEl);
+} else {
+  startHeroWhenReady();
+}
+
+// Animación de entrada para la sección Contáctenos al final del home
+const contactenosHomeEl = document.getElementById('contactenos-home');
+if (contactenosHomeEl && 'IntersectionObserver' in window) {
+  const contactenosObserver = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          contactenosHomeEl.classList.add('is-visible');
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+  contactenosObserver.observe(contactenosHomeEl);
+} else if (contactenosHomeEl) {
+  contactenosHomeEl.classList.add('is-visible');
+}
