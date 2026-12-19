@@ -138,7 +138,9 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
         if (preloader) preloader.classList.add('is-loaded');
       });
 
-      if (!introVideo || !introContainer) {
+      if (introFinished || !introVideo || !introContainer ||
+          window.scrollY > window.innerHeight * 0.4 ||
+          (window.location.hash && window.location.hash !== '#cuartel-home')) {
         finishIntroAndShowScene();
         return;
       }
@@ -232,6 +234,20 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
     if (btnSkip) {
       btnSkip.addEventListener('click', finishIntroAndShowScene);
     }
+
+    window.addEventListener('elg:transition-start', finishIntroAndShowScene);
+
+    function onScrollPastIntro() {
+      if (introFinished) {
+        window.removeEventListener('scroll', onScrollPastIntro);
+        return;
+      }
+      if (window.scrollY > window.innerHeight * 0.4) {
+        finishIntroAndShowScene();
+        window.removeEventListener('scroll', onScrollPastIntro);
+      }
+    }
+    window.addEventListener('scroll', onScrollPastIntro, { passive: true });
   }
 
   initPreloaderAndIntro();
@@ -550,18 +566,19 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
   if (popupGo) {
     popupGo.addEventListener('click', (e) => {
       if (!activeItemHref) return;
-      if (activeItemHref.startsWith('#')) {
-        e.preventDefault();
+      e.preventDefault();
+      closeCuartelPopup({ navigating: true });
+      if (typeof window.__elgNavigateWithTransition === 'function') {
+        window.__elgNavigateWithTransition(activeItemHref);
+      } else if (activeItemHref.startsWith('#')) {
         const targetSection = document.querySelector(activeItemHref);
-        closeCuartelPopup({ navigating: true });
         if (targetSection) {
           targetSection.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
           window.location.hash = activeItemHref;
         }
       } else {
-        // Para páginas externas (.html), cerramos el popup y dejamos que el enlace navegue
-        closeCuartelPopup({ navigating: true });
+        window.location.href = activeItemHref;
       }
     });
   }

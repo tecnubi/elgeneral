@@ -6,6 +6,12 @@
 const videoAvatar1 = new URL('../avatar/avatar.webm', import.meta.url).href;
 const videoAvatar2 = new URL('../avatar/avatar2.webm', import.meta.url).href;
 const videoAvatar3 = new URL('../avatar/avatar3.webm', import.meta.url).href;
+const videoAvatar4 = new URL('../avatar/avatar4.webm', import.meta.url).href;
+const videoAvatar5 = new URL('../avatar/avatar5.webm', import.meta.url).href;
+const videoAvatar6 = new URL('../avatar/avatar6.webm', import.meta.url).href;
+const videoAnecdotas = new URL('../avatar/anecdotas.webm', import.meta.url).href;
+const videoGaleria   = new URL('../avatar/galeria.webm', import.meta.url).href;
+const videoHistoria  = new URL('../avatar/historia.webm', import.meta.url).href;
 
 (function () {
   const btnAvatar     = document.getElementById('btn-avatar');
@@ -20,18 +26,25 @@ const videoAvatar3 = new URL('../avatar/avatar3.webm', import.meta.url).href;
   if (!btnAvatar || !avatarGuide || !contentEl) return;
 
   /* ── Configuración de tiempos ───────────────────────── */
-  const INITIAL_BLINK_MS    = 7000; // Parpadea los primeros 7 segundos
+  const INITIAL_BLINK_MS    = 4000; // Aparece a los 4 segundos tras cargar la escena principal
+  const SECTION_REAPPEAR_MS = 3000; // Reaparece a los 3 segundos en las demás secciones
+  const EXPLODE_DURATION_MS = 360;  // Duración de la explosión/nube al cerrar
   const TYPE_SPEED_TEXT_MS  = 32;   // Velocidad de escritura en texto normal
   const TYPE_SPEED_MENU_MS  = 22;   // Velocidad de escritura en ítems de menú
   const PAUSE_AFTER_TEXT_MS = 4200; // Espera antes de pasar al siguiente texto
   const PAUSE_AFTER_MENU_MS = 6500; // Espera en menús para dar tiempo de hacer clic
+  const AVATAR_MUTE_KEY     = 'el_general_avatar_muted';
 
   /* ── Videos del avatar según la sección ─────────────── */
   const DEFAULT_VIDEO = videoAvatar1;
   const SECTION_VIDEOS = {
-    'anecdotas':    videoAvatar2,
-    'galeria':      videoAvatar3,
-    'galeria-home': videoAvatar3
+    'anecdotas':        videoAnecdotas,
+    'galeria':          videoAvatar3,
+    'galeria-home':     videoGaleria,
+    'historia-home':    videoHistoria,
+    'musica-home':      videoAvatar4,
+    'blog-section':     videoAvatar5,
+    'contactenos-home': videoAvatar6
   };
 
   /* ── Mensajes contextuales según la sección de la web ─ */
@@ -67,8 +80,11 @@ const videoAvatar3 = new URL('../avatar/avatar3.webm', import.meta.url).href;
 
   /* ── Estado interno ─────────────────────────────────── */
   let isOpen                 = false;
+  let isExploding            = false;
   let currentSlideIdx        = 0;
   let initialTimer           = null;
+  let sectionReappearTimer   = null;
+  let explodeTimer           = null;
   let typingTimer            = null;
   let autoNextTimer          = null;
   let isTyping               = false;
@@ -76,6 +92,72 @@ const videoAvatar3 = new URL('../avatar/avatar3.webm', import.meta.url).href;
   let isHoldingCustomMessage = false;
   let currentSectionId       = 'cuartel-home';
   let currentVideoUrl        = DEFAULT_VIDEO;
+
+  function isAutoMuted() {
+    try {
+      return localStorage.getItem(AVATAR_MUTE_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function setAutoMuted() {
+    try {
+      localStorage.setItem(AVATAR_MUTE_KEY, '1');
+    } catch {
+      // Ignorar si el almacenamiento está restringido
+    }
+  }
+
+  /* ── Asegurar carga de video antes de mostrar avatar ── */
+  function whenAvatarVideoReady(callback) {
+    if (!avatarVideo || avatarVideo.readyState >= 3) {
+      callback();
+      return;
+    }
+    let done = false;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      avatarVideo.removeEventListener('canplay', finish);
+      avatarVideo.removeEventListener('loadeddata', finish);
+      avatarVideo.removeEventListener('error', finish);
+      callback();
+    };
+    avatarVideo.addEventListener('canplay', finish, { once: true });
+    avatarVideo.addEventListener('loadeddata', finish, { once: true });
+    avatarVideo.addEventListener('error', finish, { once: true });
+    // Timeout de respaldo para no bloquear indefinidamente si falla la red
+    setTimeout(finish, 3000);
+  }
+
+  /* ── Nube de explosión al cerrar ────────────────────── */
+  function triggerExplosionCloud() {
+    const circle = avatarGuide.querySelector('.avatar-video-circle') || avatarGuide;
+    const rect = circle.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+
+    const cloud = document.createElement('div');
+    cloud.className = 'avatar-explosion-cloud';
+    cloud.style.left = `${rect.left + rect.width / 2}px`;
+    cloud.style.top = `${rect.top + rect.height / 2}px`;
+
+    const puffCount = 10;
+    for (let i = 0; i < puffCount; i++) {
+      const puff = document.createElement('span');
+      puff.className = 'avatar-puff';
+      const angle = (Math.PI * 2 * i) / puffCount + (i % 2 ? 0.18 : -0.14);
+      const dist = 36 + (i % 3) * 26;
+      const size = 34 + (i % 3) * 14;
+      puff.style.setProperty('--tx', `${Math.cos(angle) * dist}px`);
+      puff.style.setProperty('--ty', `${Math.sin(angle) * dist}px`);
+      puff.style.setProperty('--puff-size', `${size}px`);
+      cloud.appendChild(puff);
+    }
+
+    document.body.appendChild(cloud);
+    setTimeout(() => cloud.remove(), 460);
+  }
 
   /* ── Cambio dinámico de video del avatar ────────────── */
   function updateAvatarVideoForSection(sectionId) {
@@ -252,6 +334,17 @@ const videoAvatar3 = new URL('../avatar/avatar3.webm', import.meta.url).href;
       clearTimeout(initialTimer);
       initialTimer = null;
     }
+    if (sectionReappearTimer) {
+      clearTimeout(sectionReappearTimer);
+      sectionReappearTimer = null;
+    }
+    if (explodeTimer) {
+      clearTimeout(explodeTimer);
+      explodeTimer = null;
+    }
+    isExploding = false;
+    avatarGuide.classList.remove('is-exploding');
+
     if (isOpen) return;
     isOpen = true;
 
@@ -260,7 +353,7 @@ const videoAvatar3 = new URL('../avatar/avatar3.webm', import.meta.url).href;
     btnAvatar.classList.add('avatar-open');
     btnAvatar.setAttribute('aria-expanded', 'true');
 
-    // Mostrar el avatar y el cuadro de diálogo con animación
+    // Mostrar el avatar y el cuadro de diálogo con opacidad y escala
     avatarGuide.classList.add('is-open');
     avatarGuide.setAttribute('aria-hidden', 'false');
 
@@ -274,19 +367,52 @@ const videoAvatar3 = new URL('../avatar/avatar3.webm', import.meta.url).href;
   }
 
   function closeAvatar() {
-    if (!isOpen) return;
+    if (!isOpen || isExploding) return;
     isOpen = false;
+    isExploding = true;
 
     clearDialogTimers();
+    triggerExplosionCloud();
 
-    // Ocultar el avatar con animación
+    avatarGuide.classList.add('is-exploding');
     avatarGuide.classList.remove('is-open');
-    avatarGuide.setAttribute('aria-hidden', 'true');
 
-    // Volver a mostrar el botón contraído a la derecha
-    btnAvatar.classList.remove('avatar-open');
-    btnAvatar.setAttribute('aria-expanded', 'false');
+    if (explodeTimer) clearTimeout(explodeTimer);
+    explodeTimer = setTimeout(() => {
+      isExploding = false;
+      avatarGuide.classList.remove('is-exploding');
+      avatarGuide.setAttribute('aria-hidden', 'true');
+
+      // Volver a mostrar el botón contraído a la derecha
+      btnAvatar.classList.remove('avatar-open');
+      btnAvatar.setAttribute('aria-expanded', 'false');
+    }, EXPLODE_DURATION_MS);
   }
+
+  /* ── Link sutil "no mostrar más" abajo a la derecha ─── */
+  let btnDontShow = document.getElementById('avatar-dont-show');
+  if (!btnDontShow) {
+    btnDontShow = document.createElement('button');
+    btnDontShow.type = 'button';
+    btnDontShow.id = 'avatar-dont-show';
+    btnDontShow.className = 'avatar-mute-link';
+    btnDontShow.textContent = 'no mostrar más';
+    avatarGuide.appendChild(btnDontShow);
+  }
+
+  btnDontShow.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setAutoMuted();
+    if (initialTimer) {
+      clearTimeout(initialTimer);
+      initialTimer = null;
+    }
+    if (sectionReappearTimer) {
+      clearTimeout(sectionReappearTimer);
+      sectionReappearTimer = null;
+    }
+    closeAvatar();
+  });
 
   /* ── Eventos de usuario ─────────────────────────────── */
   btnAvatar.addEventListener('click', () => {
@@ -346,9 +472,27 @@ const videoAvatar3 = new URL('../avatar/avatar3.webm', import.meta.url).href;
     slides[0].text = SECTION_MESSAGES[secId];
     updateAvatarVideoForSection(secId);
 
-    // Si el avatar está abierto y no está el cursor encima, mostrar el mensaje de la sección
-    if (isOpen && !isHoveringDialog) {
-      renderSlide(0);
+    if (sectionReappearTimer) {
+      clearTimeout(sectionReappearTimer);
+      sectionReappearTimer = null;
+    }
+
+    // Al salir de la sección anterior, cerrar el avatar con efecto explosión/nube
+    if (isOpen) {
+      closeAvatar();
+    }
+
+    // Si estamos en una sección diferente al Home y no marcó "no mostrar más", reaparece a los 3s
+    if (secId !== 'cuartel-home' && !isAutoMuted()) {
+      sectionReappearTimer = setTimeout(() => {
+        if (currentSectionId !== secId || isOpen || isAutoMuted()) return;
+        whenAvatarVideoReady(() => {
+          if (currentSectionId === secId && !isOpen && !isAutoMuted()) {
+            currentSlideIdx = 0;
+            openAvatar();
+          }
+        });
+      }, SECTION_REAPPEAR_MS);
     }
   }
 
@@ -371,11 +515,17 @@ const videoAvatar3 = new URL('../avatar/avatar3.webm', import.meta.url).href;
     sectionElements.forEach((el) => sectionObserver.observe(el));
   }
 
-  /* ── Temporizador inicial de 7 segundos (sincronizado tras la intro del Cuartel) ── */
+  /* ── Temporizador inicial de 4 segundos (sincronizado tras la intro del Cuartel) ── */
   function startInitialTimer() {
+    if (isAutoMuted()) return;
     if (initialTimer) clearTimeout(initialTimer);
     initialTimer = setTimeout(() => {
-      openAvatar();
+      if (isAutoMuted()) return;
+      whenAvatarVideoReady(() => {
+        if (!isOpen && !isAutoMuted()) {
+          openAvatar();
+        }
+      });
     }, INITIAL_BLINK_MS);
   }
 
@@ -437,4 +587,8 @@ const videoAvatar3 = new URL('../avatar/avatar3.webm', import.meta.url).href;
       }
     }
   };
+
+  window.addEventListener('elg:transition-start', () => {
+    closeAvatar();
+  });
 })();

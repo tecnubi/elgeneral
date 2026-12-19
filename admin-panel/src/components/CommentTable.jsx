@@ -6,6 +6,8 @@ const SECTION_LABELS = {
   cancion: { label: 'Canción', icon: '🎵' },
   articulo: { label: 'Artículo del Blog', icon: '📰' },
   curiosidad: { label: 'Curiosidad', icon: '🎬' },
+  galeria: { label: 'Galería', icon: '🖼️' },
+  general: { label: 'General (Inicio)', icon: '💬' },
 };
 
 export default function CommentTable({

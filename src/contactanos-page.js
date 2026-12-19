@@ -7,3 +7,4 @@ import './redes.js';
 import './contact.js';
 import './side-panels.js';
 import './avatar.js';
+import './page-transition.js';

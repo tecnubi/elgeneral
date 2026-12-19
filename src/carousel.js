@@ -48,6 +48,13 @@ export class Carousel {
   next() { this.order.push(this.order.shift()); this._applyLayers(); }
   prev() { this.order.unshift(this.order.pop()); this._applyLayers(); }
 
+  goTo(targetCardIdx) {
+    const pos = this.order.indexOf(targetCardIdx);
+    if (pos <= 0) return;
+    this.order = [...this.order.slice(pos), ...this.order.slice(0, pos)];
+    this._applyLayers();
+  }
+
   getFrontCardIndex() { return this.order[0]; }
 
   /** Inicia el ciclo automático */

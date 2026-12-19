@@ -261,6 +261,13 @@
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   box-shadow: 0 12px 35px rgba(0, 0, 0, 0.8);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.galeria-art-controls.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-50%) translateY(16px);
 }
 
 .galeria-ctrl-btn {
@@ -321,6 +328,29 @@
   display: inline-flex;
 }
 
+.galeria-comments-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 196, 121, 0.45);
+  background: rgba(242, 196, 121, 0.12);
+  color: #f2c479;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.galeria-comments-jump-btn:hover {
+  background: rgba(242, 196, 121, 0.24);
+  border-color: #f2c479;
+  transform: translateY(-1px);
+}
+
 @media (max-width: 640px) {
   .art-frame {
     width: min(76vw, 310px);
@@ -338,4 +368,18 @@
     padding: 7px 14px;
     font-size: 12px;
   }
+}
+
+/* ─── SECCIÓN DE COMENTARIOS DE LA GALERÍA ──────────────────────────────── */
+.galeria-comments-section {
+  position: relative;
+  z-index: 5;
+  background: #060606;
+  border-top: 1px solid rgba(242, 196, 121, 0.16);
+  padding: 56px 20px 24px;
+}
+
+.galeria-comments-container {
+  max-width: 1120px;
+  margin: 0 auto;
 }

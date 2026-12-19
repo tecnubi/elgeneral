@@ -20,6 +20,7 @@ export default defineConfig({
         galeria: resolve(__dirname, 'galeria.html'),
         historia: resolve(__dirname, 'historia.html'),
         contactanos: resolve(__dirname, 'contactanos.html'),
+        tienda: resolve(__dirname, 'tienda.html'),
       },
     },
   },

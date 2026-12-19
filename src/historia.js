@@ -62,12 +62,6 @@ function onScrollHistoria() {
   // no fluctúa cuando aparece/desaparece la barra de dirección del navegador).
   const viewH = (window.visualViewport ? window.visualViewport.height : window.innerHeight);
 
-  // Guard: si el wrapper ya salió completamente del viewport (por arriba o abajo)
-  // no aplicamos transformaciones — evita textos ilegibles al entrar/salir de sección.
-  const wrapperBelowScreen = rect.top > viewH;
-  const wrapperAboveScreen = rect.bottom < 0;
-  if (wrapperBelowScreen || wrapperAboveScreen) return;
-
   // Calculamos el progreso del scroll dentro del wrapper (0 a 1)
   // 0 -> el top del wrapper llega al top de la ventana
   // 1 -> el bottom del wrapper llega al bottom de la ventana
@@ -78,8 +72,8 @@ function onScrollHistoria() {
 
   // Movemos el track de textos
   const trackWidth = textTrack.scrollWidth;
-  // Queremos que todo el track pase por la pantalla
-  const maxTranslate = trackWidth;
+  // Queremos que todo el track pase por la pantalla dejando el bloque final legible
+  const maxTranslate = Math.max(0, trackWidth - window.innerWidth * 0.65);
   const currentTranslate = progress * maxTranslate;
 
   textTrack.style.transform = `translateX(-${currentTranslate}px)`;
@@ -114,13 +108,8 @@ function updateImagesState() {
     return r.right < 0; // ya salió por la izquierda
   };
 
-  // ESTADO 0: Inicia (Mundo entra)
-  let state = 0;
-
-  // Si txt1 (el primer texto general) está en pantalla, mundo entra.
-  if (lastProgress > 0.01) {
-    state = 1; // Mundo base
-  }
+  // ESTADO 1: Inicia con el Mundo visible desde el inicio de la sección
+  let state = 1;
   
   if (isPastCenter(txt12)) state = 2; // Panamá
   if (isPastCenter(txtNy)) state = 3; // New York
@@ -241,11 +230,14 @@ navRight?.addEventListener('click', () => {
 
 if (wrapper) {
   window.addEventListener('scroll', onScrollHistoria, { passive: true });
+  window.addEventListener('resize', onScrollHistoria, { passive: true });
+  window.addEventListener('load', onScrollHistoria, { once: true });
   onScrollHistoria();
 }
 
 if (import.meta.hot) {
   import.meta.hot.dispose(() => {
     window.removeEventListener('scroll', onScrollHistoria);
+    window.removeEventListener('resize', onScrollHistoria);
   });
 }

@@ -347,6 +347,10 @@ export function formatSeconds(sec = 0) {
 let sharedAudio = null;
 let currentPlayingUrl = null;
 let currentPlayBtn = null;
+let currentTrackName = '';
+let currentDiscoName = '';
+let isAudioBarSeeking = false;
+let pendingAudioBarSeekTime = null;
 
 const PLAY_ICON_HTML = `<img src="./discografia/iconos/play.svg" alt="Play" class="track-play-icon" />`;
 const PAUSE_ICON_HTML = `
@@ -357,6 +361,172 @@ const PAUSE_ICON_HTML = `
   </svg>
 `;
 
+function updateAudioBarRangeVisual(rangeEl) {
+  if (!rangeEl) return;
+  const min = Number(rangeEl.min || 0);
+  const max = Number(rangeEl.max || 100);
+  const val = Number(rangeEl.value || 0);
+  const pct = max > min ? Math.min(100, Math.max(0, ((val - min) / (max - min)) * 100)) : 0;
+  rangeEl.style.background = `linear-gradient(to right, #f3bb33 0%, #f3bb33 ${pct}%, rgba(243, 187, 51, 0.28) ${pct}%, rgba(243, 187, 51, 0.28) 100%)`;
+}
+
+function syncPlayButtonsUI(isPlaying) {
+  if (currentPlayBtn && currentPlayBtn.isConnected) {
+    currentPlayBtn.classList.toggle('is-playing', isPlaying);
+    currentPlayBtn.innerHTML = isPlaying ? PAUSE_ICON_HTML : PLAY_ICON_HTML;
+  }
+  const barToggleBtn = document.getElementById('disc-bottom-player-toggle');
+  if (barToggleBtn) {
+    barToggleBtn.classList.toggle('is-playing', isPlaying);
+    barToggleBtn.innerHTML = isPlaying ? PAUSE_ICON_HTML : PLAY_ICON_HTML;
+    barToggleBtn.setAttribute(
+      'aria-label',
+      isPlaying ? `Pausar ${currentTrackName}` : `Reproducir ${currentTrackName}`
+    );
+  }
+}
+
+function syncBottomAudioDuration() {
+  const rangeEl = document.getElementById('disc-bottom-player-range');
+  if (!rangeEl || !sharedAudio) return;
+  if (Number.isFinite(sharedAudio.duration) && sharedAudio.duration > 0) {
+    rangeEl.max = String(sharedAudio.duration);
+    updateAudioBarRangeVisual(rangeEl);
+  }
+}
+
+function syncBottomAudioProgress() {
+  const rangeEl = document.getElementById('disc-bottom-player-range');
+  const timeEl = document.getElementById('disc-bottom-player-time');
+  if (!rangeEl || !timeEl || !sharedAudio) return;
+
+  syncBottomAudioDuration();
+  if (!isAudioBarSeeking) {
+    const current = sharedAudio.currentTime || 0;
+    rangeEl.value = String(current);
+    updateAudioBarRangeVisual(rangeEl);
+    timeEl.textContent = formatSeconds(current);
+  }
+}
+
+function closeBottomAudioPlayer() {
+  if (sharedAudio) {
+    sharedAudio.pause();
+    sharedAudio.currentTime = 0;
+  }
+  syncPlayButtonsUI(false);
+  currentPlayingUrl = null;
+  currentPlayBtn = null;
+  pendingAudioBarSeekTime = null;
+  isAudioBarSeeking = false;
+
+  const bar = document.getElementById('disc-bottom-player');
+  if (bar) {
+    bar.classList.remove('is-open');
+    bar.setAttribute('aria-hidden', 'true');
+  }
+  document.body.classList.remove('has-disc-audio-bar');
+}
+
+function ensureBottomAudioPlayer() {
+  let bar = document.getElementById('disc-bottom-player');
+  if (bar) return bar;
+
+  bar = document.createElement('aside');
+  bar.id = 'disc-bottom-player';
+  bar.className = 'disc-bottom-player';
+  bar.setAttribute('aria-label', 'Reproductor de audio');
+  bar.setAttribute('aria-hidden', 'true');
+  bar.innerHTML = `
+    <div class="disc-bottom-player-inner">
+      <div class="disc-bottom-player-left">
+        <button type="button" id="disc-bottom-player-toggle" class="disc-bottom-player-toggle" aria-label="Reproducir o pausar">
+          ${PLAY_ICON_HTML}
+        </button>
+        <div class="disc-bottom-player-meta">
+          <span id="disc-bottom-player-album" class="disc-bottom-player-album"></span>
+          <span id="disc-bottom-player-title" class="disc-bottom-player-title"></span>
+        </div>
+      </div>
+
+      <div class="disc-bottom-player-progress">
+        <input
+          type="range"
+          id="disc-bottom-player-range"
+          class="cancion-timeline-range disc-bottom-player-range"
+          min="0"
+          max="100"
+          step="0.1"
+          value="0"
+          aria-label="Progreso de la canción"
+        />
+        <span id="disc-bottom-player-time" class="disc-bottom-player-time">0:00</span>
+      </div>
+
+      <button type="button" id="disc-bottom-player-close" class="disc-bottom-player-close" aria-label="Cerrar reproductor" title="Cerrar y detener música">
+        ✕
+      </button>
+    </div>
+  `;
+
+  document.body.appendChild(bar);
+
+  const toggleBtn = document.getElementById('disc-bottom-player-toggle');
+  const rangeEl = document.getElementById('disc-bottom-player-range');
+  const timeEl = document.getElementById('disc-bottom-player-time');
+  const closeBtn = document.getElementById('disc-bottom-player-close');
+
+  toggleBtn.addEventListener('click', () => {
+    if (!sharedAudio || !currentPlayingUrl) return;
+    if (sharedAudio.paused) {
+      sharedAudio.play().catch(() => {
+        showDiscografiaToast(`Audio de "${currentTrackName}" no disponible en este momento`);
+      });
+    } else {
+      sharedAudio.pause();
+    }
+  });
+
+  const commitSeek = () => {
+    if (!isAudioBarSeeking) return;
+    isAudioBarSeeking = false;
+    const targetTime = Number(rangeEl.value);
+    if (!sharedAudio || !currentPlayingUrl || !Number.isFinite(targetTime)) return;
+    if (Number.isFinite(sharedAudio.duration) && sharedAudio.duration > 0) {
+      sharedAudio.currentTime = Math.min(Math.max(0, targetTime), sharedAudio.duration);
+    } else {
+      pendingAudioBarSeekTime = Math.max(0, targetTime);
+    }
+  };
+
+  rangeEl.addEventListener('input', () => {
+    isAudioBarSeeking = true;
+    updateAudioBarRangeVisual(rangeEl);
+    timeEl.textContent = formatSeconds(Number(rangeEl.value));
+  });
+
+  rangeEl.addEventListener('change', commitSeek);
+  rangeEl.addEventListener('pointerup', commitSeek);
+  rangeEl.addEventListener('touchend', commitSeek);
+
+  closeBtn.addEventListener('click', closeBottomAudioPlayer);
+
+  return bar;
+}
+
+function openBottomAudioPlayer(trackName, discoName) {
+  const bar = ensureBottomAudioPlayer();
+  const albumEl = document.getElementById('disc-bottom-player-album');
+  const titleEl = document.getElementById('disc-bottom-player-title');
+
+  if (albumEl) albumEl.textContent = discoName || 'Discografía';
+  if (titleEl) titleEl.textContent = trackName || '';
+
+  bar.classList.add('is-open');
+  bar.setAttribute('aria-hidden', 'false');
+  document.body.classList.add('has-disc-audio-bar');
+}
+
 export function toggleTrackPreviewAudio(audioUrl, trackName, discoName, btnEl) {
   if (!audioUrl) {
     showDiscografiaToast(`Audio de "${trackName}" próximamente disponible`);
@@ -365,33 +535,41 @@ export function toggleTrackPreviewAudio(audioUrl, trackName, discoName, btnEl) {
 
   if (!sharedAudio) {
     sharedAudio = new Audio();
-    sharedAudio.preload = 'none';
-    sharedAudio.addEventListener('ended', () => {
-      if (currentPlayBtn) {
-        currentPlayBtn.classList.remove('is-playing');
-        currentPlayBtn.innerHTML = PLAY_ICON_HTML;
+    sharedAudio.preload = 'metadata';
+
+    sharedAudio.addEventListener('loadedmetadata', () => {
+      syncBottomAudioDuration();
+      if (pendingAudioBarSeekTime !== null && Number.isFinite(sharedAudio.duration) && sharedAudio.duration > 0) {
+        sharedAudio.currentTime = Math.min(pendingAudioBarSeekTime, sharedAudio.duration);
+        pendingAudioBarSeekTime = null;
       }
-      currentPlayingUrl = null;
-      currentPlayBtn = null;
     });
-    sharedAudio.addEventListener('error', () => {
-      showDiscografiaToast(`No se pudo reproducir el audio de "${trackName}"`);
-      if (currentPlayBtn) {
-        currentPlayBtn.classList.remove('is-playing');
-        currentPlayBtn.innerHTML = PLAY_ICON_HTML;
+
+    sharedAudio.addEventListener('durationchange', syncBottomAudioDuration);
+    sharedAudio.addEventListener('timeupdate', syncBottomAudioProgress);
+    sharedAudio.addEventListener('play', () => syncPlayButtonsUI(true));
+    sharedAudio.addEventListener('pause', () => syncPlayButtonsUI(false));
+
+    sharedAudio.addEventListener('ended', () => {
+      syncPlayButtonsUI(false);
+      const rangeEl = document.getElementById('disc-bottom-player-range');
+      const timeEl = document.getElementById('disc-bottom-player-time');
+      if (rangeEl) {
+        rangeEl.value = '0';
+        updateAudioBarRangeVisual(rangeEl);
       }
-      currentPlayingUrl = null;
-      currentPlayBtn = null;
+      if (timeEl) timeEl.textContent = '0:00';
+    });
+
+    sharedAudio.addEventListener('error', () => {
+      showDiscografiaToast(`No se pudo reproducir el audio de "${currentTrackName || trackName}"`);
+      syncPlayButtonsUI(false);
     });
   }
 
   // Si es la misma canción que está sonando
   if (currentPlayingUrl === audioUrl && !sharedAudio.paused) {
     sharedAudio.pause();
-    if (btnEl) {
-      btnEl.classList.remove('is-playing');
-      btnEl.innerHTML = PLAY_ICON_HTML;
-    }
     return;
   }
 
@@ -401,26 +579,39 @@ export function toggleTrackPreviewAudio(audioUrl, trackName, discoName, btnEl) {
     currentPlayBtn.innerHTML = PLAY_ICON_HTML;
   }
 
-  if (currentPlayingUrl !== audioUrl) {
+  const isNewTrack = currentPlayingUrl !== audioUrl;
+  if (isNewTrack) {
     sharedAudio.src = audioUrl;
     currentPlayingUrl = audioUrl;
+    pendingAudioBarSeekTime = null;
+    isAudioBarSeeking = false;
   }
 
+  currentTrackName = trackName || '';
+  currentDiscoName = discoName || '';
   currentPlayBtn = btnEl;
+
+  ensureBottomAudioPlayer();
+  if (isNewTrack) {
+    const rangeEl = document.getElementById('disc-bottom-player-range');
+    const timeEl = document.getElementById('disc-bottom-player-time');
+    if (rangeEl) {
+      rangeEl.max = '100';
+      rangeEl.value = '0';
+      updateAudioBarRangeVisual(rangeEl);
+    }
+    if (timeEl) timeEl.textContent = '0:00';
+  }
+
   sharedAudio
     .play()
     .then(() => {
-      if (btnEl) {
-        btnEl.classList.add('is-playing');
-        btnEl.innerHTML = PAUSE_ICON_HTML;
-      }
+      openBottomAudioPlayer(currentTrackName, currentDiscoName);
+      syncPlayButtonsUI(true);
     })
     .catch(() => {
       showDiscografiaToast(`Audio de "${trackName}" no disponible en este momento`);
-      if (btnEl) {
-        btnEl.classList.remove('is-playing');
-        btnEl.innerHTML = PLAY_ICON_HTML;
-      }
+      syncPlayButtonsUI(false);
     });
 }
 

@@ -3,6 +3,7 @@
  * Maneja validación, upload a Supabase Storage e INSERT en tabla anecdotas
  */
 
+import './page-transition.js';
 import { createClient } from '@supabase/supabase-js';
 
 const SUPABASE_URL  = import.meta.env.VITE_SUPABASE_URL;

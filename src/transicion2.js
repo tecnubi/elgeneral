@@ -23,8 +23,12 @@ function onScrollT2() {
     (viewH - rect.top) / (seccionH + viewH)
   ));
 
+  // Desplazamiento horizontal sutil en los SVG de fondo al scrollear
+  const bgOffsetX = (progress - 0.5) * 90;
+  t2Section.style.setProperty('--t2-bg-x', `${bgOffsetX.toFixed(1)}px`);
+
   // Las partes aparecen en distintos umbrales — más tempranos para mobile
-  const THRESHOLDS = [0.10, 0.30, 0.50];
+  const THRESHOLDS = [0.10, 0.28, 0.46];
 
   t2Parts.forEach((part, idx) => {
     if (progress >= THRESHOLDS[idx]) {

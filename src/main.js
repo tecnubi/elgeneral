@@ -6,6 +6,7 @@
 import './style.css';
 import './cuartel.css';
 import './reestructuracion.css';
+import './scroll-animations.css';
 import './cuartel.js';
 import './geolocalizacion.js';
 import { Carousel } from './carousel.js';
@@ -14,6 +15,7 @@ import './sobre.js';
 import './galeria-home.js';
 import './historia-home.js';
 import './musica-home.js';
+import './scroll-animations.js';
 import './galeria.js';
 import './transicion2.js';
 import './historia.js';
@@ -23,7 +25,9 @@ import './side-panels.js';
 import './votaciones.js';
 import './anecdotas.js';
 import './blog-section.js';
+import './home-comments.js';
 import './avatar.js';
+import './page-transition.js';
 
 
 /* ─────────────────────────────────────────────
@@ -222,13 +226,44 @@ videoOverlay.addEventListener('click', (e) => {
 // Ocultar cards antes de la animación de entrada
 cardEls.forEach(c => c.classList.add('layer-hidden'));
 
-const carousel = new Carousel(cardEls, onFrontChanged);
+const heroSliderCounter = document.getElementById('hero-slider-counter');
+const heroSliderDots    = [...document.querySelectorAll('.hero-slider-dot')];
+
+function updateHeroHud(frontIdx) {
+  if (heroSliderCounter) {
+    const num = String(frontIdx + 1).padStart(2, '0');
+    const total = String(cardEls.length).padStart(2, '0');
+    heroSliderCounter.textContent = `${num} / ${total}`;
+  }
+  heroSliderDots.forEach((dot, idx) => {
+    const active = idx === frontIdx;
+    dot.classList.toggle('is-active', active);
+    dot.setAttribute('aria-selected', active ? 'true' : 'false');
+  });
+}
 
 // Callback: se llama cada vez que la card frontal cambia
 function onFrontChanged(frontCard) {
+  const idx = Number(frontCard?.dataset?.index ?? 0);
+  updateHeroHud(idx);
   // Iniciar preview del video de la card que acaba de llegar al frente
   startPreview(frontCard);
 }
+
+const carousel = new Carousel(cardEls, onFrontChanged);
+
+// Navegación directa desde los puntos del HUD
+heroSliderDots.forEach((dot) => {
+  dot.addEventListener('click', () => {
+    const targetIdx = Number(dot.dataset.slide);
+    if (!Number.isNaN(targetIdx)) {
+      carousel.goTo(targetIdx);
+      carousel.restart();
+    }
+  });
+});
+
+updateHeroHud(carousel.getFrontCardIndex());
 
 // Botones de play — abren el video fullscreen
 cardEls.forEach((card) => {
@@ -357,7 +392,7 @@ if (heroSectionEl && 'IntersectionObserver' in window) {
   startHeroWhenReady();
 }
 
-// Animación de entrada para la sección Contáctenos al final del home
+// Animación de entrada e interactividad 3D para la sección Contáctenos al final del home
 const contactenosHomeEl = document.getElementById('contactenos-home');
 if (contactenosHomeEl && 'IntersectionObserver' in window) {
   const contactenosObserver = new IntersectionObserver(
@@ -373,4 +408,41 @@ if (contactenosHomeEl && 'IntersectionObserver' in window) {
   contactenosObserver.observe(contactenosHomeEl);
 } else if (contactenosHomeEl) {
   contactenosHomeEl.classList.add('is-visible');
+}
+
+const contactenosCard = document.getElementById('contactenos-home-card');
+const contactenosCta  = document.getElementById('contactenos-home-cta');
+
+if (contactenosHomeEl && contactenosCta) {
+  const setCtaHover = (active) => contactenosHomeEl.classList.toggle('is-cta-hover', active);
+  contactenosCta.addEventListener('mouseenter', () => setCtaHover(true));
+  contactenosCta.addEventListener('mouseleave', () => setCtaHover(false));
+  contactenosCta.addEventListener('focus', () => setCtaHover(true));
+  contactenosCta.addEventListener('blur', () => setCtaHover(false));
+}
+
+if (
+  contactenosCard &&
+  window.matchMedia('(pointer: fine)').matches &&
+  !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+) {
+  const MAX_TILT = 6;
+  contactenosCard.addEventListener('pointermove', (e) => {
+    const rect = contactenosCard.getBoundingClientRect();
+    const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+    const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+    contactenosCard.style.setProperty('--mx', `${(px * 100).toFixed(1)}%`);
+    contactenosCard.style.setProperty('--my', `${(py * 100).toFixed(1)}%`);
+
+    const rotateY = (px - 0.5) * (MAX_TILT * 2);
+    const rotateX = (0.5 - py) * (MAX_TILT * 2);
+    contactenosCard.classList.add('is-tilting');
+    contactenosCard.style.transform =
+      `perspective(1000px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) scale(1.015)`;
+  });
+
+  contactenosCard.addEventListener('pointerleave', () => {
+    contactenosCard.classList.remove('is-tilting');
+    contactenosCard.style.transform = '';
+  });
 }

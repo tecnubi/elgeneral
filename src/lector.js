@@ -1,3 +1,4 @@
+import './page-transition.js';
 import { PageFlip } from 'page-flip';
 
 document.addEventListener('DOMContentLoaded', () => {

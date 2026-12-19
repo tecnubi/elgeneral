@@ -61,7 +61,7 @@
         "tracklist": [
             {
                 "nombre": "Muévelo",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/muevelo.mp3",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Muevelo/Muevelo.mp3",
                 "duracion": "04:05",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/muevelo.md",
                 "videos": [
@@ -72,7 +72,8 @@
             },
             {
                 "nombre": "Te Ves Buena (Remix)",
-                "duracion": "04:01",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Muevelo/Te Ves Buena Remix.mp3",
+                "duracion": "04:03",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuena_remix.md",
                 "videos": [
                     "https://youtu.be/wE9r2AfUIFg?si=CcMbTNowW0Q9wjDY"
@@ -81,7 +82,8 @@
             },
             {
                 "nombre": "La Quemé",
-                "duracion": "03:36",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Muevelo/La Queme.mp3",
+                "duracion": "03:38",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/laqueme.md",
                 "videos": [
                     "https://youtu.be/Bd5w454Ff10?si=SuT3IHrRCheOS36g"
@@ -90,7 +92,8 @@
             },
             {
                 "nombre": "El Paré",
-                "duracion": "04:13",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Muevelo/El Pare.mp3",
+                "duracion": "04:16",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/elpare.md",
                 "videos": [
                     "https://youtu.be/WN9dkvXtxyE?si=W4a8ArUn6bZXNSeT"
@@ -99,7 +102,8 @@
             },
             {
                 "nombre": "Cross The Border",
-                "duracion": "03:39",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Muevelo/Cross The Border.mp3",
+                "duracion": "03:40",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/crosstheborder.md",
                 "videos": [
                     "https://youtu.be/FfY38p6da1Y?si=Z7YHc-uHuTImFadX"
@@ -108,6 +112,7 @@
             },
             {
                 "nombre": "Buduff Kun-Kun",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Muevelo/Buduff Kun-Kun.mp3",
                 "duracion": "03:59",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/buduffkunkun.md",
                 "videos": [
@@ -118,7 +123,8 @@
             },
             {
                 "nombre": "El Gran Pana",
-                "duracion": "03:41",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Muevelo/El Gran Pana.mp3",
+                "duracion": "03:42",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/elgranpana.md",
                 "videos": [
                     "https://youtu.be/ZXj4_NqRsqo?si=_fvRnD1krA2Oak0j"
@@ -127,7 +133,8 @@
             },
             {
                 "nombre": "Son Bow",
-                "duracion": "03:27",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Muevelo/Son Bow.mp3",
+                "duracion": "03:28",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/sonbow.md",
                 "videos": [
                     "https://youtu.be/TZkDJqRduw8?si=PPX0c_4IgR48hrwq"
@@ -136,7 +143,8 @@
             },
             {
                 "nombre": "No Más Guerra",
-                "duracion": "03:53",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Muevelo/No Más Guerra.mp3",
+                "duracion": "03:56",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/nomaseguerra.md",
                 "videos": [
                     "https://youtu.be/Xwq_7vR6W0w?si=ubKeqz_SqYActpg8"
@@ -145,7 +153,8 @@
             },
             {
                 "nombre": "Wine Your Body",
-                "duracion": "03:50",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Muevelo/Wine Your Body.mp3",
+                "duracion": "03:51",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/wineyourbody.md",
                 "videos": [
                     "https://youtu.be/xmgXEB1RSYc?si=d2EojJ1yJSyKkAoL"
@@ -269,12 +278,12 @@
         "tracklist": [
             {
                 "nombre": "El Brasiel",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/elbrasiel.mp3",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El Poder de El General/El Brasiel.mp3",
                 "imagen": [
                     "https://elgenerallegacy.com/discografia/imagenes/elbrasiel.webp",
                     "https://elgenerallegacy.com/discografia/imagenes/elbrasiel.jpg"
                 ],
-                "duracion": "04:14",
+                "duracion": "04:12",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/elbrasiel.md",
                 "videos": [
                     "https://youtu.be/EyM-EfAuMyk?si=U54AxNkxK4FIYZ03",
@@ -284,6 +293,7 @@
             },
             {
                 "nombre": "El Triunfo",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El Poder de El General/El Triunfo.mp3",
                 "duracion": "03:59",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/eltriunfo.md",
                 "videos": [
@@ -293,6 +303,7 @@
             },
             {
                 "nombre": "Una Vez Mas",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El Poder de El General/Una Vez Más.mp3",
                 "duracion": "03:50",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/unavezmas.md",
                 "videos": [
@@ -302,6 +313,7 @@
             },
             {
                 "nombre": "The Jack",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El Poder de El General/The Jack.mp3",
                 "duracion": "03:53",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/thejack.md",
                 "videos": [
@@ -311,7 +323,8 @@
             },
             {
                 "nombre": "Caramelo",
-                "duracion": "03:47",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El Poder de El General/Caramelo.mp3",
+                "duracion": "03:46",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/caramelo.md",
                 "videos": [
                     "https://youtu.be/T4a4pypiS1U?si=M_r3iKcoGYYcNofH"
@@ -320,6 +333,7 @@
             },
             {
                 "nombre": "Regresa Mi Amigo",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El Poder de El General/Regresa Mi Amigo.mp3",
                 "duracion": "04:10",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/regresamiamigo.md",
                 "videos": [
@@ -329,6 +343,7 @@
             },
             {
                 "nombre": "Devórame",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El Poder de El General/Devórame.mp3",
                 "duracion": "04:01",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/devorame.md",
                 "videos": [
@@ -338,6 +353,7 @@
             },
             {
                 "nombre": "Mermaid Body (Cuerpo De Sirena)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El Poder de El General/Mermaid Body (Cuerpo De Sirena).mp3",
                 "duracion": "03:58",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/mermaidbody.md",
                 "videos": [
@@ -347,7 +363,8 @@
             },
             {
                 "nombre": "El Enemigo",
-                "duracion": "03:50",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El Poder de El General/El Enemigo.mp3",
+                "duracion": "03:48",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/elenemigo.md",
                 "videos": [
                     "https://youtu.be/aXQIQaLSNCE?si=LUjHaOg6r1_sSB94"
@@ -356,6 +373,7 @@
             },
             {
                 "nombre": "Caramelo (Remix)",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El Poder de El General/Caramelo (Remix).mp3",
                 "duracion": "03:49",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/carameloremix.md",
                 "videos": [
@@ -365,7 +383,8 @@
             },
             {
                 "nombre": "El Maestro",
-                "duracion": "04:14",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El Poder de El General/El Maestro.mp3",
+                "duracion": "03:35",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/elmaestro.md",
                 "videos": [
                     "https://youtu.be/FRt8xccwcOE?si=SvD5slqDMeU3p0Pc"
@@ -465,8 +484,8 @@
         "tracklist": [
             {
                 "nombre": "Amor De Pobre (No Tengo Dinero) (Version Hip-Hop)",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/amordepobre.mp3",
-                "duracion": "03:54",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Es Mundial/Amor De Pobre (No Tengo Dinero (Hip-Hop Version)).mp3",
+                "duracion": "03:55",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/amordepobre.md",
                 "videos": [
                     "https://youtu.be/FJb1fjoJSds"
@@ -475,8 +494,8 @@
             },
             {
                 "nombre": "Chip Rap Chap",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/chipraprap.mp3",
-                "duracion": "03:33",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Es Mundial/Chip Rap Chap.mp3",
+                "duracion": "03:34",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/chipraprap.md",
                 "videos": [
                     "https://youtu.be/FJb1fjoJSds"
@@ -485,8 +504,8 @@
             },
             {
                 "nombre": "Rica Y Apretadita",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/ricayapretadita.mp3",
-                "duracion": "04:21",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Es Mundial/Rica y Apretadita.mp3",
+                "duracion": "04:24",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita.md",
                 "videos": [
                     "https://youtu.be/yL0nWfDrGUI"
@@ -495,8 +514,8 @@
             },
             {
                 "nombre": "Las Chicas (Versión Merengue)",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/laschicas.mp3",
-                "duracion": "03: 53",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Es Mundial/Las Chicas (Merengue Version).mp3",
+                "duracion": "03: 54",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/laschicas.md",
                 "videos": [
                     "https://youtu.be/quo8G_gI7Co"
@@ -505,8 +524,8 @@
             },
             {
                 "nombre": "¿Diganme Cual? (Medley)",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/diganmecual.mp3",
-                "duracion": "04: 08",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Es Mundial/Diganme Cual？.mp3",
+                "duracion": "04: 09",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/diganmecual.md",
                 "videos": [
                     "https://youtu.be/c0H3vTuvE6I"
@@ -515,8 +534,8 @@
             },
             {
                 "nombre": "Latinos A Ganar",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/latinosaganar.mp3",
-                "duracion": "04: 03",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Es Mundial/Latinos a Ganar.mp3",
+                "duracion": "04: 06",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/latinosaganar.md",
                 "videos": [
                     "https://youtu.be/3XcGdDYj70Y"
@@ -525,7 +544,7 @@
             },
             {
                 "nombre": "Bolla La Wity",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/bollalawity.mp3",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Es Mundial/Bolla La Wity.mp3",
                 "duracion": "03: 57",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/bollalawity.md",
                 "videos": [
@@ -535,7 +554,7 @@
             },
             {
                 "nombre": "Poema I",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/poemaI.mp3",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Es Mundial/Poema I.mp3",
                 "duracion": "05: 17",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/poemaI.md",
                 "videos": [
@@ -545,7 +564,7 @@
             },
             {
                 "nombre": "Las Chicas (Versión Banda Reggae)",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/laschicas2.mp3",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Es Mundial/Las Chicas (Version Banda Reggae).mp3",
                 "duracion": "04: 13",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/laschicas2.md",
                 "videos": [
@@ -555,8 +574,8 @@
             },
             {
                 "nombre": "Raperos",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/raperos.mp3",
-                "duracion": "04: 02",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Es Mundial/Raperos.mp3",
+                "duracion": "04: 03",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/raperos.md",
                 "videos": [
                     "https://youtu.be/VyZRmP0DvF8"
@@ -656,8 +675,8 @@
         "tracklist": [
             {
                 "nombre": "Bacalao",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/bacalao.mp3",
-                "duracion": "04:17",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Clubb 555/Bacalao.mp3",
+                "duracion": "04:16",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/bacalao.md",
                 "videos": [
                     "https://youtu.be/CWS9V-00jUw?"
@@ -666,8 +685,8 @@
             },
             {
                 "nombre": "Dámelo",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/damelo.mp3",
-                "duracion": "04:17",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Clubb 555/Damelo.mp3",
+                "duracion": "03:42",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/damelo.md",
                 "videos": [
                     "https://youtu.be/6gCiC0FUNXk"
@@ -676,8 +695,8 @@
             },
             {
                 "nombre": "Tuki Tuki",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/tukituki.mp3",
-                "duracion": "04:00",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Clubb 555/Tuki Tuki.mp3",
+                "duracion": "03:59",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/tukituki.md",
                 "videos": [
                     "https://youtu.be/nvDkqCmvw-w"
@@ -686,8 +705,8 @@
             },
             {
                 "nombre": "Perezosa",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/perezosa.mp3",
-                "duracion": "03:51",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Clubb 555/Tuki Tuki.mp3",
+                "duracion": "03:50",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/perezosa.md",
                 "videos": [
                     "https://youtu.be/2vE8H_mxrEo"
@@ -696,8 +715,8 @@
             },
             {
                 "nombre": "Panama Nice",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/panamanice.mp3",
-                "duracion": "04:00",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Clubb 555/Panama Nice.mp3",
+                "duracion": "03:59",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/panamanice.md",
                 "videos": [
                     "https://youtu.be/Oye52vGuOY0"
@@ -706,8 +725,8 @@
             },
             {
                 "nombre": "Funkete",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/funkete.mp3",
-                "duracion": "04:17",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Clubb 555/Funkete.mp3",
+                "duracion": "04:16",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/funkete.md",
                 "videos": [
                     "https://youtu.be/pBT1NcF90L4"
@@ -716,7 +735,7 @@
             },
             {
                 "nombre": "Noche De Fiesta",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/nochefiesta.mp3",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Clubb 555/Noche De Fiesta.mp3",
                 "duracion": "04:01",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/nochefiesta.md",
                 "videos": [
@@ -726,8 +745,8 @@
             },
             {
                 "nombre": "Hasta Cuando",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/hastacuando.mp3",
-                "duracion": "04:26",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Clubb 555/Hasta Cuando.mp3",
+                "duracion": "04:25",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/hastacuando.md",
                 "videos": [
                     "https://youtu.be/7pXsUxcBCh0"
@@ -736,8 +755,8 @@
             },
             {
                 "nombre": "Cógelo",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/cogelo.mp3",
-                "duracion": "03:28",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Clubb 555/Cojelo.mp3",
+                "duracion": "03:49",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/cogelo.md",
                 "videos": [
                     "https://youtu.be/XFS8_5M8gx4"
@@ -784,8 +803,8 @@
         "tracklist": [
             {
                 "nombre": "Rapa Pan Pan",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/rapapanpan.mp3",
-                "duracion": "03:41",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Rapa Pan Pan/Rapa Pan Pan.mp3",
+                "duracion": "03:40",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/rapapanpan.md",
                 "videos": [
                     "https://youtu.be/V059zi58bvM"
@@ -794,8 +813,8 @@
             },
             {
                 "nombre": "El Clavo",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/elclavo.mp3",
-                "duracion": "04:03",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Rapa Pan Pan/El Clavo.mp3",
+                "duracion": "04:02",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/elclavo.md",
                 "videos": [
                     "https://youtu.be/7orWFHZrzkw"
@@ -804,8 +823,8 @@
             },
             {
                 "nombre": "Samba Hey",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/sambahey.mp3",
-                "duracion": "04:05",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Rapa Pan Pan/Samba Hey.mp3",
+                "duracion": "04:04",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/sambahey.md",
                 "videos": [
                     "https://youtu.be/vgD_n08yzlk"
@@ -814,8 +833,8 @@
             },
             {
                 "nombre": "La Medicina",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/lamedicina.mp3",
-                "duracion": "03:34",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Rapa Pan Pan/La Medicina.mp3",
+                "duracion": "03:32",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/lamedicina.md",
                 "videos": [
                     "https://youtu.be/KzsvA9PcLMw"
@@ -824,8 +843,8 @@
             },
             {
                 "nombre": "Poema II",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/poemaII.mp3",
-                "duracion": "03:52",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Rapa Pan Pan/Poema II.mp3",
+                "duracion": "03:50",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/poemaII.md",
                 "videos": [
                     "https://youtu.be/kYL4SjXHelc"
@@ -834,8 +853,8 @@
             },
             {
                 "nombre": "Pata Pata Bum Bum",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/patapata.mp3",
-                "duracion": "03:52",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Rapa Pan Pan/Pata Pata Bum Bum.mp3",
+                "duracion": "03:54",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/patapata.md",
                 "videos": [
                     "https://youtu.be/JX5XXIb4ikQ"
@@ -844,8 +863,8 @@
             },
             {
                 "nombre": "Lambon",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/lambon.mp3",
-                "duracion": "03:47",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Rapa Pan Pan/Lambon.mp3",
+                "duracion": "03:46",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/lambon.md",
                 "videos": [
                     "https://youtu.be/5fQcSjlgW28"
@@ -854,8 +873,8 @@
             },
             {
                 "nombre": "Que Linda!",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/quelinda.mp3",
-                "duracion": "03:52",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Rapa Pan Pan/Que Linda!.mp3",
+                "duracion": "03:51",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/quelinda.md",
                 "videos": [
                     "https://youtu.be/pDXSub9PHUU"
@@ -864,8 +883,8 @@
             },
             {
                 "nombre": "Adam's Fiesta",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/adams.mp3",
-                "duracion": "04:25",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/Rapa Pan Pan/Adam's Fiesta (Noche De Fiesta).mp3",
+                "duracion": "04:23",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/adams.md",
                 "videos": [
                     "https://youtu.be/HxXH17WSnzM"
@@ -964,8 +983,8 @@
         "tracklist": [
             {
                 "nombre": "Pata Pata (English Version)",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/patapata2.mp3",
-                "duracion": "03:25",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/01 Pata Pata.mp3",
+                "duracion": "03:21",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/patapata2.md",
                 "videos": [
                     "https://youtu.be/PNEX31wa8OI"
@@ -974,16 +993,16 @@
             },
             {
                 "nombre": "Wild And Crazy",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/wildandcrazy.mp3",
-                "duracion": "04:03",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/02 Wild And Crazy.mp3",
+                "duracion": "04:05",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/wildandcrazy.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/wildandcrazy_datos.md"
             },
             {
                 "nombre": "Move It Up",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/moveitup.mp3",
-                "duracion": "04:25",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/03 Move It Up.mp3",
+                "duracion": "04:26",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/moveitup.md",
                 "videos": [
                     "https://youtu.be/5mcEWoJd3N4"
@@ -992,8 +1011,8 @@
             },
             {
                 "nombre": "Ragga Bamba",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/ragga.mp3",
-                "duracion": "03:52",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/04 Ragga Bamba.mp3",
+                "duracion": "03:54",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/ragga.md",
                 "videos": [
                     "https://youtu.be/5mcEWoJd3N4"
@@ -1002,64 +1021,64 @@
             },
             {
                 "nombre": "Dancing In The Street",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/dancing.mp3",
-                "duracion": "03:59",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/05 Dancing In The Streets.mp3",
+                "duracion": "04:00",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/dancing.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/dancing_datos.md"
             },
             {
                 "nombre": "Some Of That",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/someofthat.mp3",
-                "duracion": "04:11",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/06 Some Of That.mp3",
+                "duracion": "04:14",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/someofthat.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/someofthat_datos.md"
             },
             {
                 "nombre": "Latino America",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/latinoamerica.mp3",
-                "duracion": "03:40",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/07 Latinoamerica.mp3",
+                "duracion": "03:41",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/latinoamerica.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/latinoamerica_datos.md"
             },
             {
                 "nombre": "Hump",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/hump.mp3",
-                "duracion": "03:53",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/08 Hump.mp3",
+                "duracion": "03:55",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/hump.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/hump_datos.md"
             },
             {
                 "nombre": "Hip Bamba",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/hip.mp3",
-                "duracion": "03:59",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/09 Hip Bamba.mp3",
+                "duracion": "04:01",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/hip.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/hip_datos.md"
             },
             {
                 "nombre": "Wake Up Time",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/wakeuptime.mp3",
-                "duracion": "03:44",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/10 Wake Up Time.mp3",
+                "duracion": "03:45",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/wakeuptime.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/wakeuptime_datos.md"
             },
             {
                 "nombre": "Rock Me",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/rockme.mp3",
-                "duracion": "04:20",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/11 Rock Me.mp3",
+                "duracion": "04:21",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/rockme.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/rockme_datos.md"
             },
             {
                 "nombre": "Pata Pata (Spanglish Version)",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/patapata3.mp3",
-                "duracion": "03:20",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/12 Pata Pata.mp3",
+                "duracion": "03:21",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/patapata3.md",
                 "videos": [
                     "https://youtu.be/LfnQ8Sx_03o"
@@ -1068,16 +1087,16 @@
             },
             {
                 "nombre": "Te Ves Buena (Live Version)",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/tevesbuenalive.mp3",
-                "duracion": "04:46",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/13 Te Ves Buena [Live Version].mp3",
+                "duracion": "05:16",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuenalive.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/tevesbuenalive_datos.md"
             },
             {
                 "nombre": "Tu Pum Pum (Live Version)",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/tupumpumlive.mp3",
-                "duracion": "04:29",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/MoveItUp/14 Tu Pum Pum [Live Version].mp3",
+                "duracion": "04:01",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/tupumpumlive.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/tupumpumlive_datos.md"
@@ -1217,8 +1236,8 @@
         "tracklist": [
             {
                 "nombre": "Bon Bon",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/bonbon.mp3",
-                "duracion": "03:42",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El General Is Back/Bom Bom.mp3",
+                "duracion": "03:41",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/bonbon.md",
                 "videos": [
                     "https://youtu.be/ANzUsfo6ACk"
@@ -1227,8 +1246,8 @@
             },
             {
                 "nombre": "Culebrita",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/culebrita.mp3",
-                "duracion": "04:03",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El General Is Back/Culebrita.mp3",
+                "duracion": "04:02",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/culebrita.md",
                 "videos": [
                     "https://youtu.be/t1W15bZAzGk"
@@ -1237,8 +1256,8 @@
             },
             {
                 "nombre": "Juana",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/juana.mp3",
-                "duracion": "03:31",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El General Is Back/Juana.mp3",
+                "duracion": "04:13",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/juana.md",
                 "videos": [
                     "https://youtu.be/5sRxSEgu9M8"
@@ -1247,8 +1266,8 @@
             },
             {
                 "nombre": "Marinero",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/marinero.mp3",
-                "duracion": "04:15",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El General Is Back/Marinero.mp3",
+                "duracion": "04:45",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/marinero.md",
                 "videos": [
                     "https://youtu.be/5sRxSEgu9M8"
@@ -1257,8 +1276,8 @@
             },
             {
                 "nombre": "Que Pasa",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/quepasa.mp3",
-                "duracion": "03:35",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El General Is Back/¿Qué Pasa？.mp3",
+                "duracion": "03:34",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/quepasa.md",
                 "videos": [
                     "https://www.youtube.com/watch?v=j60yFtPEJ8c"
@@ -1267,8 +1286,8 @@
             },
             {
                 "nombre": "Traicionera",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/traicionera.mp3",
-                "duracion": "03:42",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El General Is Back/Traicionera.mp3",
+                "duracion": "03:41",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/traicionera.md",
                 "videos": [
                     "https://youtu.be/_wepw1qPbso"
@@ -1277,8 +1296,8 @@
             },
             {
                 "nombre": "Niña Mujer",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/ninamujer.mp3",
-                "duracion": "03:20",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El General Is Back/Niña A Mujer.mp3",
+                "duracion": "03:19",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/ninamujer.md",
                 "videos": [
                     "https://youtu.be/GRYhMa79dgk"
@@ -1287,8 +1306,8 @@
             },
             {
                 "nombre": "Madres Lloran",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/madreslloran.mp3",
-                "duracion": "03:18",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El General Is Back/Madres Lloran.mp3",
+                "duracion": "03:17",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/madreslloran.md",
                 "videos": [
                     "https://www.youtube.com/watch?v=vx2MMogd_34"
@@ -1297,8 +1316,8 @@
             },
             {
                 "nombre": "Ritmo Pana",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/ritmopana.mp3",
-                "duracion": "04:18",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El General Is Back/Ritmo Pana.mp3",
+                "duracion": "04:17",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/ritmopana.md",
                 "videos": [
                     "https://www.youtube.com/watch?v=akg0Hq3jKAM"
@@ -1307,8 +1326,8 @@
             },
             {
                 "nombre": "Celebremos",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/celebremos.mp3",
-                "duracion": "04:37",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El General Is Back/Celebremos.mp3",
+                "duracion": "04:36",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/celebremos.md",
                 "videos": [
                     "https://www.youtube.com/watch?v=gMV7ozLz_5g"
@@ -1317,8 +1336,8 @@
             },
             {
                 "nombre": "Get Down",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/getdown.mp3",
-                "duracion": "03:53",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El General Is Back/Get Down.mp3",
+                "duracion": "03:52",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/getdown.md",
                 "videos": [
                     "https://youtu.be/s56-YFL-muo"
@@ -1327,8 +1346,8 @@
             },
             {
                 "nombre": "El Bomper",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/elbomper.mp3",
-                "duracion": "03:28",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/El General Is Back/El Bomper.mp3",
+                "duracion": "03:27",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/elbomper.md",
                 "videos": [
                     "https://www.youtube.com/watch?v=10FPeKcWlEs"
@@ -1452,9 +1471,9 @@
         ],
         "tracklist": [
             {
-                "nombre": "Creador De Tu Estilo",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/creadorestilo.mp3",
-                "duracion": "02:49",
+                "nombre": "Creador De Un Estilo",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/DeFiesta/01 Creador De Un Estilo.mp3",
+                "duracion": "02:25",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/creadorestilo.md",
                 "videos": [
                     "https://youtu.be/SOQ-6kkzeXY"
@@ -1463,8 +1482,8 @@
             },
             {
                 "nombre": "De Fiesta",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/defiesta.mp3",
-                "duracion": "05:23",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/DeFiesta/02 De Fiesta.mp3",
+                "duracion": "03:32",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/defiesta.md",
                 "videos": [
                     "https://youtu.be/hdCkN_7gHyw"
@@ -1473,8 +1492,8 @@
             },
             {
                 "nombre": "El Papelito",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/papelito.mp3",
-                "duracion": "04:11",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/DeFiesta/03 El Papelito.mp3",
+                "duracion": "03:21",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/papelito.md",
                 "videos": [
                     "https://youtu.be/YCW4tBQll6U"
@@ -1483,8 +1502,8 @@
             },
             {
                 "nombre": "Wi Wicho",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/wiwicho.mp3",
-                "duracion": "03:10",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/DeFiesta/04 Wi Wicho.mp3",
+                "duracion": "03:20",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/wiwicho.md",
                 "videos": [
                     "https://youtu.be/S_wwQFrNRjE"
@@ -1493,8 +1512,8 @@
             },
             {
                 "nombre": "Mariposita",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/mariposita.mp3",
-                "duracion": "03:52",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/DeFiesta/05 Mariposita.mp3",
+                "duracion": "03:44",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/mariposita.md",
                 "videos": [
                     "https://youtu.be/Unh2jO59tH0"
@@ -1503,8 +1522,8 @@
             },
             {
                 "nombre": "La Mecedora",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/lamecedora.mp3",
-                "duracion": "04:31",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/DeFiesta/06 La Mecedora.mp3",
+                "duracion": "04:20",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/lamecedora.md",
                 "videos": [
                     "https://youtu.be/o_nStgGOfKU"
@@ -1513,8 +1532,8 @@
             },
             {
                 "nombre": "El Mariachi Loco",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/mariachiloco.mp3",
-                "duracion": "03:51",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/DeFiesta/07 El Mariachi Loco.mp3",
+                "duracion": "03:40",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/mariachiloco.md",
                 "videos": [
                     "https://youtu.be/gGNHjfNVkoU"
@@ -1523,15 +1542,15 @@
             },
             {
                 "nombre": "El Tratamiento",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/eltratamiento.mp3",
-                "duracion": "03:39",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/DeFiesta/08 El Tratamiento.mp3",
+                "duracion": "03:28",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/eltratamiento.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/eltratamiento_datos.md"
             },
             {
                 "nombre": "Tócame",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/tocame.mp3",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/DeFiesta/09 Tocame.mp3",
                 "duracion": "03:15",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/tocame.md",
                 "videos": [
@@ -1541,7 +1560,7 @@
             },
             {
                 "nombre": "He He",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/hehe.mp3",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/DeFiesta/10 He- He.mp3",
                 "duracion": "02:55",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/hehe.md",
                 "videos": [],
@@ -1549,7 +1568,7 @@
             },
             {
                 "nombre": "Sueños De Un Nino",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/suenosnino.mp3",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/DeFiesta/11 Sueno De Un Nino.mp3",
                 "duracion": "04:27",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/suenosnino.md",
                 "videos": [],
@@ -1557,7 +1576,7 @@
             },
             {
                 "nombre": "Acusame",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/acusame.mp3",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/DeFiesta/12 Acusame.mp3",
                 "duracion": "03:10",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/acusame.md",
                 "videos": [
@@ -1649,17 +1668,17 @@
         "tracklist": [
             {
                 "nombre": "Intro",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/intro.mp3",
-                "duracion": "01:00",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/01 Intro.mp3",
+                "duracion": "00:44",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/intro.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/intro_datos.md"
             },
             {
                 "nombre": "Te Ves Buena",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/tevesbuena.mp3",
-                "duracion": "03:23",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuena.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/02 Te ves buena.mp3",
+                "duracion": "04:01",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tevesbuenaXV.md",
                 "videos": [
                     "https://youtu.be/DQ_2Jpsbvio"
                 ],
@@ -1667,9 +1686,9 @@
             },
             {
                 "nombre": "Buduff Kun Kun",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/buduffkunkun.mp3",
-                "duracion": "04:00",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/buduffkunkun.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/03 Buduf Kun Kun.mp3",
+                "duracion": "03:57",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/buduffkunkunXV.md",
                 "videos": [
                     "https://youtu.be/jHFkW_S0Ak4"
                 ],
@@ -1677,9 +1696,9 @@
             },
             {
                 "nombre": "Caramelo",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/caramelo.mp3",
-                "duracion": "03:48",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/caramelo.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/04 Caramelo.mp3",
+                "duracion": "03:28",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/carameloXV.md",
                 "videos": [
                     "https://youtu.be/T4a4pypiS1U"
                 ],
@@ -1687,9 +1706,9 @@
             },
             {
                 "nombre": "Muévelo",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/muevelo.mp3",
-                "duracion": "04:05",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/muevelo.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/05 Muevelo.mp3",
+                "duracion": "04:21",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/mueveloXV.md",
                 "videos": [
                     "https://youtu.be/2t1KRQPpgZE"
                 ],
@@ -1697,9 +1716,9 @@
             },
             {
                 "nombre": "Funkete",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/funkete.mp3",
-                "duracion": "04:17",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/funkete.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/06 Funkete.mp3",
+                "duracion": "03:54",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/funketeXV.md",
                 "videos": [
                     "https://youtu.be/pBT1NcF90L4"
                 ],
@@ -1707,9 +1726,9 @@
             },
             {
                 "nombre": "Mariachi Loco",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/mariachiloco.mp3",
-                "duracion": "03:51",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/mariachiloco.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/07 Mariachi Loco.mp3",
+                "duracion": "04:07",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/mariachilocoXV.md",
                 "videos": [
                     "https://youtu.be/gGNHjfNVkoU"
                 ],
@@ -1717,9 +1736,9 @@
             },
             {
                 "nombre": "Tu Pum Pum",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/tupumpum.mp3",
-                "duracion": "03:29",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/tupumpum.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/08 Tu Pum Pum.mp3",
+                "duracion": "03:18",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tupumpumXV.md",
                 "videos": [
                     "https://youtu.be/NNWRCWkRr84"
                 ],
@@ -1727,9 +1746,9 @@
             },
             {
                 "nombre": "Rica Y Apretaita",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/ricayapretadita.mp3",
-                "duracion": "03:22",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/ricayapretadita.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/09 Rica y Apretadita.mp3",
+                "duracion": "05:28",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/ricayapretaditaXV.md",
                 "videos": [
                     "https://youtu.be/yL0nWfDrGUI"
                 ],
@@ -1737,9 +1756,9 @@
             },
             {
                 "nombre": "Poema I",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/poemaI.mp3",
-                "duracion": "05:18",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/poemaI.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/10 Poema 1.mp3",
+                "duracion": "05:35",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/poemaIXV.md",
                 "videos": [
                     "https://youtu.be/hTrgIm6_OVU"
                 ],
@@ -1747,9 +1766,9 @@
             },
             {
                 "nombre": "Boriqua Anthem",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/boriquaanthem.mp3",
-                "duracion": "08:58",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/boriquaanthem.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/11 Boricua Anthem.mp3",
+                "duracion": "07:02",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/boriquaanthemXV.md",
                 "videos": [
                     "https://youtu.be/BM3qbkJV-u8"
                 ],
@@ -1757,9 +1776,9 @@
             },
             {
                 "nombre": "Pata Pata",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/patapata.mp3",
-                "duracion": "03:21",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/patapata.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/12 Pata Pata.mp3",
+                "duracion": "03:33",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/patapataXV.md",
                 "videos": [
                     "https://youtu.be/0N62ZxNuvR8"
                 ],
@@ -1767,9 +1786,9 @@
             },
             {
                 "nombre": "Juana",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/juana.mp3",
-                "duracion": "03:31",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/juana.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/13 Juana.mp3",
+                "duracion": "04:44",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/juanaXV.md",
                 "videos": [
                     "https://youtu.be/69NN3TCtarY"
                 ],
@@ -1777,93 +1796,50 @@
             },
             {
                 "nombre": "La Mecedora",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/lamecedora.mp3",
-                "duracion": "04:31",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/lamecedora.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/14 La Mecedora.mp3",
+                "duracion": "04:50",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/lamecedoraXV.md",
                 "videos": [
                     "https://youtu.be/o_nStgGOfKU"
                 ],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/lamecedora_datos.md"
             },
             {
-                "nombre": "Culebrita",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/culebrita.mp3",
-                "duracion": "04:31",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/culebrita.md",
-                "videos": [
-                    "https://youtu.be/t1W15bZAzGk"
-                ],
-                "datos": "https://elgenerallegacy.com/discografia/canciones/culebrita_datos.md"
-            },
-            {
-                "nombre": "Gran Pana",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/granpana.mp3",
-                "duracion": "04:28",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/granpana.md",
-                "videos": [
-                    "https://youtu.be/ghzCCDuxyEM"
-                ],
-                "datos": "https://elgenerallegacy.com/discografia/canciones/granpana_datos.md"
-            },
-            {
-                "nombre": "El Maestro",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/elmaestro.mp3",
-                "duracion": "03:36",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/elmaestro.md",
-                "videos": [
-                    "https://youtu.be/FRt8xccwcOE"
-                ],
-                "datos": "https://elgenerallegacy.com/discografia/canciones/elmaestro_datos.md"
-            },
-            {
-                "nombre": "Son Bow",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/sonbow.mp3",
-                "duracion": "03:32",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/sonbow.md",
-                "videos": [
-                    "https://youtu.be/2TOj8xT91Y8"
-                ],
-                "datos": "https://elgenerallegacy.com/discografia/canciones/sonbow_datos.md"
-            },
-            {
-                "nombre": "El Papelito",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/elpapelito.mp3",
-                "duracion": "04:11",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/elpapelito.md",
-                "videos": [
-                    "https://youtu.be/YCW4tBQll6U"
-                ],
-                "datos": "https://elgenerallegacy.com/discografia/canciones/elpapelito_datos.md"
+                "nombre": "Seguimos",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/15 Seguimos (Culebrita, Gran Pana, El Maestro, Son Bow, El Papelito).mp3",
+                "duracion": "05:25",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/seguimosXV.md",
+                "datos": "https://elgenerallegacy.com/discografia/canciones/seguimos_datos.md"
             },
             {
                 "nombre": "Sexy",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/sexy.mp3",
-                "duracion": "03:40",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/sexy.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/17 Sexy.mp3",
+                "duracion": "02:40",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/sexyXV.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/sexy_datos.md"
             },
             {
                 "nombre": "Calendario",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/calendario.mp3",
-                "duracion": "00:00",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/calendario.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/16 Calendario.mp3",
+                "duracion": "03:24",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/calendarioXV.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/calendario_datos.md"
             },
             {
                 "nombre": "Rumba Caliente",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/rumbacaliente.mp3",
-                "duracion": "00:00",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/rumbacaliente.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/18 Rumba Caliente.mp3",
+                "duracion": "03:31",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/rumbacalienteXV.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/rumbacaliente_datos.md"
             },
             {
                 "nombre": "El Calendario (Reggaeton)",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/calendario2.mp3",
-                "duracion": "00:00",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/calendario2.md",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/XVAñosdeExitos/19 Calendario remix.mp3",
+                "duracion": "03:20",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/calendario2XV.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/calendario2_datos.md"
             }
@@ -1913,32 +1889,32 @@
         "tracklist": [
             {
                 "nombre": "Ábranme Paso",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/abranmepaso.mp3",
-                "duracion": "03:10",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/LaFichaClave/01 Abranme Paso.mp3",
+                "duracion": "03:12",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/abranmepaso.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/abranmepaso_datos.md"
             },
             {
                 "nombre": "Mami Sexy",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/mamisexy.mp3",
-                "duracion": "03:48",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/LaFichaClave/02 Mami Sexy.mp3",
+                "duracion": "03:50",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/mamisexy.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/mamisexy_datos.md"
             },
             {
                 "nombre": "La Grúa",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/lagrua.mp3",
-                "duracion": "03:22",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/LaFichaClave/03 La Grua.mp3",
+                "duracion": "03:24",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/lagrua.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/lagrua_datos.md"
             },
             {
                 "nombre": "Ella Tiene Fuego",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/ellatienefuego.mp3",
-                "duracion": "03:52",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/LaFichaClave/04 Ella Tiene Fuego.mp3",
+                "duracion": "03:54",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/ellatienefuego.md",
                 "videos": [
                     "https://youtu.be/cSpdvn1oBFc"
@@ -1947,40 +1923,40 @@
             },
             {
                 "nombre": "La Pista Del Baile",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/lapistabaile.mp3",
-                "duracion": "03:43",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/LaFichaClave/05 La Pista De Baile.mp3",
+                "duracion": "03:45",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/lapistabaile.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/lapistabaile_datos.md"
             },
             {
                 "nombre": "Te Quiero Mucho",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/tequieromucho.mp3",
-                "duracion": "03:22",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/LaFichaClave/06 Te Quiero Mucho.mp3",
+                "duracion": "03:24",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/tequieromucho.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/tequieromucho_datos.md"
             },
             {
                 "nombre": "Toro Torito",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/torotorito.mp3",
-                "duracion": "02:16",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/LaFichaClave/07 Toro Torito.mp3",
+                "duracion": "02:18",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/torotorito.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/torotorito_datos.md"
             },
             {
                 "nombre": "María Cristina",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/mariacristina.mp3",
-                "duracion": "03:07",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/LaFichaClave/08 Maria Cristina.mp3",
+                "duracion": "03:09",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/mariacristina.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/mariacristina_datos.md"
             },
             {
                 "nombre": "Chombito Mix - Solo Para Fiestas",
-                "audio": "https://elgenerallegacy.com/discografia/mp3/chombitomix.mp3",
-                "duracion": "16:56",
+                "audio": "https://elgenerallegacy.com/discografia/mp3/LaFichaClave/09 Chombito Mix.mp3",
+                "duracion": "17:27",
                 "letra": "https://elgenerallegacy.com/discografia/canciones/chombitomix.md",
                 "videos": [],
                 "datos": "https://elgenerallegacy.com/discografia/canciones/chombitomix_datos.md"
@@ -2235,7 +2211,7 @@
                 "nombre": "Pu Tun Tun (Original Mix)",
                 "audio": "https://elgenerallegacy.com/discografia/mp3/putuntun.mp3",
                 "duracion": "03:32",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/putuntun.md",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tupumpum.md",
                 "videos": [
                     "https://youtu.be/K7MpXzZjCH8"
                 ],
@@ -2467,7 +2443,7 @@
                 "nombre": "Pu Tun Tun",
                 "audio": "https://elgenerallegacy.com/discografia/mp3/putuntun.mp3",
                 "duracion": "03:50",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/putuntun.md",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tupumpum.md",
                 "videos": [
                     "https://youtu.be/SB2M2N5Ynps?si=P0SP0vYZHk9v3m5k"
                 ],
@@ -2616,7 +2592,7 @@
                 "nombre": "Pu Tun Tun",
                 "audio": "https://elgenerallegacy.com/discografia/mp3/putuntun.mp3",
                 "duracion": "03:35",
-                "letra": "https://elgenerallegacy.com/discografia/canciones/putuntun.md",
+                "letra": "https://elgenerallegacy.com/discografia/canciones/tupumpum.md",
                 "videos": [
                     "https://youtu.be/SB2M2N5Ynps"
                 ],

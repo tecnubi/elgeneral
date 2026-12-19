@@ -28,6 +28,7 @@
   const ANIM_DURATION = 450; // ms — debe coincidir con --panel-speed en CSS
 
   function openLeft() {
+    if (!panelLeft || !btnLector) return;
     panelLeft.classList.add('is-open');
     panelLeft.setAttribute('aria-hidden', 'false');
     btnLector.classList.add('panel-open');
@@ -35,6 +36,7 @@
   }
 
   function closeLeftPanel(cb) {
+    if (!panelLeft || !btnLector) return;
     panelLeft.classList.remove('is-open');
     panelLeft.setAttribute('aria-hidden', 'true');
     btnLector.classList.remove('panel-open');
@@ -43,6 +45,7 @@
   }
 
   function openRight() {
+    if (!panelRight || !btnTema) return;
     panelRight.classList.add('is-open');
     panelRight.setAttribute('aria-hidden', 'false');
     btnTema.classList.add('panel-open');
@@ -50,6 +53,7 @@
   }
 
   function closeRightPanel(cb) {
+    if (!panelRight || !btnTema) return;
     panelRight.classList.remove('is-open');
     panelRight.setAttribute('aria-hidden', 'true');
     btnTema.classList.remove('panel-open');
@@ -76,7 +80,7 @@
   }
 
   /* ── Click botón izquierdo ───────────────────────── */
-  btnLector.addEventListener('click', () => {
+  btnLector?.addEventListener('click', () => {
     if (leftOpen) {
       closeLeftPanel();
       return;
@@ -90,7 +94,7 @@
   });
 
   /* ── Click botón derecho ─────────────────────────── */
-  btnTema.addEventListener('click', () => {
+  btnTema?.addEventListener('click', () => {
     if (rightOpen) {
       closeRightPanel();
       return;
@@ -104,8 +108,8 @@
   });
 
   /* ── Botones ✕ ───────────────────────────────────── */
-  closeLeft.addEventListener('click',  () => closeLeftPanel());
-  closeRight.addEventListener('click', () => closeRightPanel());
+  closeLeft?.addEventListener('click',  () => closeLeftPanel());
+  closeRight?.addEventListener('click', () => closeRightPanel());
   if (closeNotif) closeNotif.addEventListener('click', () => closeNotifPanel());
 
   /* ── Click botón notificación ────────────────────── */

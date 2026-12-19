@@ -1,3 +1,4 @@
+import './page-transition.js';
 import { createClient } from '@supabase/supabase-js';
 import { renderMarkdownWithMedia, stripMarkdown, getStoragePublicUrl } from './utils/markdownRenderer.js';
 import { renderCommentsSectionHtml, initCommentsWidget } from './utils/commentsWidget.js';

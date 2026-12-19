@@ -4,6 +4,7 @@
  * botón de Like con contador (Supabase + respaldo local) y comentarios en vivo.
  */
 
+import './page-transition.js';
 import { createClient } from '@supabase/supabase-js';
 import {
   slugify,

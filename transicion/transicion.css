@@ -1,0 +1,164 @@
+* {
+    box-sizing: border-box;
+}
+
+:root {
+    --x: 0;
+    --y: 0;
+}
+
+::-webkit-scrollbar {
+    display: none;
+}
+
+html {
+    scrollbar-gutter: stable;
+    scroll-behavior: smooth;
+}
+
+body {
+    margin: 0;
+    block-size: 100vh;
+}
+
+.altura_avion {
+    display: block;
+    width: auto;
+    height: 200vh;
+}
+
+
+.back {
+    position: fixed;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    overflow: hidden;
+
+    /* 	 */
+    background-color: #1abcfe;
+}
+
+.back::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, transparent 45%, rgba(0, 0, 0, 0.75) 100%);
+    box-shadow: inset 0 0 120px rgba(0, 0, 0, 0.85);
+}
+
+.back picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.back img {
+    --parallax-end: calc(-70% + 70vw);
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: max(130vw, 250vh);
+    height: 100%;
+    object-fit: cover;
+    will-change: transform;
+
+    /* 	 */
+    animation: scroll-page 4s linear forwards;
+}
+
+.airplane {
+    position: fixed;
+    z-index: 2;
+    left: 1rem;
+    top: 50%;
+    translate: 0 -50%;
+    display: flex;
+    gap: 1rem;
+
+    & #airship {
+        display: none;
+
+        .screw {
+            transform-origin: 50% 46%;
+            animation: screw 100ms infinite;
+        }
+    }
+}
+
+
+.airplane {
+    top: 5rem;
+    right: 1rem;
+    left: auto;
+    flex-direction: column;
+    animation: airship 4s linear forwards;
+
+    & #airplane {
+        display: none;
+    }
+
+    & #airship {
+        display: block;
+    }
+}
+
+
+@keyframes scroll-page {
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(var(--parallax-end));
+    }
+}
+
+@media (orientation: portrait) {
+    .back img {
+        width: auto;
+        height: 100%;
+        max-width: none;
+        --parallax-end: -40%;
+    }
+
+}
+
+@keyframes airship {
+    0% {
+        scale: 0.25;
+    }
+
+    20% {
+        translate: -40vw 20vh;
+    }
+
+    40% {
+        translate: -30vw 60vh;
+    }
+
+    60% {
+        translate: -50vw 40vh;
+    }
+
+    95% {
+        translate: -50vw 70vh;
+        scale: 3.5;
+    }
+
+    100% {
+        translate: -50vw 80vh;
+        scale: 4;
+        opacity: .9;
+    }
+}
+
+
+@keyframes screw {
+    to {
+        rotate: 180deg;
+    }
+}

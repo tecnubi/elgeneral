@@ -15,15 +15,19 @@ const supabase      = createClient(SUPABASE_URL, SUPABASE_ANON);
 
 const FEATURE_PAGE_SIZE = 8;
 const VAULT_LIMIT       = 120;
-const ROTATE_INTERVAL   = 10_000; // 10 segundos
+const ROTATE_INTERVAL   = 12_000; // 12 segundos para lectura cómoda
 
 /* ─────────────────────────────────────────────
    ESTADO LOCAL
 ───────────────────────────────────────────── */
-let currentPage    = 0;
-let totalAprobadas = 0;
-let rotateTimer    = null;
-let allVaultCards  = [];
+let currentPage     = 0;
+let totalAprobadas  = 0;
+let rotateTimer     = null;
+let allVaultCards   = [];
+let isHoveringCards = false;
+let isModalOpen     = false;
+let isSectionInView = false;
+let isTransitioning = false;
 
 /* ─────────────────────────────────────────────
    DOM REFS (lazy — sólo si existe la sección)
@@ -36,13 +40,61 @@ function init() {
   loadFeatureGrid(0);
   setupPagination();
   setupModal();
+  setupRotationPause();
   observeMuralReveal();
+  startRotationTimer();
+}
 
-  // Rotación automática cada 10s
+function startRotationTimer() {
+  if (rotateTimer) clearInterval(rotateTimer);
   rotateTimer = setInterval(() => {
-    const nextPage = Math.floor(Math.random() * Math.max(1, Math.ceil(totalAprobadas / FEATURE_PAGE_SIZE)));
+    if (isHoveringCards || isModalOpen || !isSectionInView || isTransitioning) return;
+    const totalPages = Math.max(1, Math.ceil(totalAprobadas / FEATURE_PAGE_SIZE));
+    if (totalPages <= 1) return;
+    const nextPage = (currentPage + 1) % totalPages;
     loadFeatureGrid(nextPage, true);
   }, ROTATE_INTERVAL);
+}
+
+function updateRotationStatusUI() {
+  const statusEl = document.getElementById('anec-rotation-status');
+  if (!statusEl) return;
+  if (isHoveringCards || isModalOpen) {
+    statusEl.textContent = '⏸ Rotación pausada mientras lees';
+    statusEl.classList.add('is-paused');
+  } else {
+    statusEl.textContent = 'Pasa el cursor sobre una historia para pausar';
+    statusEl.classList.remove('is-paused');
+  }
+}
+
+function setupRotationPause() {
+  const featureGrid = document.getElementById('feature-grid');
+  if (!featureGrid) return;
+
+  featureGrid.addEventListener('mouseenter', () => {
+    isHoveringCards = true;
+    updateRotationStatusUI();
+  });
+  featureGrid.addEventListener('mouseleave', () => {
+    isHoveringCards = false;
+    updateRotationStatusUI();
+  });
+  featureGrid.addEventListener('focusin', () => {
+    isHoveringCards = true;
+    updateRotationStatusUI();
+  });
+  featureGrid.addEventListener('focusout', () => {
+    isHoveringCards = false;
+    updateRotationStatusUI();
+  });
+}
+
+function updateLiveCountUI() {
+  const countEl = document.getElementById('anec-total-count');
+  if (countEl && totalAprobadas > 0) {
+    countEl.textContent = String(totalAprobadas);
+  }
 }
 
 function observeMuralReveal() {
@@ -53,6 +105,7 @@ function observeMuralReveal() {
   const obs = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
+        isSectionInView = entry.isIntersecting;
         if (entry.isIntersecting) {
           section.classList.add('is-mural-visible');
         }
@@ -110,7 +163,10 @@ async function loadVaultBackground() {
     if (error || !data) return;
 
     allVaultCards = data;
-    totalAprobadas = data.length;
+    if (totalAprobadas < data.length) {
+      totalAprobadas = data.length;
+      updateLiveCountUI();
+    }
 
     vaultGrid.innerHTML = data.map(h => renderVaultMiniCard(h)).join('');
   } catch (e) {
@@ -141,8 +197,9 @@ function renderVaultMiniCard(h) {
 ═══════════════════════════════════════════════════ */
 async function loadFeatureGrid(page = 0, animated = false) {
   const featureGrid = document.getElementById('feature-grid');
-  if (!featureGrid) return;
+  if (!featureGrid || isTransitioning) return;
 
+  isTransitioning = true;
   currentPage = page;
 
   try {
@@ -156,22 +213,24 @@ async function loadFeatureGrid(page = 0, animated = false) {
 
     if (error || !data) return;
 
-    if (count !== null) totalAprobadas = count;
+    if (count !== null) {
+      totalAprobadas = count;
+      updateLiveCountUI();
+    }
 
     if (animated) {
-      // ── FASE 1: animar salida de las cards actuales hacia el fondo ──
+      // ── FASE 1: salida suave hacia el fondo en ola ──
       const existingCards = Array.from(featureGrid.querySelectorAll('.anec-card'));
 
       if (existingCards.length > 0) {
         existingCards.forEach(card => card.classList.add('is-exiting'));
 
-        // La animación de salida dura ~0.55s + stagger máximo ~0.12s = ~0.67s
-        // Esperamos ese tiempo antes de reemplazar el contenido
-        await sleep(680);
+        // Duración de salida (820ms) + stagger máximo (190ms)
+        await sleep(1000);
       }
     }
 
-    // ── FASE 2: montar nuevas cards (todavía invisibles) ──
+    // ── FASE 2: montar nuevas cards ──
     featureGrid.innerHTML = data.length > 0
       ? data.map((h, i) => renderFeatureCard(h, i)).join('')
       : `<div class="anec-empty"><p>Sé el primero en compartir tu historia.</p><a href="./anecdota.html" class="anec-cta-link">COMPARTIR AHORA</a></div>`;
@@ -183,24 +242,24 @@ async function loadFeatureGrid(page = 0, animated = false) {
       if (vCard) vCard.classList.add('is-active');
     });
 
-    if (animated) {
-      // ── FASE 3: disparar animación de entrada en cada card ──
-      const newCards = Array.from(featureGrid.querySelectorAll('.anec-card'));
-      // Forzar un reflow para que los keyframes arranquen desde el principio
-      featureGrid.offsetHeight; // eslint-disable-line no-unused-expressions
-      newCards.forEach(card => card.classList.add('is-entering'));
-
-      // Limpiar clases al terminar la animación más larga
-      const maxEntryDelay = 230 + 700; // último stagger + duración keyframe
-      await sleep(maxEntryDelay);
-      newCards.forEach(card => card.classList.remove('is-entering'));
-    }
-
     updatePaginationUI();
     attachCardListeners();
 
+    if (animated) {
+      // ── FASE 3: entrada cinematográfica desde el fondo ──
+      const newCards = Array.from(featureGrid.querySelectorAll('.anec-card'));
+      featureGrid.offsetHeight; // eslint-disable-line no-unused-expressions
+      newCards.forEach(card => card.classList.add('is-entering'));
+
+      // Limpiar clases al terminar la animación más larga (1050ms + 320ms stagger)
+      await sleep(1380);
+      newCards.forEach(card => card.classList.remove('is-entering'));
+    }
+
   } catch (e) {
     console.warn('[Anécdotas] Error cargando feature grid:', e);
+  } finally {
+    isTransitioning = false;
   }
 }
 
@@ -225,8 +284,8 @@ function renderFeatureCard(h, index) {
         <p class="anec-card__meta">${date}${country ? ' · ' + escHtml(country) : ''}</p>
       </div>
       ${imgHtml}
-      <p class="anec-card__text">${escHtml(truncate(h.mensaje, 120))}</p>
-      <button class="anec-card__btn" data-id="${escHtml(h.id)}" aria-label="Ver historia de ${escHtml(h.nombre)}">VER</button>
+      <p class="anec-card__text">${escHtml(truncate(h.mensaje, 130))}</p>
+      <button class="anec-card__btn" data-id="${escHtml(h.id)}" aria-label="Leer historia de ${escHtml(h.nombre)}">LEER HISTORIA →</button>
     </article>
   `;
 }
@@ -239,12 +298,18 @@ function setupPagination() {
   const nextBtn  = document.getElementById('anec-next');
 
   if (prevBtn) prevBtn.addEventListener('click', () => {
-    if (currentPage > 0) loadFeatureGrid(currentPage - 1, true);
+    if (currentPage > 0) {
+      startRotationTimer();
+      loadFeatureGrid(currentPage - 1, true);
+    }
   });
 
   if (nextBtn) nextBtn.addEventListener('click', () => {
     const maxPage = Math.ceil(totalAprobadas / FEATURE_PAGE_SIZE) - 1;
-    if (currentPage < maxPage) loadFeatureGrid(currentPage + 1, true);
+    if (currentPage < maxPage) {
+      startRotationTimer();
+      loadFeatureGrid(currentPage + 1, true);
+    }
   });
 }
 
@@ -316,6 +381,8 @@ async function openModal(id) {
     <p class="anec-modal__texto">${escHtml(historia.mensaje)}</p>
   `;
 
+  isModalOpen = true;
+  updateRotationStatusUI();
   overlay.setAttribute('aria-hidden', 'false');
   overlay.classList.add('anec-modal--open');
   document.body.style.overflow = 'hidden';
@@ -324,6 +391,8 @@ async function openModal(id) {
 function closeModal() {
   const overlay = document.getElementById('anec-modal-overlay');
   if (!overlay) return;
+  isModalOpen = false;
+  updateRotationStatusUI();
   overlay.setAttribute('aria-hidden', 'true');
   overlay.classList.remove('anec-modal--open');
   document.body.style.overflow = '';

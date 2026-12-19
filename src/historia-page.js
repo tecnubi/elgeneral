@@ -9,6 +9,7 @@ import './sobre.js';
 import './historia.js';
 import './side-panels.js';
 import './avatar.js';
+import './page-transition.js';
 import { createClient } from '@supabase/supabase-js';
 import { getStoragePublicUrl, stripMarkdown } from './utils/markdownRenderer.js';
 import { extractYoutubeId, getYoutubeThumbnail, escapeHtml } from './utils/discografiaData.js';

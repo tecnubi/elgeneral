@@ -4,6 +4,7 @@
  * popup de letra (.md), audio preview y scroll infinito (8 por página).
  */
 
+import './page-transition.js';
 import {
   loadDiscografiaData,
   buildImgTag,

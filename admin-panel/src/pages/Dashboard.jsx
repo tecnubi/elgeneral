@@ -754,7 +754,7 @@ export default function Dashboard({ session }) {
                   Comentarios — {COMMENT_TABS.find((t) => t.id === commentTab)?.label}
                 </h1>
                 <p className="admin-header__subtitle">
-                  {comments.length} {comments.length === 1 ? 'comentario' : 'comentarios'} en Blog, Curiosidades, Archivo Histórico, Discos y Canciones
+                  {comments.length} {comments.length === 1 ? 'comentario' : 'comentarios'} en Blog, Curiosidades, Archivo Histórico, Discos, Canciones, Galería y General
                 </p>
               </div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
@@ -777,6 +777,8 @@ export default function Dashboard({ session }) {
                   <option value="archivo">🏛️ Archivo Histórico</option>
                   <option value="disco">💿 Discos</option>
                   <option value="cancion">🎵 Canciones</option>
+                  <option value="galeria">🖼️ Galería</option>
+                  <option value="general">💬 General (Inicio)</option>
                 </select>
 
                 <button

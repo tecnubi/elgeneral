@@ -538,10 +538,26 @@
 
     <!-- HEADER -->
     <div class="anecdotas-header">
+      <div class="anecdotas-live-pill bebas" id="anecdotas-live-pill">
+        <span class="anecdotas-live-dot" aria-hidden="true"></span>
+        <span>MURAL EN VIVO · <strong id="anec-total-count">+100</strong> RECUERDOS DE SEGUIDORES</span>
+      </div>
       <p class="anecdotas-subtitulo bebas">TU HISTORIA CON EL GENERAL</p>
       <h2 class="anecdotas-titulo lusitana">Mural de Seguidores</h2>
+
       <a href="./anecdota.html" class="anecdotas-cta-btn" id="btn-compartir-historia">
-        COMPARTE TU HISTORIA
+        <span class="anecdotas-cta-sheen" aria-hidden="true"></span>
+        <svg class="anecdotas-cta-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"></path>
+          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+        </svg>
+        <span>COMPARTE TU HISTORIA</span>
+        <svg class="anecdotas-cta-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
+          stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="5" y1="12" x2="19" y2="12"></line>
+          <polyline points="12 5 19 12 12 19"></polyline>
+        </svg>
       </a>
     </div>
 
@@ -558,8 +574,30 @@
       <!-- Paginación -->
       <div class="anecdotas-pagination" id="anecdotas-pagination">
         <button class="anec-page-btn" id="anec-prev" aria-label="Ver historias anteriores">&#8592; Anteriores</button>
-        <span class="anec-page-info" id="anec-page-info"></span>
+        <div class="anec-page-center">
+          <span class="anec-page-info" id="anec-page-info"></span>
+          <span class="anec-rotation-status" id="anec-rotation-status" aria-live="polite">Pasa el cursor sobre una
+            historia para pausar</span>
+        </div>
         <button class="anec-page-btn" id="anec-next" aria-label="Ver más historias">Siguientes &#8594;</button>
+      </div>
+
+      <!-- Invitación inferior tras leer historias -->
+      <div class="anecdotas-bottom-cta">
+        <div class="anecdotas-bottom-cta__copy">
+          <p class="anecdotas-bottom-cta__title bebas">¿TAMBIÉN TIENES UN RECUERDO CON EL GENERAL?</p>
+          <p class="anecdotas-bottom-cta__desc roboto-regular">
+            Sube tu anécdota o foto y forma parte del mural oficial del legado.
+          </p>
+        </div>
+        <a href="./anecdota.html" class="anecdotas-bottom-cta__btn bebas">
+          <span>PUBLICAR MI ANÉCDOTA</span>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
       </div>
     </div>
 
@@ -583,12 +621,56 @@
       <!-- Escenario de Polaroids animadas desde el fondo hacia izquierda/derecha -->
       <div class="galeria-home-stage" id="galeria-home-stage" aria-hidden="true"></div>
 
-      <!-- Tarjeta central con CTA hacia galeria.html -->
+      <!-- Tarjeta central interactiva con CTA hacia galeria.html -->
       <div class="galeria-home-card" id="galeria-home-card">
-        <p class="galeria-home-subtitulo bebas">UN LEGADO VISUAL</p>
+        <!-- Esquinas tipo visor fotográfico -->
+        <span class="galeria-viewfinder galeria-viewfinder--tl" aria-hidden="true"></span>
+        <span class="galeria-viewfinder galeria-viewfinder--tr" aria-hidden="true"></span>
+        <span class="galeria-viewfinder galeria-viewfinder--bl" aria-hidden="true"></span>
+        <span class="galeria-viewfinder galeria-viewfinder--br" aria-hidden="true"></span>
+
+        <!-- Resplandor dinámico que sigue al cursor -->
+        <div class="galeria-card-spotlight" aria-hidden="true"></div>
+
+        <!-- Barra superior: etiqueta + contador sincronizado con el scroll -->
+        <div class="galeria-card-topbar">
+          <span class="galeria-home-badge bebas">
+            <span class="galeria-badge-dot" aria-hidden="true"></span>
+            UN LEGADO VISUAL
+          </span>
+          <span class="galeria-frame-counter bebas" id="galeria-frame-counter" aria-label="Fotografía actual">
+            <span id="galeria-frame-current">01</span>
+            <span class="galeria-frame-sep">/</span>
+            <span id="galeria-frame-total">20</span>
+          </span>
+        </div>
+
         <h2 class="galeria-home-titulo lusitana gold-gradient-text">Galería</h2>
-        <p class="galeria-home-desc roboto-regular">Para ver más fotografías de El General, visita aquí</p>
-        <a href="./galeria.html" class="galeria-home-cta">Ir a Galería</a>
+        <p class="galeria-home-desc roboto-regular">
+          Revive conciertos, momentos inéditos y el archivo fotográfico oficial de El General.
+        </p>
+
+        <!-- Tira interactiva de miniaturas (poblada por galeria-home.js) -->
+        <div class="galeria-preview-strip" id="galeria-preview-strip" aria-label="Vista previa de fotografías"></div>
+
+        <!-- Botón CTA principal con brillo y micro-interacción -->
+        <div class="galeria-cta-wrap">
+          <a href="./galeria.html" class="galeria-home-cta" id="galeria-home-cta">
+            <span class="galeria-home-cta__sheen" aria-hidden="true"></span>
+            <span class="galeria-home-cta__label">Explorar Galería</span>
+            <svg class="galeria-home-cta__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none"
+              stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+              aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Barra de progreso sincronizada con el scroll del túnel de Polaroids -->
+        <div class="galeria-scroll-progress" aria-hidden="true">
+          <span class="galeria-scroll-progress__bar" id="galeria-scroll-progress-bar"></span>
+        </div>
       </div>
     </section>
   </div>
@@ -635,6 +717,16 @@
       </div>
 
     </div>
+
+    <!-- Indicador interactivo para continuar hacia Historia -->
+    <a href="#historia-home" class="t2-scroll-cue bebas" aria-label="Continuar a la sección Historia">
+      <span>SIGUE LA HISTORIA</span>
+      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
+        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <polyline points="19 12 12 19 5 12"></polyline>
+      </svg>
+    </a>
   </section>
 
   <!-- ═══════════════════════════════════════════
@@ -646,9 +738,15 @@
          HISTORIA
     ═══════════════════════════════════════════ -->
   <section class="historia-home-section" id="historia-home" aria-label="Historia de El General">
+    <!-- Spotlight interactivo que sigue al cursor -->
+    <div class="historia-cursor-glow" aria-hidden="true"></div>
+
     <!-- Fondo disco reutilizado de transicion-1 (sin SVG ni GIF) -->
     <div class="t1-fondo1" aria-hidden="true">
-      <img src="./disco.png" alt="" class="t1-disco-img" />
+      <picture>
+        <source srcset="./disco.webp" type="image/webp" />
+        <img src="./disco.png" alt="" class="t1-disco-img" />
+      </picture>
     </div>
     <div class="t1-fondo2" aria-hidden="true"></div>
 
@@ -664,38 +762,100 @@
         <p class="redes-line line-2 bebas">detalle</p>
         <p class="redes-line line-3 bebas">de el</p>
         <p class="redes-line line-4 arkipelago accent">General</p>
+
+        <div class="historia-era-stats" aria-label="Logros destacados">
+          <div class="historia-stat-pill">
+            <span class="historia-stat-pill__num bebas">32</span>
+            <span class="historia-stat-pill__lbl roboto-regular">Discos de Oro</span>
+          </div>
+          <div class="historia-stat-pill">
+            <span class="historia-stat-pill__num bebas">17</span>
+            <span class="historia-stat-pill__lbl roboto-regular">Discos de Platino</span>
+          </div>
+        </div>
       </div>
 
-      <!-- Secuencia central de imágenes cada 2 segundos sobre el disco -->
-      <div class="historia-home-stage" aria-live="off">
+      <!-- Secuencia central interactiva de imágenes sobre el disco -->
+      <div class="historia-home-stage" id="historia-home-stage" role="button" tabindex="0"
+        aria-label="Cambiar etapa de la historia de El General">
+        <div class="historia-stage-ring" aria-hidden="true"></div>
         <div class="historia-stage-glow" aria-hidden="true"></div>
-        <picture class="historia-seq-frame is-active">
+        <span class="historia-stage-badge bebas" id="historia-stage-badge" aria-hidden="true">1985</span>
+
+        <picture class="historia-seq-frame is-active" data-era="0">
           <source srcset="./reestructuracion/03-historia/historia1.webp" type="image/webp" />
-          <img src="./reestructuracion/03-historia/historia1.png" alt="El General — Etapa 1" class="historia-seq-img" />
+          <img src="./reestructuracion/03-historia/historia1.png" alt="El General — 1985 Los Inicios"
+            class="historia-seq-img" />
         </picture>
-        <picture class="historia-seq-frame">
+        <picture class="historia-seq-frame" data-era="1">
           <source srcset="./reestructuracion/03-historia/historia2.webp" type="image/webp" />
-          <img src="./reestructuracion/03-historia/historia2.png" alt="El General — Etapa 2" class="historia-seq-img"
-            loading="lazy" />
+          <img src="./reestructuracion/03-historia/historia2.png" alt="El General — 1990 El Despegue"
+            class="historia-seq-img" loading="lazy" />
         </picture>
-        <picture class="historia-seq-frame">
+        <picture class="historia-seq-frame" data-era="2">
           <source srcset="./reestructuracion/03-historia/historia3.webp" type="image/webp" />
-          <img src="./reestructuracion/03-historia/historia3.png" alt="El General — Etapa 3" class="historia-seq-img"
-            loading="lazy" />
+          <img src="./reestructuracion/03-historia/historia3.png" alt="El General — 1991 Fenómeno Mundial"
+            class="historia-seq-img" loading="lazy" />
         </picture>
-        <picture class="historia-seq-frame">
+        <picture class="historia-seq-frame" data-era="3">
           <source srcset="./reestructuracion/03-historia/historia4.webp" type="image/webp" />
-          <img src="./reestructuracion/03-historia/historia4.png" alt="El General — Etapa 4" class="historia-seq-img"
-            loading="lazy" />
+          <img src="./reestructuracion/03-historia/historia4.png" alt="El General — 2004 El Retiro"
+            class="historia-seq-img" loading="lazy" />
         </picture>
-        <picture class="historia-seq-frame">
+        <picture class="historia-seq-frame" data-era="4">
           <source srcset="./reestructuracion/03-historia/historia5.webp" type="image/webp" />
-          <img src="./reestructuracion/03-historia/historia5.png" alt="El General — Etapa 5" class="historia-seq-img"
-            loading="lazy" />
+          <img src="./reestructuracion/03-historia/historia5.png" alt="El General — 2026 Legado Eterno"
+            class="historia-seq-img" loading="lazy" />
         </picture>
+
+        <span class="historia-stage-hint roboto-regular" aria-hidden="true">Clic para explorar etapa</span>
       </div>
 
-      <div aria-hidden="true"></div>
+      <!-- Panel derecho interactivo: Línea de tiempo viva -->
+      <div class="historia-era-panel" id="historia-era-panel">
+        <div class="historia-era-card" aria-live="polite">
+          <div class="historia-era-card__top">
+            <span class="historia-era-card__year lusitana gold-gradient-text" id="historia-era-year">01</span>
+            <span class="historia-era-card__step bebas" id="historia-era-step">01 / 05</span>
+          </div>
+          <h3 class="historia-era-card__title bebas" id="historia-era-title">LOS INICIOS</h3>
+          <p class="historia-era-card__desc roboto-regular" id="historia-era-desc">
+            De Río Abajo, Panamá, a New York en la Academia de Arte y Música Erasmus Hall.
+          </p>
+          <div class="historia-era-card__controls">
+            <button type="button" class="historia-era-arrow" id="historia-era-prev"
+              aria-label="Etapa anterior">&larr;</button>
+            <div class="historia-era-progress" aria-hidden="true">
+              <span class="historia-era-progress__bar" id="historia-era-progress-bar"></span>
+            </div>
+            <button type="button" class="historia-era-arrow" id="historia-era-next"
+              aria-label="Siguiente etapa">&rarr;</button>
+          </div>
+        </div>
+
+        <div class="historia-era-tabs" role="tablist" aria-label="Seleccionar etapa histórica">
+          <button type="button" class="historia-era-tab is-active" role="tab" aria-selected="true" data-era-index="0">
+            <span class="historia-era-tab__dot"></span>
+            <span class="historia-era-tab__year bebas">01</span>
+          </button>
+          <button type="button" class="historia-era-tab" role="tab" aria-selected="false" data-era-index="1">
+            <span class="historia-era-tab__dot"></span>
+            <span class="historia-era-tab__year bebas">02</span>
+          </button>
+          <button type="button" class="historia-era-tab" role="tab" aria-selected="false" data-era-index="2">
+            <span class="historia-era-tab__dot"></span>
+            <span class="historia-era-tab__year bebas">03</span>
+          </button>
+          <button type="button" class="historia-era-tab" role="tab" aria-selected="false" data-era-index="3">
+            <span class="historia-era-tab__dot"></span>
+            <span class="historia-era-tab__year bebas">04</span>
+          </button>
+          <button type="button" class="historia-era-tab" role="tab" aria-selected="false" data-era-index="4">
+            <span class="historia-era-tab__dot"></span>
+            <span class="historia-era-tab__year bebas">05</span>
+          </button>
+        </div>
+      </div>
     </div>
 
     <!-- 4 Cards abajo al centro -->
@@ -705,7 +865,8 @@
           aria-hidden="true" />
         <div class="historia-nav-card__body">
           <span class="historia-nav-card__title">Sobre el General</span>
-          <span class="historia-nav-card__more">Ver Más</span>
+          <span class="historia-nav-card__more">Ver Más <span class="historia-nav-card__arrow"
+              aria-hidden="true">&rarr;</span></span>
         </div>
       </a>
 
@@ -714,7 +875,8 @@
           aria-hidden="true" />
         <div class="historia-nav-card__body">
           <span class="historia-nav-card__title">Línea de Tiempo</span>
-          <span class="historia-nav-card__more">Ver Más</span>
+          <span class="historia-nav-card__more">Ver Más <span class="historia-nav-card__arrow"
+              aria-hidden="true">&rarr;</span></span>
         </div>
       </a>
 
@@ -723,7 +885,8 @@
           aria-hidden="true" />
         <div class="historia-nav-card__body">
           <span class="historia-nav-card__title">Curiosidades</span>
-          <span class="historia-nav-card__more">Ver Más</span>
+          <span class="historia-nav-card__more">Ver Más <span class="historia-nav-card__arrow"
+              aria-hidden="true">&rarr;</span></span>
         </div>
       </a>
 
@@ -732,7 +895,8 @@
           aria-hidden="true" />
         <div class="historia-nav-card__body">
           <span class="historia-nav-card__title">Biografía</span>
-          <span class="historia-nav-card__more">Ver Más</span>
+          <span class="historia-nav-card__more">Ver Más <span class="historia-nav-card__arrow"
+              aria-hidden="true">&rarr;</span></span>
         </div>
       </a>
     </div>
@@ -760,33 +924,89 @@
 
     <!-- Header centrado -->
     <div class="musica-home-header">
-      <h2 class="musica-home-titulo lusitana gold-gradient-text">MÚSICA</h2>
+      <h2 class="musica-home-titulo lusitana gold-gradient-text">Música</h2>
       <p class="musica-home-subtitulo lusitana">Descubre el Legado de El General</p>
     </div>
 
-    <!-- Contenido: espacio izquierdo para el fondo + 2 cards a la derecha -->
+    <!-- Contenido: ambient musical a la izquierda + 2 cards interactivas a la derecha -->
     <div class="musica-home-body">
-      <div class="musica-home-spacer" aria-hidden="true"></div>
+      <div class="musica-home-spacer">
+        <div class="musica-ambient-tag" aria-hidden="true">
+          <div class="musica-eq-bars">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <div class="musica-ambient-copy">
+            <span class="musica-ambient-kicker bebas">SONIDO ORIGINAL</span>
+            <span class="musica-ambient-meta roboto-regular">Reggae en Español · 1988 — 2004</span>
+          </div>
+        </div>
+      </div>
 
       <div class="musica-home-cards">
-        <a href="./archivo.html" class="musica-home-card">
+        <a href="./archivo.html" class="musica-home-card musica-home-card--archivo">
+          <div class="musica-card-spotlight" aria-hidden="true"></div>
+
+          <div class="musica-card-top">
+            <span class="musica-card-badge bebas">ARCHIVO HISTÓRICO</span>
+            <span class="musica-card-eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+          </div>
+
           <span class="musica-home-card__title bebas">REPOSITORIO Y ARCHIVOS</span>
+
           <div class="musica-home-card__icon-wrap">
+            <span class="musica-icon-ring musica-icon-ring--1" aria-hidden="true"></span>
+            <span class="musica-icon-ring musica-icon-ring--2" aria-hidden="true"></span>
             <img src="./reestructuracion/04-musica/repositorio.svg" alt="" class="musica-home-card__icon"
               aria-hidden="true" />
           </div>
-          <span class="musica-home-card__desc roboto-regular">Repositorio y archivos</span>
-          <span class="musica-home-card__cta bebas">VER ARCHIVOS &rarr;</span>
+
+          <span class="musica-home-card__desc roboto-regular">
+            Museo histórico y piezas que nos recuerdan aquella época.
+          </span>
+
+          <span class="musica-home-card__cta bebas">
+            <span>VER ARCHIVOS</span>
+            <svg class="musica-cta-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
         </a>
 
-        <a href="./discografia.html" class="musica-home-card">
+        <a href="./discografia.html" class="musica-home-card musica-home-card--discografia">
+          <div class="musica-card-spotlight" aria-hidden="true"></div>
+
+          <div class="musica-card-top">
+            <span class="musica-card-badge bebas">ÁLBUMES OFICIALES</span>
+            <span class="musica-card-eq" aria-hidden="true">
+              <span></span><span></span><span></span><span></span>
+            </span>
+          </div>
+
           <span class="musica-home-card__title bebas">DISCOGRAFÍA</span>
+
           <div class="musica-home-card__icon-wrap">
+            <span class="musica-icon-ring musica-icon-ring--1" aria-hidden="true"></span>
+            <span class="musica-icon-ring musica-icon-ring--2" aria-hidden="true"></span>
             <img src="./reestructuracion/04-musica/discografia.svg" alt="" class="musica-home-card__icon"
               aria-hidden="true" />
           </div>
-          <span class="musica-home-card__desc roboto-regular">Discografía completa</span>
-          <span class="musica-home-card__cta bebas">VER DISCOS &rarr;</span>
+
+          <span class="musica-home-card__desc roboto-regular">
+            Álbumes completos, clásicos de los 90 y los éxitos que marcaron una era.
+          </span>
+
+          <span class="musica-home-card__cta bebas">
+            <span>VER DISCOS</span>
+            <svg class="musica-cta-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </span>
         </a>
       </div>
     </div>
@@ -833,6 +1053,75 @@
   <!-- ═══════════════════════════════════════════
          ESPACIADOR — BLOG → COMENTARIOS
     ═══════════════════════════════════════════ -->
+  <div class="section-spacer" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════════════════════════
+         COMENTARIOS DE SEGUIDORES (GENERAL)
+    ═══════════════════════════════════════════ -->
+  <section class="home-comments-section" id="home-comments-section" aria-label="Comentarios de Seguidores">
+    <div class="home-comments-container">
+      <div class="home-comments-header">
+        <div class="home-comments-pill bebas">
+          <span class="home-comments-pill__dot" aria-hidden="true"></span>
+          <span>COMUNIDAD OFICIAL</span>
+        </div>
+        <p class="blog-home-subtitulo bebas">CADA OPINIÓN ES UN LEGADO</p>
+        <h2 class="blog-home-titulo lusitana gold-gradient-text">Comentarios de Seguidores</h2>
+        <a href="#home-comment-form" class="home-comments-jump-btn bebas">
+          <span>DEJAR MI COMENTARIO</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="5" x2="12" y2="19"></line>
+            <polyline points="19 12 12 19 5 12"></polyline>
+          </svg>
+        </a>
+      </div>
+
+      <div class="home-comments-list" id="home-comments-list">
+        <div class="home-comments-empty">Cargando comentarios...</div>
+      </div>
+
+      <div class="home-comment-form-wrap">
+        <form class="home-comment-form" id="home-comment-form">
+          <div class="home-comment-form-head">
+            <h3 class="home-comment-form-title">Deja tu comentario</h3>
+            <span class="home-comment-char-count" id="home-comment-char-count">0 / 1000</span>
+          </div>
+          <p class="home-comment-moderation-note">
+            Tu comentario será revisado y aprobado por nuestro equipo antes de publicarse.
+          </p>
+
+          <div class="home-comment-inputs-row">
+            <input type="text" id="home-comment-author" class="home-comment-input" placeholder="Tu nombre *"
+              maxlength="80" required />
+
+            <input type="email" id="home-comment-email" class="home-comment-input"
+              placeholder="Tu email (opcional, para recibir notificación)" maxlength="120" />
+          </div>
+
+          <textarea id="home-comment-text" class="home-comment-textarea"
+            placeholder="Comparte tu recuerdo, opinión o historia sobre El General... *" maxlength="1000"
+            required></textarea>
+
+          <div class="home-comment-pending-banner" id="home-comment-pending-banner" style="display: none;">
+            ✅ ¡Gracias por tu comentario! Ha sido enviado y será visible públicamente una vez sea aprobado en el panel
+            de administración.
+          </div>
+
+          <button type="submit" class="home-comment-submit-btn" id="home-comment-submit-btn">
+            <span class="home-comment-submit-sheen" aria-hidden="true"></span>
+            <span class="home-comment-submit-label">ENVIAR COMENTARIO</span>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+        </form>
+      </div>
+    </div>
+  </section>
+
   <div class="section-spacer" aria-hidden="true"></div>
 
   <!-- ═══════════════════════════════════════════
@@ -944,10 +1233,24 @@
 
     <!-- VIDEO PLAYER (Capa 0 - Fondo al activar Play) -->
     <div class="video-overlay" id="video-overlay">
-      <video class="video-player" id="video-player" playsinline>
+      <video class="video-player" id="video-player" playsinline controls>
         <source src="" type="video/mp4" />
       </video>
       <button class="video-close-btn" id="video-close-btn" aria-label="Cerrar video">✕</button>
+    </div>
+
+    <!-- Indicador de video activo y navegación rápida por puntos -->
+    <div class="hero-slider-hud" id="hero-slider-hud" aria-label="Selector de videos">
+      <span class="hero-slider-counter bebas" id="hero-slider-counter">01 / 06</span>
+      <div class="hero-slider-dots" id="hero-slider-dots" role="tablist" aria-label="Elegir video">
+        <button type="button" class="hero-slider-dot is-active" data-slide="0" aria-label="Video 1" aria-selected="true"></button>
+        <button type="button" class="hero-slider-dot" data-slide="1" aria-label="Video 2" aria-selected="false"></button>
+        <button type="button" class="hero-slider-dot" data-slide="2" aria-label="Video 3" aria-selected="false"></button>
+        <button type="button" class="hero-slider-dot" data-slide="3" aria-label="Video 4" aria-selected="false"></button>
+        <button type="button" class="hero-slider-dot" data-slide="4" aria-label="Video 5" aria-selected="false"></button>
+        <button type="button" class="hero-slider-dot" data-slide="5" aria-label="Video 6" aria-selected="false"></button>
+      </div>
+      <span class="hero-slider-hint roboto-regular">Haz clic en el video para ver con sonido</span>
     </div>
 
     <!-- FOOTER / BOTTOM BAR -->
@@ -976,16 +1279,35 @@
     </div>
 
     <div class="contactenos-home-body">
-      <div class="contactenos-home-spacer" aria-hidden="true"></div>
+      <div class="contactenos-home-spacer">
+        <div class="contactenos-ambient-badge" aria-hidden="true">
+          <span class="contactenos-ambient-dot"></span>
+          <div class="contactenos-ambient-text">
+            <span class="contactenos-ambient-kicker bebas">CANAL OFICIAL</span>
+            <span class="contactenos-ambient-sub roboto-regular">Prensa · Colaboraciones · Comunidad</span>
+          </div>
+        </div>
+      </div>
 
-      <div class="contactenos-home-card">
+      <div class="contactenos-home-card" id="contactenos-home-card">
+        <div class="contactenos-card-spotlight" aria-hidden="true"></div>
+        <span class="contactenos-live-badge bebas">
+          <span class="contactenos-live-dot" aria-hidden="true"></span>
+          LÍNEA DIRECTA ACTIVA
+        </span>
         <h2 class="contactenos-home-title bebas gold-gradient-text">TIENES UNA LÍNEA DIRECTA<br />CON EL GENERAL</h2>
         <p class="contactenos-home-desc roboto-regular">
           El Cuartel Musical está abierto para ti. Si tienes una consulta, deseas compartir una experiencia o quieres
           colaborar con el legado de El General, nos encantará escucharte.
         </p>
-        <a href="./contactanos.html" class="contactenos-home-cta bebas">
-          ENTRAR AL CENTRO DE CONTACTO &rarr;
+        <a href="./contactanos.html" class="contactenos-home-cta bebas" id="contactenos-home-cta">
+          <span class="contactenos-cta-sheen" aria-hidden="true"></span>
+          <span class="contactenos-cta-label">ENTRAR AL CENTRO DE CONTACTO</span>
+          <svg class="contactenos-cta-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
         </a>
       </div>
     </div>

@@ -4,6 +4,7 @@
  * con botón de copiar, videos de la canción e información adicional (.md).
  */
 
+import './page-transition.js';
 import { marked } from 'marked';
 import DOMPurify from 'dompurify';
 import {
@@ -45,12 +46,31 @@ const PAUSE_BTN_INNER = `
   <span>Pausa</span>
 `;
 
+function parseDurationToSeconds(durStr = '') {
+  if (!durStr || typeof durStr !== 'string') return 0;
+  const parts = durStr.trim().split(':').map(Number);
+  if (parts.some(n => !Number.isFinite(n) || n < 0)) return 0;
+  if (parts.length === 2) return parts[0] * 60 + parts[1];
+  if (parts.length === 3) return parts[0] * 3600 + parts[1] * 60 + parts[2];
+  return 0;
+}
+
+function resolveAudioUrl(rawUrl = '') {
+  const trimmed = String(rawUrl || '').trim();
+  if (!trimmed) return '';
+  try {
+    return new URL(trimmed, window.location.href).href;
+  } catch {
+    return encodeURI(trimmed);
+  }
+}
+
 function updateRangeBackground(rangeEl) {
   if (!rangeEl) return;
   const min = Number(rangeEl.min || 0);
   const max = Number(rangeEl.max || 100);
   const val = Number(rangeEl.value || 0);
-  const pct = max > min ? ((val - min) / (max - min)) * 100 : 0;
+  const pct = max > min ? Math.min(100, Math.max(0, ((val - min) / (max - min)) * 100)) : 0;
   rangeEl.style.background = `linear-gradient(to right, #f3bb33 0%, #f3bb33 ${pct}%, rgba(243, 187, 51, 0.28) ${pct}%, rgba(243, 187, 51, 0.28) 100%)`;
 }
 
@@ -61,31 +81,60 @@ function setupAudioPlayer(track) {
 
   if (!playToggleBtn || !rangeEl || !timeEl) return;
 
+  const audioSrc = resolveAudioUrl(track.audio);
+  const fallbackDuration = parseDurationToSeconds(track.duracion);
+  if (fallbackDuration > 0) {
+    rangeEl.max = String(fallbackDuration);
+  }
+  rangeEl.value = '0';
+  timeEl.textContent = '0:00';
   updateRangeBackground(rangeEl);
 
   if (songAudio) {
     songAudio.pause();
+    songAudio.src = '';
     songAudio = null;
   }
 
+  let pendingSeekTime = null;
+  let isSeeking = false;
+
+  const syncDuration = () => {
+    if (songAudio && Number.isFinite(songAudio.duration) && songAudio.duration > 0) {
+      rangeEl.max = String(songAudio.duration);
+      updateRangeBackground(rangeEl);
+    }
+  };
+
   songAudio = new Audio();
   songAudio.preload = 'metadata';
-  if (track.audio) {
-    songAudio.src = track.audio;
-  }
 
   songAudio.addEventListener('loadedmetadata', () => {
-    if (Number.isFinite(songAudio.duration) && songAudio.duration > 0) {
-      rangeEl.max = String(songAudio.duration);
+    syncDuration();
+    if (pendingSeekTime !== null && Number.isFinite(songAudio.duration) && songAudio.duration > 0) {
+      songAudio.currentTime = Math.min(pendingSeekTime, songAudio.duration);
+      pendingSeekTime = null;
     }
   });
 
+  songAudio.addEventListener('durationchange', syncDuration);
+
+  songAudio.addEventListener('play', () => {
+    playToggleBtn.innerHTML = PAUSE_BTN_INNER;
+  });
+
+  songAudio.addEventListener('pause', () => {
+    playToggleBtn.innerHTML = PLAY_BTN_INNER;
+  });
+
   songAudio.addEventListener('timeupdate', () => {
-    if (!rangeEl.dataset.dragging) {
-      rangeEl.value = String(songAudio.currentTime || 0);
+    syncDuration();
+    if (!isSeeking) {
+      const current = songAudio.currentTime || 0;
+      rangeEl.value = String(current);
       updateRangeBackground(rangeEl);
+      timeEl.textContent = formatSeconds(current);
     }
-    timeEl.textContent = formatSeconds(songAudio.currentTime || 0);
   });
 
   songAudio.addEventListener('ended', () => {
@@ -100,10 +149,19 @@ function setupAudioPlayer(track) {
     showDiscografiaToast(`El archivo de audio para "${track.nombre}" aún no está disponible`);
   });
 
+  if (audioSrc) {
+    songAudio.src = audioSrc;
+  }
+
   playToggleBtn.addEventListener('click', () => {
-    if (!track.audio) {
+    if (!audioSrc) {
       showDiscografiaToast(`Audio de "${track.nombre}" próximamente disponible`);
       return;
+    }
+
+    if (songAudio.error) {
+      songAudio.src = audioSrc;
+      songAudio.load();
     }
 
     if (songAudio.paused) {
@@ -113,6 +171,7 @@ function setupAudioPlayer(track) {
           playToggleBtn.innerHTML = PAUSE_BTN_INNER;
         })
         .catch(() => {
+          playToggleBtn.innerHTML = PLAY_BTN_INNER;
           showDiscografiaToast(`Audio de "${track.nombre}" no disponible en este momento`);
         });
     } else {
@@ -121,18 +180,27 @@ function setupAudioPlayer(track) {
     }
   });
 
+  const commitSeek = () => {
+    if (!isSeeking) return;
+    isSeeking = false;
+    const targetTime = Number(rangeEl.value);
+    if (!songAudio || !audioSrc || !Number.isFinite(targetTime)) return;
+    if (Number.isFinite(songAudio.duration) && songAudio.duration > 0) {
+      songAudio.currentTime = Math.min(Math.max(0, targetTime), songAudio.duration);
+    } else {
+      pendingSeekTime = Math.max(0, targetTime);
+    }
+  };
+
   rangeEl.addEventListener('input', () => {
-    rangeEl.dataset.dragging = 'true';
+    isSeeking = true;
     updateRangeBackground(rangeEl);
     timeEl.textContent = formatSeconds(Number(rangeEl.value));
   });
 
-  rangeEl.addEventListener('change', () => {
-    delete rangeEl.dataset.dragging;
-    if (songAudio && track.audio && Number.isFinite(songAudio.duration)) {
-      songAudio.currentTime = Number(rangeEl.value);
-    }
-  });
+  rangeEl.addEventListener('change', commitSeek);
+  rangeEl.addEventListener('pointerup', commitSeek);
+  rangeEl.addEventListener('touchend', commitSeek);
 }
 
 async function loadLyricsAndDatos(track, disco) {

@@ -2,6 +2,7 @@
  * disco.js — Lógica de la página de detalle de cada disco (disco.html)
  */
 
+import './page-transition.js';
 import {
   loadDiscografiaData,
   findDiscoById,
@@ -45,8 +46,8 @@ function renderDiscoPage(disco) {
       ? `
         <div class="disco-thumbs-row" id="disco-thumbs-row">
           ${imagesList
-            .map(
-              (imgItem, idx) => `
+        .map(
+          (imgItem, idx) => `
               <button
                 type="button"
                 class="disco-thumb-btn ${idx === 0 ? 'active' : ''}"
@@ -57,8 +58,8 @@ function renderDiscoPage(disco) {
                 ${buildImgTag(imgItem.url, `${disco.disco} ${idx + 1}`, 'disco-thumb-img')}
               </button>
             `
-            )
-            .join('')}
+        )
+        .join('')}
         </div>
       `
       : '';
@@ -186,8 +187,8 @@ function renderDiscoPage(disco) {
           <div class="disc-section-card">
             <div class="disco-videos-grid">
               ${albumVideos
-                .map(
-                  vid => `
+        .map(
+          vid => `
                     <button
                       type="button"
                       class="disco-video-card"
@@ -204,8 +205,8 @@ function renderDiscoPage(disco) {
                       <span class="disco-video-title">${escapeHtml(vid.title)}</span>
                     </button>
                   `
-                )
-                .join('')}
+        )
+        .join('')}
             </div>
           </div>
         </section>
@@ -277,7 +278,7 @@ function renderDiscoPage(disco) {
         <div class="disco-right-block">
           <span class="disco-right-title">
             <img src="./discografia/iconos/master.svg" alt="" />
-            <span>MASTER</span>
+            <span>SELLO</span>
           </span>
           <div class="disco-right-content">${escapeHtml(selloText)}</div>
         </div>
@@ -305,9 +306,8 @@ function renderDiscoPage(disco) {
     </section>
 
     <!-- Sección Lista de Créditos -->
-    ${
-      creditsHtml
-        ? `
+    ${creditsHtml
+      ? `
       <section class="disc-section-block">
         <h2 class="disc-section-heading">
           <img src="./discografia/iconos/creditos.svg" alt="" />
@@ -320,7 +320,7 @@ function renderDiscoPage(disco) {
         </div>
       </section>
     `
-        : ''
+      : ''
     }
 
     <!-- Sección Lista de Videos -->

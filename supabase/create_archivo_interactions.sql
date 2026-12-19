@@ -11,10 +11,10 @@ CREATE TABLE IF NOT EXISTS public.archivo_likes (
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
 );
 
--- 2. Tabla unificada de Comentarios con moderación (Archivo, Discos, Canciones y Artículos del Blog)
+-- 2. Tabla unificada de Comentarios con moderación (Archivo, Discos, Canciones, Artículos, Curiosidades, Galería y General)
 CREATE TABLE IF NOT EXISTS public.archivo_comments (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  section_type TEXT NOT NULL DEFAULT 'archivo' CHECK (section_type IN ('archivo', 'disco', 'cancion', 'articulo', 'curiosidad')),
+  section_type TEXT NOT NULL DEFAULT 'archivo' CHECK (section_type IN ('archivo', 'disco', 'cancion', 'articulo', 'curiosidad', 'galeria', 'general')),
   item_id TEXT NOT NULL,
   item_title TEXT NOT NULL DEFAULT '',
   author_name TEXT NOT NULL CHECK (char_length(trim(author_name)) BETWEEN 2 AND 80),
@@ -58,7 +58,7 @@ ALTER TABLE public.archivo_comments
 
 ALTER TABLE public.archivo_comments
   ADD CONSTRAINT archivo_comments_section_type_check
-  CHECK (section_type IN ('archivo', 'disco', 'cancion', 'articulo', 'curiosidad'));
+  CHECK (section_type IN ('archivo', 'disco', 'cancion', 'articulo', 'curiosidad', 'galeria', 'general'));
 
 CREATE INDEX IF NOT EXISTS idx_archivo_comments_item_id
   ON public.archivo_comments (item_id, status, created_at DESC);

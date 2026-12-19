@@ -1,3 +1,4 @@
+import './page-transition.js';
 import { createClient } from '@supabase/supabase-js';
 import { getStoragePublicUrl, stripMarkdown } from './utils/markdownRenderer.js';
 

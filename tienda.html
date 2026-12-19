@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="Tienda Oficial de El General Legacy: camisetas, abrigos, gorras, vinilos, CDs y artículos de colección." />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:title" content="Tienda Oficial | El General Legacy" />
+  <meta property="og:description"
+    content="Explora la colección oficial de El General: ropa, vinilos, CDs y ediciones limitadas." />
+  <meta property="og:type" content="website" />
+  <title>Tienda Oficial | El General Legacy</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lusitana:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./src/style.css" />
+  <link rel="stylesheet" href="./src/tienda.css" />
+</head>
+
+<body class="tienda-body">
+
+  <!-- ═══════════════════════════════════════════
+         HEADER PRINCIPAL
+    ═══════════════════════════════════════════ -->
+  <header class="shop-header" id="site-header">
+    <div class="shop-header-left">
+      <button class="shop-menu-trigger" id="hamburger-btn" aria-label="Abrir menú">
+        <span class="shop-menu-bars">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>Menú</span>
+      </button>
+
+      <div class="official-badge desktop-only">
+        <img src="./oficial.svg" alt="Sitio oficial" class="badge-icon" />
+        <span class="badge-text">Tienda Oficial | <em class="lusitana accent">El General</em></span>
+      </div>
+    </div>
+
+    <div class="shop-header-center">
+      <a href="./index.html" class="logo-link" aria-label="El General Legacy — Inicio">
+        <img src="./logo_general.png" alt="El General Legacy" class="shop-header-logo" />
+      </a>
+    </div>
+
+    <div class="shop-header-right">
+      <nav class="social-nav desktop-only" aria-label="Redes sociales">
+        <a href="https://www.youtube.com/@elgeneral-oficial" class="social-icon-btn" aria-label="YouTube"
+          target="_blank" rel="noopener noreferrer">
+          <img src="./youtube.svg" alt="YouTube" />
+        </a>
+        <a href="https://www.instagram.com/elgeneraloficial/" class="social-icon-btn" aria-label="Instagram"
+          target="_blank" rel="noopener noreferrer">
+          <img src="./instagram.svg" alt="Instagram" />
+        </a>
+        <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" class="social-icon-btn"
+          aria-label="Spotify" target="_blank" rel="noopener noreferrer">
+          <img src="./spotify.svg" alt="Spotify" />
+        </a>
+      </nav>
+
+      <button type="button" class="theme-toggle-btn" id="theme-toggle-btn" aria-label="Cambiar a tema claro"
+        title="Cambiar tema">
+        <svg class="theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <circle cx="12" cy="12" r="5"></circle>
+          <line x1="12" y1="1" x2="12" y2="3"></line>
+          <line x1="12" y1="21" x2="12" y2="23"></line>
+          <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+          <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+          <line x1="1" y1="12" x2="3" y2="12"></line>
+          <line x1="21" y1="12" x2="23" y2="12"></line>
+          <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+          <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+        </svg>
+        <svg class="theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round"
+          stroke-linejoin="round" aria-hidden="true">
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="cart-trigger-btn" id="cart-trigger-btn" aria-label="Abrir carrito de compras">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span class="cart-label">Carrito</span>
+        <span class="cart-badge-count" id="cart-badge-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════
+         DRAWER (MENÚ LATERAL DEL SITIO)
+    ═══════════════════════════════════════════ -->
+  <div class="drawer-overlay" id="drawer-overlay"></div>
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <button class="drawer-close" id="drawer-close" aria-label="Cerrar menú">✕</button>
+
+    <div class="drawer-logo">
+      <img src="./logo_general.png" alt="El General Legacy" />
+    </div>
+
+    <div class="drawer-badge">
+      <img src="./oficial.svg" alt="Sitio oficial" />
+      <span>Tienda Oficial | <em class="lusitana accent">El General</em></span>
+    </div>
+
+    <nav class="drawer-nav" aria-label="Navegación principal">
+      <ul>
+        <li><a href="./index.html" class="drawer-link">Inicio</a></li>
+        <li><a href="./tienda.html" class="drawer-link" style="color: var(--color-accent);">Tienda Oficial</a></li>
+        <li><a href="./discografia.html" class="drawer-link">Discografía</a></li>
+        <li><a href="./archivo.html" class="drawer-link">Archivo Histórico</a></li>
+        <li><a href="./curiosidades.html" class="drawer-link">Curiosidades</a></li>
+        <li><a href="./blog.html" class="drawer-link">Blog y Noticias</a></li>
+        <li><a href="./biografia.html" class="drawer-link">Para el Lector</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+         HERO DE LA TIENDA 
+    ═══════════════════════════════════════════ -->
+  <section class="shop-hero">
+    <div class="shop-hero-inner">
+      <div>
+        <div class="shop-hero-eyebrow">
+          <span class="shop-hero-dot"></span>
+          <span>Colección 2026 · Edición Oficial</span>
+        </div>
+        <h1 class="shop-hero-title">
+          TIENDA <span class="gold-text">EL GENERAL</span>
+        </h1>
+        <p class="shop-hero-subtitle">
+          Lleva contigo la historia del pionero del reggae latino. Prendas de alto gramaje, vinilos remasterizados y
+          piezas de colección.
+        </p>
+        <div class="shop-hero-perks">
+          <div class="shop-perk-pill"><span class="perk-icon">✦</span> Envío gratis desde $80</div>
+          <div class="shop-perk-pill"><span class="perk-icon">✦</span> Código promo: <strong
+              class="accent">GENERAL10</strong></div>
+          <div class="shop-perk-pill"><span class="perk-icon">✦</span> Ediciones numeradas</div>
+        </div>
+      </div>
+
+      <div class="shop-hero-visual">
+        <div class="hero-showcase-card" id="hero-showcase-card">
+          <div class="hero-showcase-media" id="hero-showcase-media">
+            <div class="hero-vinyl-disc"></div>
+          </div>
+          <div class="hero-showcase-tag">Destacado de la Semana</div>
+          <div class="hero-showcase-name" id="hero-showcase-name">Cargando destacado...</div>
+          <div class="hero-showcase-price" id="hero-showcase-price">Edición Oficial</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════
+         CATÁLOGO, CATEGORÍAS Y FILTROS
+    ═══════════════════════════════════════════ -->
+  <main class="shop-main">
+    <!-- Categorías -->
+    <div class="shop-categories-bar" id="shop-categories" role="tablist" aria-label="Categorías de la tienda">
+      <!-- Renderizado dinámico por src/tienda.js -->
+    </div>
+
+    <!-- Barra de filtros -->
+    <section class="shop-filters-panel" aria-label="Filtros de productos">
+      <div class="filter-search-wrap">
+        <svg viewBox="0 0 24 24" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+          aria-hidden="true">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="search" id="filter-search" class="filter-input" placeholder="Buscar camiseta, vinilo, gorra..."
+          aria-label="Buscar productos" />
+      </div>
+
+      <div class="filter-price-box">
+        <div class="filter-price-header">
+          <span>Precio máximo</span>
+          <strong id="filter-price-value">Hasta $100</strong>
+        </div>
+        <input type="range" id="filter-price-range" class="filter-range" min="10" max="100" step="5" value="100"
+          aria-label="Filtrar por precio máximo" />
+      </div>
+
+      <select id="filter-sort" class="filter-select" aria-label="Ordenar productos">
+        <option value="featured">Ordenar: Destacados</option>
+        <option value="price-asc">Precio: Menor a Mayor</option>
+        <option value="price-desc">Precio: Mayor a Menor</option>
+        <option value="newest">Novedades primero</option>
+      </select>
+
+      <div class="filter-actions-group">
+        <button type="button" id="filter-stock-toggle" class="filter-toggle-pill">Solo disponibles</button>
+        <button type="button" id="filter-reset-btn" class="filter-reset-btn">Limpiar</button>
+      </div>
+    </section>
+
+    <div class="shop-results-bar">
+      <div id="shop-results-count">Mostrando productos...</div>
+      <div class="lusitana" style="font-size: 13px; color: var(--shop-gold);">Precios en USD</div>
+    </div>
+
+    <!-- Grid de productos -->
+    <section class="shop-grid" id="shop-grid" aria-live="polite">
+      <!-- Renderizado dinámico por src/tienda.js -->
+    </section>
+
+    <!-- Estado vacío -->
+    <div class="shop-empty-state" id="shop-empty" style="display: none;">
+      <h3>Sin coincidencias</h3>
+      <p>No encontramos productos con esos filtros. Prueba ampliando el precio o cambiando de categoría.</p>
+      <button type="button" class="add-to-cart-btn" id="empty-reset-btn">Ver todo el catálogo</button>
+    </div>
+  </main>
+
+  <!-- ═══════════════════════════════════════════
+         DRAWER CARRITO DE COMPRA
+    ═══════════════════════════════════════════ -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <aside class="cart-drawer" id="cart-drawer" aria-label="Carrito de compras">
+    <div class="cart-drawer-header">
+      <h2 class="cart-drawer-title">
+        <span>Tu Carrito</span>
+        <span class="accent">Legacy</span>
+      </h2>
+      <button type="button" class="cart-close-btn" id="cart-close-btn" aria-label="Cerrar carrito">✕</button>
+    </div>
+
+    <div class="cart-shipping-bar">
+      <div class="cart-shipping-text" id="cart-shipping-text">Envío gratis en pedidos desde $80.00</div>
+      <div class="cart-shipping-track">
+        <div class="cart-shipping-fill" id="cart-shipping-fill"></div>
+      </div>
+    </div>
+
+    <div class="cart-items-list" id="cart-items-list">
+      <!-- Renderizado dinámico por src/tienda.js -->
+    </div>
+
+    <div class="cart-drawer-footer">
+      <div class="cart-promo-row">
+        <input type="text" id="cart-promo-input" class="cart-promo-input" placeholder="Código promo (ej: GENERAL10)"
+          aria-label="Código promocional" />
+        <button type="button" id="cart-promo-btn" class="cart-promo-btn">Aplicar</button>
+      </div>
+
+      <div class="cart-summary-rows">
+        <div class="cart-summary-row">
+          <span>Subtotal</span>
+          <span id="cart-subtotal">$0.00</span>
+        </div>
+        <div class="cart-summary-row" id="cart-discount-row" style="display: none; color: #f3bb33;">
+          <span>Descuento (GENERAL10)</span>
+          <span id="cart-discount">-$0.00</span>
+        </div>
+        <div class="cart-summary-row">
+          <span>Envío estimado</span>
+          <span id="cart-shipping">$0.00</span>
+        </div>
+        <div class="cart-summary-row total">
+          <span>Total</span>
+          <span id="cart-total">$0.00</span>
+        </div>
+      </div>
+
+      <button type="button" class="cart-checkout-btn" id="cart-checkout-btn" disabled>
+        Finalizar Compra
+      </button>
+      <button type="button" class="cart-clear-btn" id="cart-clear-btn">
+        Vaciar carrito
+      </button>
+    </div>
+  </aside>
+
+  <!-- ═══════════════════════════════════════════
+         MODAL VISTA RÁPIDA
+    ═══════════════════════════════════════════ -->
+  <div class="shop-modal-overlay" id="quick-view-overlay" role="dialog" aria-modal="true" aria-label="Vista rápida">
+    <div class="shop-modal-card">
+      <button type="button" class="modal-close" id="quick-view-close" aria-label="Cerrar vista rápida">✕</button>
+      <div id="quick-view-body"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+         LIGHTBOX DE IMAGEN AMPLIADA
+    ═══════════════════════════════════════════ -->
+  <div class="shop-modal-overlay image-lightbox-overlay" id="image-lightbox-overlay" role="dialog" aria-modal="true"
+    aria-label="Imagen ampliada del producto">
+    <div class="image-lightbox-card">
+      <button type="button" class="modal-close" id="image-lightbox-close" aria-label="Cerrar imagen ampliada">✕</button>
+      <div class="image-lightbox-content" id="image-lightbox-content"></div>
+      <div class="image-lightbox-caption" id="image-lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════
+         MODAL DEMO CHECKOUT
+    ═══════════════════════════════════════════ -->
+  <div class="shop-modal-overlay" id="checkout-modal-overlay" role="dialog" aria-modal="true"
+    aria-label="Resumen de pedido">
+    <div class="shop-modal-card" style="max-width: 480px; text-align: center;">
+      <button type="button" class="modal-close" id="checkout-close-btn" aria-label="Cerrar">✕</button>
+      <div style="font-size: 42px; margin-bottom: 10px;">✦</div>
+      <h2 class="bebas" style="font-size: 34px; color: var(--shop-gold); margin-bottom: 8px;">Resumen del Pedido (Demo)
+      </h2>
+      <p id="checkout-summary-text"
+        style="color: var(--shop-text-muted); font-size: 14.5px; line-height: 1.6; margin-bottom: 22px;"></p>
+      <button type="button" class="cart-checkout-btn" id="checkout-confirm-btn">
+        Confirmar Pedido Demo
+      </button>
+    </div>
+  </div>
+
+  <!-- Notificaciones Toast -->
+  <div class="shop-toast-container" id="shop-toast-container" aria-live="polite"></div>
+
+  <!-- ═══════════════════════════════════════════
+         FOOTER
+    ═══════════════════════════════════════════ -->
+  <footer class="blog-footer">
+    <div class="blog-footer-container">
+      <div class="blog-footer-brand">
+        <img src="./logo_general.png" alt="El General Legacy" class="blog-footer-logo" />
+        <p class="blog-footer-tagline lusitana accent">El Legado de "El General"</p>
+      </div>
+
+      <nav class="blog-footer-nav" aria-label="Navegación del pie">
+        <a href="./index.html">Inicio</a>
+        <a href="./tienda.html">Tienda Oficial</a>
+        <a href="./discografia.html">Discografía</a>
+        <a href="./archivo.html">Archivo Histórico</a>
+        <a href="./blog.html">Blog y Noticias</a>
+        <a href="./biografia.html">Para el Lector</a>
+      </nav>
+
+      <p class="blog-footer-copy">
+        © 2026 El General Legacy. Todos los derechos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <script type="module" src="./src/tienda.js"></script>
+</body>
+
+</html>

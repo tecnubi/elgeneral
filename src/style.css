@@ -2486,8 +2486,8 @@ svg {
   align-items: center;
   flex: 0 0 40%;
   /* 40% del alto del carrusel */
-  padding-left: 100vw;
-  /* Empieza fuera por la derecha */
+  padding-left: clamp(24px, 8vw, 100px);
+  /* Empieza visible al entrar a la sección */
   will-change: transform;
 }
 
@@ -5777,26 +5777,111 @@ p.art-share-sub {
 .avatar-guide {
   position: fixed;
   right: 16px;
-  bottom: 14px;
+  bottom: 24px;
   z-index: 1098;
   display: flex;
   align-items: flex-end;
   pointer-events: none;
 
-  /* Estado cerrado: contraído hacia la posición del botón derecho */
+  /* Estado cerrado: listo para aparición progresiva con escala */
   opacity: 0;
   visibility: hidden;
-  transform: translate(45px, -35px) scale(0.72);
-  transform-origin: right center;
+  transform: translate3d(0, 18px, 0) scale(0.76);
+  transform-origin: center bottom;
+  filter: blur(0px);
   transition: opacity 0.45s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.52s cubic-bezier(0.34, 1.26, 0.64, 1),
+    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s ease,
     visibility 0.45s;
 }
 
 .avatar-guide.is-open {
   opacity: 1;
   visibility: visible;
-  transform: translate(0, 0) scale(1);
+  transform: translate3d(0, 0, 0) scale(1);
+  filter: blur(0px);
+}
+
+/* Efecto rápido de explosión / nube difuminada al cerrar */
+.avatar-guide.is-exploding {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  transform: translate3d(0, -6px, 0) scale(1.18);
+  filter: blur(14px);
+  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.36s ease;
+}
+
+/* Nube de partículas / humo dorado al cerrar el avatar */
+.avatar-explosion-cloud {
+  position: fixed;
+  z-index: 1099;
+  pointer-events: none;
+  width: 0;
+  height: 0;
+}
+
+.avatar-puff {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: var(--puff-size, 42px);
+  height: var(--puff-size, 42px);
+  margin-left: calc(var(--puff-size, 42px) / -2);
+  margin-top: calc(var(--puff-size, 42px) / -2);
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 232, 179, 0.78) 0%,
+    rgba(242, 196, 121, 0.42) 45%,
+    rgba(242, 196, 121, 0) 75%
+  );
+  filter: blur(6px);
+  animation: avatar-puff-burst 0.42s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes avatar-puff-burst {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) scale(0.35);
+    filter: blur(3px);
+  }
+  55% {
+    opacity: 0.72;
+    filter: blur(9px);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx, 0px), var(--ty, 0px), 0) scale(1.75);
+    filter: blur(16px);
+  }
+}
+
+/* Link sutil "no mostrar más" abajo a la derecha del avatar */
+.avatar-mute-link {
+  position: absolute;
+  right: 8px;
+  bottom: -18px;
+  z-index: 6;
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 11px;
+  letter-spacing: 0.03em;
+  color: rgba(235, 225, 208, 0.52);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+.avatar-mute-link:hover,
+.avatar-mute-link:focus-visible {
+  color: #f2c479;
 }
 
 /* ── Botón de cerrar (arriba a la derecha del avatar) ── */
