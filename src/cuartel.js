@@ -553,14 +553,87 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
 
   // Interceptar clic en los 7 objetos interactivos del Cuartel
   const interactiveItems = scene.querySelectorAll('.cuartel-item--interactive[data-cuartel-item]');
+  const dockPills        = Array.from(document.querySelectorAll('.cuartel-dock__pill[data-dock-item]'));
+  const ambientLight     = document.getElementById('cuartel-ambient-light');
+  const itemsByKey       = new Map();
+  const pillsByKey       = new Map();
+
+  dockPills.forEach((pill) => {
+    const key = pill.getAttribute('data-dock-item');
+    if (key) pillsByKey.set(key, pill);
+  });
+
+  function setItemHighlight(key, active) {
+    const itemEl = itemsByKey.get(key);
+    const pillEl = pillsByKey.get(key);
+    if (itemEl) itemEl.classList.toggle('is-highlighted', active);
+    if (pillEl) pillEl.classList.toggle('is-active', active);
+    scene.classList.toggle('has-item-hover', active);
+  }
+
+  function panToItemIfScrollable(itemEl) {
+    if (!itemEl || viewport.scrollWidth <= viewport.clientWidth) return;
+    const itemCenter = itemEl.offsetLeft + itemEl.offsetWidth / 2;
+    const targetScroll = Math.max(
+      0,
+      Math.min(viewport.scrollWidth - viewport.clientWidth, itemCenter - viewport.clientWidth / 2)
+    );
+    viewport.scrollTo({ left: targetScroll, behavior: 'smooth' });
+    dismissHint();
+  }
+
   interactiveItems.forEach((itemEl) => {
+    const itemKey = itemEl.getAttribute('data-cuartel-item');
+    if (itemKey) itemsByKey.set(itemKey, itemEl);
+
+    itemEl.addEventListener('mouseenter', () => setItemHighlight(itemKey, true));
+    itemEl.addEventListener('mouseleave', () => setItemHighlight(itemKey, false));
+    itemEl.addEventListener('focus', () => setItemHighlight(itemKey, true));
+    itemEl.addEventListener('blur', () => setItemHighlight(itemKey, false));
+
     itemEl.addEventListener('click', (e) => {
       if (hasDragged) return;
       e.preventDefault();
-      const itemKey = itemEl.getAttribute('data-cuartel-item');
       openCuartelPopup(itemKey, itemEl);
     });
   });
+
+  // Sincronización bidireccional desde la barra inferior (.cuartel-dock)
+  dockPills.forEach((pill) => {
+    const key = pill.getAttribute('data-dock-item');
+    if (!key) return;
+
+    pill.addEventListener('mouseenter', () => {
+      setItemHighlight(key, true);
+      panToItemIfScrollable(itemsByKey.get(key));
+    });
+    pill.addEventListener('mouseleave', () => setItemHighlight(key, false));
+    pill.addEventListener('focus', () => {
+      setItemHighlight(key, true);
+      panToItemIfScrollable(itemsByKey.get(key));
+    });
+    pill.addEventListener('blur', () => setItemHighlight(key, false));
+    pill.addEventListener('click', () => {
+      const targetItem = itemsByKey.get(key);
+      panToItemIfScrollable(targetItem);
+      openCuartelPopup(key, targetItem);
+    });
+  });
+
+  // Spotlight cálido sutil siguiendo al cursor sobre la escena del Cuartel
+  if (
+    ambientLight &&
+    window.matchMedia('(pointer: fine)').matches &&
+    !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  ) {
+    scene.addEventListener('pointermove', (e) => {
+      const rect = scene.getBoundingClientRect();
+      const px = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const py = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      ambientLight.style.setProperty('--cx', `${(px * 100).toFixed(1)}%`);
+      ambientLight.style.setProperty('--cy', `${(py * 100).toFixed(1)}%`);
+    });
+  }
 
   // Botón "Ir" del popup
   if (popupGo) {
@@ -606,4 +679,31 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
       closeCuartelPopup();
     }
   });
+
+  // ─── OSCURECIMIENTO PROGRESIVO AL SALIR DEL CUARTEL CON SCROLL ─────────
+  if (cuartelHome) {
+    let dimRafId = null;
+
+    function updateCuartelScrollDim() {
+      dimRafId = null;
+      const rect = cuartelHome.getBoundingClientRect();
+      if (rect.height <= 0) return;
+
+      // Comienza a oscurecerse apenas el borde superior sube fuera del viewport
+      const scrolledOut = Math.max(0, -rect.top);
+      const progress = Math.max(0, Math.min(1, scrolledOut / (rect.height * 0.82)));
+      const dim = Math.pow(progress, 1.15) * 0.92;
+      cuartelHome.style.setProperty('--cuartel-scroll-dim', dim.toFixed(3));
+    }
+
+    function scheduleCuartelDim() {
+      if (!dimRafId) {
+        dimRafId = requestAnimationFrame(updateCuartelScrollDim);
+      }
+    }
+
+    window.addEventListener('scroll', scheduleCuartelDim, { passive: true });
+    window.addEventListener('resize', scheduleCuartelDim, { passive: true });
+    updateCuartelScrollDim();
+  }
 })();

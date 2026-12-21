@@ -246,6 +246,9 @@
     <div class="cuartel-viewport" id="cuartel-viewport">
       <div class="cuartel-scene" id="cuartel-scene">
 
+        <!-- Iluminación ambiental cálida y spotlight interactivo -->
+        <div class="cuartel-ambient-light" id="cuartel-ambient-light" aria-hidden="true"></div>
+
         <!-- Capa 2: Piso (z-index: 10) -->
         <div class="cuartel-layer cuartel-layer--static cuartel-piso">
           <picture class="cuartel-picture">
@@ -446,6 +449,20 @@
         </div>
       </div>
     </div>
+
+    <!-- Barra rápida interactiva de los 7 rincones del Cuartel -->
+    <nav class="cuartel-dock" id="cuartel-dock" aria-label="Accesos rápidos del Cuartel Musical">
+      <span class="cuartel-dock__hint bebas" aria-hidden="true">EXPLORA EL CUARTEL</span>
+      <div class="cuartel-dock__pills">
+        <button type="button" class="cuartel-dock__pill" data-dock-item="anecdotas">Anécdotas</button>
+        <button type="button" class="cuartel-dock__pill" data-dock-item="discografia">Discografía</button>
+        <button type="button" class="cuartel-dock__pill" data-dock-item="archivos">Archivos</button>
+        <button type="button" class="cuartel-dock__pill" data-dock-item="historia">Historia</button>
+        <button type="button" class="cuartel-dock__pill" data-dock-item="galeria">Galería</button>
+        <button type="button" class="cuartel-dock__pill" data-dock-item="curiosidades">Curiosidades</button>
+        <button type="button" class="cuartel-dock__pill" data-dock-item="contacto">Contáctanos</button>
+      </div>
+    </nav>
 
     <!-- Indicador de deslizamiento para pantallas verticales -->
     <div class="cuartel-drag-hint" id="cuartel-drag-hint" aria-hidden="true">
@@ -1243,12 +1260,18 @@
     <div class="hero-slider-hud" id="hero-slider-hud" aria-label="Selector de videos">
       <span class="hero-slider-counter bebas" id="hero-slider-counter">01 / 06</span>
       <div class="hero-slider-dots" id="hero-slider-dots" role="tablist" aria-label="Elegir video">
-        <button type="button" class="hero-slider-dot is-active" data-slide="0" aria-label="Video 1" aria-selected="true"></button>
-        <button type="button" class="hero-slider-dot" data-slide="1" aria-label="Video 2" aria-selected="false"></button>
-        <button type="button" class="hero-slider-dot" data-slide="2" aria-label="Video 3" aria-selected="false"></button>
-        <button type="button" class="hero-slider-dot" data-slide="3" aria-label="Video 4" aria-selected="false"></button>
-        <button type="button" class="hero-slider-dot" data-slide="4" aria-label="Video 5" aria-selected="false"></button>
-        <button type="button" class="hero-slider-dot" data-slide="5" aria-label="Video 6" aria-selected="false"></button>
+        <button type="button" class="hero-slider-dot is-active" data-slide="0" aria-label="Video 1"
+          aria-selected="true"></button>
+        <button type="button" class="hero-slider-dot" data-slide="1" aria-label="Video 2"
+          aria-selected="false"></button>
+        <button type="button" class="hero-slider-dot" data-slide="2" aria-label="Video 3"
+          aria-selected="false"></button>
+        <button type="button" class="hero-slider-dot" data-slide="3" aria-label="Video 4"
+          aria-selected="false"></button>
+        <button type="button" class="hero-slider-dot" data-slide="4" aria-label="Video 5"
+          aria-selected="false"></button>
+        <button type="button" class="hero-slider-dot" data-slide="5" aria-label="Video 6"
+          aria-selected="false"></button>
       </div>
       <span class="hero-slider-hint roboto-regular">Haz clic en el video para ver con sonido</span>
     </div>
@@ -1280,35 +1303,108 @@
 
     <div class="contactenos-home-body">
       <div class="contactenos-home-spacer">
-        <div class="contactenos-ambient-badge" aria-hidden="true">
-          <span class="contactenos-ambient-dot"></span>
-          <div class="contactenos-ambient-text">
-            <span class="contactenos-ambient-kicker bebas">CANAL OFICIAL</span>
-            <span class="contactenos-ambient-sub roboto-regular">Prensa · Colaboraciones · Comunidad</span>
+        <div class="contactenos-signal-panel" aria-hidden="true">
+          <div class="contactenos-signal-top">
+            <span class="contactenos-ambient-dot"></span>
+            <span class="contactenos-signal-kicker bebas">CONEXIÓN GLOBAL</span>
+            <span class="contactenos-signal-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </span>
+          </div>
+          <p class="contactenos-signal-headline bebas">PANAMÁ AL MUNDO · CUARTEL OFICIAL</p>
+          <div class="contactenos-signal-tags roboto-regular">
+            <span>Respuesta Oficial</span>
+            <span>Prensa &amp; Legado</span>
           </div>
         </div>
       </div>
 
       <div class="contactenos-home-card" id="contactenos-home-card">
         <div class="contactenos-card-spotlight" aria-hidden="true"></div>
-        <span class="contactenos-live-badge bebas">
-          <span class="contactenos-live-dot" aria-hidden="true"></span>
-          LÍNEA DIRECTA ACTIVA
-        </span>
+
+        <!-- Emblema de Línea Directa con ondas radar -->
+        <div class="contactenos-card-emblem-row">
+          <div class="contactenos-hotline-emblem" aria-hidden="true">
+            <span class="contactenos-radar-ring contactenos-radar-ring--1"></span>
+            <span class="contactenos-radar-ring contactenos-radar-ring--2"></span>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <path
+                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+              </path>
+            </svg>
+          </div>
+          <span class="contactenos-live-badge bebas">
+            <span class="contactenos-live-dot" aria-hidden="true"></span>
+            LÍNEA DIRECTA ACTIVA
+          </span>
+        </div>
+
         <h2 class="contactenos-home-title bebas gold-gradient-text">TIENES UNA LÍNEA DIRECTA<br />CON EL GENERAL</h2>
-        <p class="contactenos-home-desc roboto-regular">
-          El Cuartel Musical está abierto para ti. Si tienes una consulta, deseas compartir una experiencia o quieres
-          colaborar con el legado de El General, nos encantará escucharte.
+
+        <!-- Selector interactivo de motivo de contacto -->
+        <div class="contactenos-topics" role="tablist" aria-label="Motivo de contacto">
+          <button type="button" class="contactenos-topic-chip is-active" role="tab" aria-selected="true"
+            data-topic="fan">
+            <span aria-hidden="true">💛</span> Mensaje de Fan
+          </button>
+          <button type="button" class="contactenos-topic-chip" role="tab" aria-selected="false"
+            data-topic="prensa">
+            <span aria-hidden="true">🎙️</span> Prensa &amp; Medios
+          </button>
+          <button type="button" class="contactenos-topic-chip" role="tab" aria-selected="false"
+            data-topic="colaboracion">
+            <span aria-hidden="true">🤝</span> Colaboraciones
+          </button>
+        </div>
+
+        <p class="contactenos-home-desc roboto-regular" id="contactenos-home-desc" aria-live="polite">
+          El Cuartel Musical está abierto para ti. Envía tu saludo, comparte cómo la música de El General marcó tu vida
+          o deja tu mensaje para el equipo oficial.
         </p>
-        <a href="./contactanos.html" class="contactenos-home-cta bebas" id="contactenos-home-cta">
-          <span class="contactenos-cta-sheen" aria-hidden="true"></span>
-          <span class="contactenos-cta-label">ENTRAR AL CENTRO DE CONTACTO</span>
-          <svg class="contactenos-cta-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
+
+        <!-- Acciones principales -->
+        <div class="contactenos-actions">
+          <a href="./contactanos.html?motivo=fan" class="contactenos-home-cta bebas" id="contactenos-home-cta">
+            <span class="contactenos-cta-sheen" aria-hidden="true"></span>
+            <span class="contactenos-cta-label" id="contactenos-cta-label">ENVIAR MENSAJE AL CUARTEL</span>
+            <svg class="contactenos-cta-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none"
+              stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <button type="button" class="contactenos-subscribe-btn bebas" id="contactenos-subscribe-trigger">
+            SUSCRIBIRME AL LEGADO
+          </button>
+        </div>
+
+        <!-- Canales oficiales -->
+        <div class="contactenos-socials-wrap">
+          <span class="contactenos-socials-label bebas">CANALES OFICIALES</span>
+          <nav class="contactenos-socials" aria-label="Canales oficiales de El General">
+            <a href="https://www.youtube.com/@elgeneral-oficial" target="_blank" rel="noopener noreferrer"
+              class="contactenos-social-pill" aria-label="YouTube oficial">
+              <img src="./youtube.svg" alt="YouTube" />
+            </a>
+            <a href="https://www.instagram.com/elgeneraloficial/" target="_blank" rel="noopener noreferrer"
+              class="contactenos-social-pill" aria-label="Instagram oficial">
+              <img src="./instagram.svg" alt="Instagram" />
+            </a>
+            <a href="https://www.tiktok.com/@el_general.oficial" target="_blank" rel="noopener noreferrer"
+              class="contactenos-social-pill" aria-label="TikTok oficial">
+              <img src="./tiktok.svg" alt="TikTok" />
+            </a>
+            <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" target="_blank"
+              rel="noopener noreferrer" class="contactenos-social-pill" aria-label="Spotify oficial">
+              <img src="./spotify.svg" alt="Spotify" />
+            </a>
+            <a href="https://music.apple.com/us/artist/el-general/332027" target="_blank" rel="noopener noreferrer"
+              class="contactenos-social-pill" aria-label="Apple Music oficial">
+              <img src="./apple.svg" alt="Apple Music" />
+            </a>
+          </nav>
+        </div>
       </div>
     </div>
   </section>

@@ -22,6 +22,24 @@
   overflow: hidden;
   user-select: none;
   -webkit-user-select: none;
+  --cuartel-scroll-dim: 0;
+}
+
+/* Oscurecimiento progresivo al hacer scroll hacia abajo saliendo del Cuartel */
+.cuartel-home::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 260;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.96) 0%,
+    rgba(0, 0, 0, 0.9) 60%,
+    #0c0c0c 100%
+  );
+  opacity: var(--cuartel-scroll-dim, 0);
+  pointer-events: none;
+  will-change: opacity;
 }
 
 /* ─── PRELOADER DE LA ESCENA (Keyframes sincronizados 4.5s) ─────────────── */
@@ -250,7 +268,9 @@
 }
 
 .cuartel-home.is-loading .cuartel-drag-hint,
-.cuartel-home.is-playing-intro .cuartel-drag-hint {
+.cuartel-home.is-playing-intro .cuartel-drag-hint,
+.cuartel-home.is-loading .cuartel-dock,
+.cuartel-home.is-playing-intro .cuartel-dock {
   opacity: 0 !important;
   pointer-events: none;
 }
@@ -618,47 +638,139 @@ body.cuartel-intro-active #avatar-guide {
   line-height: 0.95;
 }
 
-/* ─── OBJETOS INTERACTIVOS Y HOVERS ─────────────────────────────────────── */
+/* ─── OBJETOS INTERACTIVOS, HOTSPOTS Y HOVERS ──────────────────────────── */
+.cuartel-ambient-light {
+  position: absolute;
+  inset: 0;
+  z-index: 185;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      26% 42% at 6% 42%,
+      rgba(255, 208, 128, 0.14) 0%,
+      rgba(255, 190, 96, 0.04) 48%,
+      transparent 76%
+    ),
+    radial-gradient(
+      340px circle at var(--cx, 50%) var(--cy, 50%),
+      rgba(255, 225, 173, 0.11) 0%,
+      rgba(242, 196, 121, 0.03) 45%,
+      transparent 72%
+    );
+  opacity: 0.85;
+  transition: opacity 0.4s ease;
+}
+
 .cuartel-item--interactive {
   cursor: pointer;
   text-decoration: none;
   outline: none;
+  transition: opacity 0.35s ease, filter 0.35s ease;
 }
 
-/* Resplandor #ffe1ad al 75% de opacidad con difuminado de 5px */
+/* Atenuar sutilmente los demás objetos al enfocar uno (efecto aventura interactiva) */
+.cuartel-scene.has-item-hover .cuartel-item--interactive:not(:hover):not(.is-highlighted):not(.is-active) {
+  opacity: 0.72;
+}
+
+/* Punto dorado pulsante (beacon) para indicar que el objeto es clicable */
+.cuartel-item--interactive::after {
+  content: '';
+  position: absolute;
+  top: 46%;
+  left: 50%;
+  width: clamp(10px, calc(var(--scene-w) * 0.0085), 16px);
+  height: clamp(10px, calc(var(--scene-w) * 0.0085), 16px);
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff3d4 0%, #f2c479 58%, rgba(242, 196, 121, 0) 100%);
+  box-shadow:
+    0 0 0 0 rgba(242, 196, 121, 0.72),
+    0 0 12px rgba(255, 225, 173, 0.85);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  z-index: 3;
+  animation: cuartelHotspotPulse 2.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.cuartel-item--interactive:nth-of-type(even)::after {
+  animation-delay: 1.1s;
+}
+
+@keyframes cuartelHotspotPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(242, 196, 121, 0.72), 0 0 10px rgba(255, 225, 173, 0.8);
+    opacity: 0.88;
+  }
+  70% {
+    box-shadow: 0 0 0 16px rgba(242, 196, 121, 0), 0 0 16px rgba(255, 225, 173, 0.95);
+    opacity: 0.95;
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(242, 196, 121, 0), 0 0 10px rgba(255, 225, 173, 0.75);
+    opacity: 0.75;
+  }
+}
+
+.cuartel-item--interactive:hover::after,
+.cuartel-item--interactive:focus-visible::after,
+.cuartel-item--interactive.is-highlighted::after,
+.cuartel-item--interactive.is-active::after {
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(1.6);
+  animation: none;
+}
+
+/* Resplandor cálido y elevación suave al pasar el cursor o resaltar desde el dock */
 .cuartel-item--interactive:hover .cuartel-img,
 .cuartel-item--interactive:focus-visible .cuartel-img,
+.cuartel-item--interactive.is-highlighted .cuartel-img,
 .cuartel-item--interactive.is-active .cuartel-img {
-  filter: drop-shadow(0 0 5px rgba(255, 225, 173, 0.75))
-          drop-shadow(0 0 8px rgba(255, 225, 173, 0.45));
+  transform: translateY(-4px) scale(1.04);
+  filter: drop-shadow(0 0 8px rgba(255, 225, 173, 0.88))
+          drop-shadow(0 0 18px rgba(242, 196, 121, 0.52));
 }
 
 /* Texto superior de cada objeto interactivo */
 .cuartel-label {
   position: absolute;
   font-family: 'Bebas Neue', sans-serif;
-  color: #c49576;
-  font-size: calc(var(--scene-w) * 0.024);
-  line-height: 0.98;
-  letter-spacing: 0.03em;
+  color: #e6be8a;
+  font-size: calc(var(--scene-w) * 0.022);
+  line-height: 1;
+  letter-spacing: 0.05em;
   text-align: center;
   white-space: nowrap;
-  text-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.95),
-    0 0 12px rgba(0, 0, 0, 0.85);
-  opacity: 0.3; /* 30% cuando no tiene hover */
-  transition: opacity 0.3s ease, transform 0.3s ease, text-shadow 0.3s ease;
+  padding: calc(var(--scene-w) * 0.0022) calc(var(--scene-w) * 0.0065);
+  border-radius: 999px;
+  background: rgba(12, 10, 8, 0.45);
+  border: 1px solid rgba(242, 196, 121, 0.18);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95);
+  opacity: 0.62;
+  transition:
+    opacity 0.3s ease,
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    background 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease;
   pointer-events: auto;
-  z-index: 2;
+  z-index: 4;
 }
 
 .cuartel-item--interactive:hover .cuartel-label,
 .cuartel-item--interactive:focus-visible .cuartel-label,
+.cuartel-item--interactive.is-highlighted .cuartel-label,
 .cuartel-item--interactive.is-active .cuartel-label {
   opacity: 1;
-  text-shadow:
-    0 2px 8px rgba(0, 0, 0, 0.95),
-    0 0 10px rgba(255, 225, 173, 0.35);
+  color: #140f08;
+  background: linear-gradient(135deg, #ffe3b0 0%, #f2c479 60%, #e5a66f 100%);
+  border-color: rgba(255, 240, 208, 0.9);
+  text-shadow: none;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.72), 0 0 18px rgba(242, 196, 121, 0.55);
+  transform: translateX(-50%) translateY(-4px) scale(1.06);
 }
 
 /* ─── POSICIONES Y PROFUNDIDADES (Porcentajes sobre 1920 × 855) ─────────── */
@@ -934,6 +1046,7 @@ body.cuartel-intro-active #avatar-guide {
 
   .cuartel-drag-hint {
     display: inline-flex;
+    bottom: 72px;
   }
 }
 
@@ -1136,6 +1249,122 @@ body.cuartel-intro-active #avatar-guide {
   .cuartel-popup__icon {
     width: 38px;
     height: 38px;
+  }
+}
+
+/* ─── BARRA RÁPIDA INTERACTIVA (DOCK INFERIOR DEL CUARTEL) ──────────────── */
+.cuartel-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  z-index: 240;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  max-width: calc(100vw - 28px);
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(12, 10, 8, 0.78);
+  border: 1px solid rgba(242, 196, 121, 0.38);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  box-shadow:
+    0 12px 34px rgba(0, 0, 0, 0.75),
+    0 0 22px rgba(242, 196, 121, 0.12),
+    inset 0 1px 0 rgba(255, 232, 188, 0.18);
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+
+.cuartel-dock__hint {
+  font-size: 13px;
+  letter-spacing: 0.14em;
+  color: #f2c479;
+  padding: 0 8px 0 6px;
+  border-right: 1px solid rgba(242, 196, 121, 0.25);
+  white-space: nowrap;
+}
+
+.cuartel-dock__pills {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.cuartel-dock__pills::-webkit-scrollbar {
+  display: none;
+}
+
+.cuartel-dock__pill {
+  flex-shrink: 0;
+  padding: 6px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(242, 196, 121, 0.22);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(244, 238, 228, 0.88);
+  font-family: 'Roboto', sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  white-space: nowrap;
+  transition:
+    background 0.24s ease,
+    color 0.24s ease,
+    border-color 0.24s ease,
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.24s ease;
+}
+
+.cuartel-dock__pill:hover,
+.cuartel-dock__pill:focus-visible,
+.cuartel-dock__pill.is-active {
+  background: linear-gradient(135deg, #ffe1ad 0%, #f2c479 55%, #e5a66f 100%);
+  border-color: transparent;
+  color: #140f08;
+  font-weight: 700;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(242, 196, 121, 0.42);
+}
+
+/* Pulido extra al popup: halo pulsante en el ícono y brillo en el botón Ir */
+.cuartel-popup__icon-wrap {
+  position: relative;
+}
+
+.cuartel-popup__icon-wrap::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  border: 1px solid rgba(242, 196, 121, 0.45);
+  animation: cuartelHotspotPulse 2.4s ease-out infinite;
+  pointer-events: none;
+}
+
+@media (max-width: 920px) {
+  .cuartel-dock__hint {
+    display: none;
+  }
+
+  .cuartel-dock {
+    padding: 6px 10px;
+    bottom: 12px;
+  }
+
+  .cuartel-dock__pill {
+    padding: 6px 11px;
+    font-size: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cuartel-item--interactive::after,
+  .cuartel-popup__icon-wrap::after {
+    animation: none;
   }
 }
 

@@ -73,31 +73,120 @@
     }
   });
 
-  /* ── 3. Stagger dinámico para las cards del Blog (#blog-cards-grid) ── */
+  /* ── 3. Stagger dinámico + explosión dorada para las cards del Blog (#blog-cards-grid) ── */
   const blogGrid = document.getElementById('blog-cards-grid');
   if (blogGrid) {
     blogGrid.setAttribute('data-reveal-stagger', '');
+    const BURST_STEP_MS = 220;
+
+    function spawnBlogCardExplosion(card) {
+      if (!card || REDUCED_MOTION) return;
+      const fx = document.createElement('div');
+      fx.className = 'blog-burst-fx';
+      fx.style.left = `${card.offsetLeft + card.offsetWidth / 2}px`;
+      fx.style.top = `${card.offsetTop + card.offsetHeight / 2}px`;
+
+      const flash = document.createElement('span');
+      flash.className = 'blog-burst-flash';
+      fx.appendChild(flash);
+
+      const ring = document.createElement('span');
+      ring.className = 'blog-burst-ring';
+      fx.appendChild(ring);
+
+      const sparkCount = 12;
+      for (let i = 0; i < sparkCount; i++) {
+        const spark = document.createElement('span');
+        spark.className = 'blog-burst-spark';
+        const angle = (Math.PI * 2 * i) / sparkCount + (i % 2 ? 0.16 : -0.14);
+        const dist = 62 + (i % 3) * 32;
+        const size = 5 + (i % 3) * 2.5;
+        spark.style.setProperty('--sx', `${(Math.cos(angle) * dist).toFixed(1)}px`);
+        spark.style.setProperty('--sy', `${(Math.sin(angle) * dist).toFixed(1)}px`);
+        spark.style.setProperty('--spark-size', `${size}px`);
+        fx.appendChild(spark);
+      }
+
+      blogGrid.appendChild(fx);
+      setTimeout(() => fx.remove(), 860);
+    }
+
+    function triggerBlogBursts() {
+      const cards = Array.from(blogGrid.querySelectorAll('.blog-card'));
+      cards.forEach((card, idx) => {
+        if (card.dataset.burstPlayed === '1') return;
+        card.dataset.burstPlayed = '1';
+        const delay = idx * BURST_STEP_MS;
+        card.style.setProperty('--reveal-delay', `${delay}ms`);
+
+        if (REDUCED_MOTION) {
+          card.classList.add('has-bursted');
+          return;
+        }
+
+        setTimeout(() => {
+          spawnBlogCardExplosion(card);
+        }, delay + 40);
+
+        // Al terminar el keyframe, liberar transform para que hover funcione fluido
+        setTimeout(() => {
+          card.classList.add('has-bursted');
+        }, delay + 860);
+      });
+    }
 
     const applyBlogStagger = () => {
-      Array.from(blogGrid.children).forEach((card, idx) => {
-        card.style.setProperty('--reveal-delay', `${idx * 140}ms`);
+      Array.from(blogGrid.querySelectorAll('.blog-card')).forEach((card, idx) => {
+        card.style.setProperty('--reveal-delay', `${idx * BURST_STEP_MS}ms`);
       });
     };
 
-    applyBlogStagger();
-    if (REDUCED_MOTION) {
-      blogGrid.classList.add('is-revealed');
-    } else {
-      observer.observe(blogGrid);
-      const mut = new MutationObserver(() => {
-        applyBlogStagger();
-        const rect = blogGrid.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.86) {
-          requestAnimationFrame(() => blogGrid.classList.add('is-revealed'));
-        }
-      });
-      mut.observe(blogGrid, { childList: true });
+    let isObservingBlog = false;
+    let hasRevealedBlog = false;
+
+    const blogObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (hasRevealedBlog || !entry.isIntersecting) return;
+          const cards = blogGrid.querySelectorAll('.blog-card');
+          if (cards.length === 0) return;
+
+          hasRevealedBlog = true;
+          blogGrid.classList.add('is-revealed');
+          triggerBlogBursts();
+          blogObserver.unobserve(blogGrid);
+        });
+      },
+      {
+        threshold: 0.22,
+        rootMargin: '0px 0px -12% 0px',
+      }
+    );
+
+    function armBlogObserverIfReady() {
+      if (hasRevealedBlog || isObservingBlog) return;
+      const cards = blogGrid.querySelectorAll('.blog-card');
+      if (cards.length === 0) return;
+
+      applyBlogStagger();
+      isObservingBlog = true;
+
+      if (REDUCED_MOTION) {
+        hasRevealedBlog = true;
+        blogGrid.classList.add('is-revealed');
+        triggerBlogBursts();
+      } else {
+        blogObserver.observe(blogGrid);
+      }
     }
+
+    armBlogObserverIfReady();
+
+    const mut = new MutationObserver(() => {
+      applyBlogStagger();
+      armBlogObserverIfReady();
+    });
+    mut.observe(blogGrid, { childList: true });
   }
 
   /* ── 4. Parallax sutil para el video de Contáctenos ────────────── */

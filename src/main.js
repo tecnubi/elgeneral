@@ -410,8 +410,59 @@ if (contactenosHomeEl && 'IntersectionObserver' in window) {
   contactenosHomeEl.classList.add('is-visible');
 }
 
-const contactenosCard = document.getElementById('contactenos-home-card');
-const contactenosCta  = document.getElementById('contactenos-home-cta');
+const contactenosCard      = document.getElementById('contactenos-home-card');
+const contactenosCta       = document.getElementById('contactenos-home-cta');
+const contactenosCtaLabel  = document.getElementById('contactenos-cta-label');
+const contactenosDesc      = document.getElementById('contactenos-home-desc');
+const contactenosSubBtn    = document.getElementById('contactenos-subscribe-trigger');
+const contactenosTopics    = [...document.querySelectorAll('.contactenos-topic-chip[data-topic]')];
+
+const CONTACT_TOPICS_DATA = {
+  fan: {
+    desc: 'El Cuartel Musical está abierto para ti. Envía tu saludo, comparte cómo la música de El General marcó tu vida o deja tu mensaje para el equipo oficial.',
+    cta: 'ENVIAR MENSAJE AL CUARTEL',
+    href: './contactanos.html?motivo=fan'
+  },
+  prensa: {
+    desc: '¿Medios, entrevistas, documentales o archivo histórico? Conéctate directamente con el equipo oficial de prensa y legado de El General.',
+    cta: 'ENVIAR SOLICITUD DE PRENSA',
+    href: './contactanos.html?motivo=prensa'
+  },
+  colaboracion: {
+    desc: 'Propuestas musicales, tributos, licencias o alianzas culturales. Cuéntanos tu proyecto para evaluarlo junto al equipo oficial.',
+    cta: 'PROPONER COLABORACIÓN',
+    href: './contactanos.html?motivo=colaboracion'
+  }
+};
+
+contactenosTopics.forEach((chip) => {
+  chip.addEventListener('click', () => {
+    const key = chip.dataset.topic;
+    const info = CONTACT_TOPICS_DATA[key];
+    if (!info) return;
+
+    contactenosTopics.forEach((btn) => {
+      const active = btn === chip;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-selected', active ? 'true' : 'false');
+    });
+
+    if (contactenosDesc) {
+      contactenosDesc.classList.add('is-switching');
+      setTimeout(() => {
+        contactenosDesc.textContent = info.desc;
+        contactenosDesc.classList.remove('is-switching');
+      }, 160);
+    }
+
+    if (contactenosCtaLabel) contactenosCtaLabel.textContent = info.cta;
+    if (contactenosCta) contactenosCta.setAttribute('href', info.href);
+  });
+});
+
+if (contactenosSubBtn) {
+  contactenosSubBtn.addEventListener('click', openSubscribeModal);
+}
 
 if (contactenosHomeEl && contactenosCta) {
   const setCtaHover = (active) => contactenosHomeEl.classList.toggle('is-cta-hover', active);
