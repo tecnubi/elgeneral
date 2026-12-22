@@ -28,6 +28,8 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
   const btnSound       = document.getElementById('cuartel-intro-sound');
   const btnSoundText   = document.getElementById('cuartel-intro-sound-text');
   const btnSkip        = document.getElementById('cuartel-intro-skip');
+  const chkDontShow    = document.getElementById('cuartel-intro-dont-show');
+  const SKIP_INTRO_KEY = 'el_general_skip_intro';
 
   if (!viewport || !scene) return;
 
@@ -55,16 +57,56 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
     });
   }
 
+  function shouldSkipIntro() {
+    try {
+      return localStorage.getItem(SKIP_INTRO_KEY) === '1';
+    } catch {
+      return false;
+    }
+  }
+
+  function setSkipIntro(skip) {
+    try {
+      if (skip) {
+        localStorage.setItem(SKIP_INTRO_KEY, '1');
+      } else {
+        localStorage.removeItem(SKIP_INTRO_KEY);
+      }
+    } catch {
+      // Ignorar si el almacenamiento está restringido
+    }
+  }
+
   // ─── FLUJO: PRELOADER CON LOGO -> VIDEO INTRO -> ESCENA HOME ───────────
   function initPreloaderAndIntro() {
-    const images      = Array.from(scene.querySelectorAll('img.cuartel-img'));
-    const hasVideo    = Boolean(introVideo);
-    const totalAssets = images.length + (hasVideo ? 1 : 0);
-    let loadedCount   = 0;
-    let preloaderDone = false;
-    let introFinished = false;
-    let introFading   = false;
+    const skipIntroStored     = shouldSkipIntro();
+    const images              = Array.from(scene.querySelectorAll('img.cuartel-img'));
+    const hasVideo            = Boolean(introVideo) && !skipIntroStored;
+    const totalAssets         = images.length + (hasVideo ? 1 : 0);
+    let loadedCount           = 0;
+    let preloaderDone         = false;
+    let introFinished         = false;
+    let introFading           = false;
+    let introLoadedNotified   = false;
     const INTRO_FADEOUT_SECONDS = 3;
+
+    if (chkDontShow) {
+      chkDontShow.checked = skipIntroStored;
+      chkDontShow.addEventListener('change', () => {
+        setSkipIntro(chkDontShow.checked);
+      });
+    }
+
+    function notifyIntroLoaded() {
+      if (introLoadedNotified) return;
+      introLoadedNotified = true;
+      window.dispatchEvent(new CustomEvent('cuartel:intro-loaded'));
+    }
+
+    if (skipIntroStored && introVideo) {
+      introVideo.removeAttribute('src');
+      introVideo.preload = 'none';
+    }
 
     if (cuartelHome) {
       cuartelHome.classList.add('is-playing-intro');
@@ -121,6 +163,7 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
         }
         if (preloader) preloader.classList.add('is-loaded');
         document.body.classList.remove('cuartel-intro-active');
+        notifyIntroLoaded();
         window.dispatchEvent(new CustomEvent('cuartel:scene-ready'));
       });
     }
@@ -138,7 +181,7 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
         if (preloader) preloader.classList.add('is-loaded');
       });
 
-      if (introFinished || !introVideo || !introContainer ||
+      if (skipIntroStored || introFinished || !introVideo || !introContainer ||
           window.scrollY > window.innerHeight * 0.4 ||
           (window.location.hash && window.location.hash !== '#cuartel-home')) {
         finishIntroAndShowScene();
@@ -163,11 +206,12 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
     }
 
     // 1. Seguimiento de carga del video intro.webm
-    if (introVideo) {
+    if (introVideo && !skipIntroStored) {
       let videoCounted = false;
       const markVideoReady = () => {
         if (videoCounted) return;
         videoCounted = true;
+        notifyIntroLoaded();
         onAssetLoaded();
       };
 
@@ -705,5 +749,61 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
     window.addEventListener('scroll', scheduleCuartelDim, { passive: true });
     window.addEventListener('resize', scheduleCuartelDim, { passive: true });
     updateCuartelScrollDim();
+
+    // ─── REINICIAR ESCENA AL SALIR Y RE-PRESENTAR AL VOLVER A ENTRAR ─────
+    if ('IntersectionObserver' in window) {
+      let hasLeftCuartel = false;
+      let reenterTimer = null;
+
+      function resetCuartelToInitialState() {
+        stopMomentum();
+        closeCuartelPopup({ navigating: true });
+
+        // Limpiar resaltados y hover activos
+        scene.classList.remove('has-item-hover');
+        interactiveItems.forEach((el) => el.classList.remove('is-highlighted', 'is-active'));
+        dockPills.forEach((pill) => pill.classList.remove('is-active'));
+
+        // Restablecer posición horizontal centrada e indicador de arrastre
+        initialCenterScroll = null;
+        centerScene();
+        hintDismissed = false;
+        if (dragHint) {
+          dragHint.classList.remove('is-hidden');
+        }
+
+        // Preparar estado inicial para la animación de re-entrada
+        cuartelHome.classList.remove('is-reentering');
+        cuartelHome.classList.add('is-reset-pending');
+      }
+
+      const cuartelVisibilityObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (!entry.isIntersecting) {
+              if (!hasLeftCuartel && !cuartelHome.classList.contains('is-loading') && !cuartelHome.classList.contains('is-playing-intro')) {
+                hasLeftCuartel = true;
+                resetCuartelToInitialState();
+              }
+            } else if (hasLeftCuartel) {
+              hasLeftCuartel = false;
+              centerScene();
+
+              if (reenterTimer) clearTimeout(reenterTimer);
+              requestAnimationFrame(() => {
+                cuartelHome.classList.remove('is-reset-pending');
+                cuartelHome.classList.add('is-reentering');
+                reenterTimer = setTimeout(() => {
+                  cuartelHome.classList.remove('is-reentering');
+                }, 950);
+              });
+            }
+          });
+        },
+        { threshold: 0.04 }
+      );
+
+      cuartelVisibilityObserver.observe(cuartelHome);
+    }
   }
 })();

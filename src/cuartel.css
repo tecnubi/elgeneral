@@ -373,6 +373,56 @@ body.cuartel-intro-active #avatar-guide {
   transform: translateY(-2px);
 }
 
+.cuartel-intro__btn--skip {
+  background: rgba(242, 196, 121, 0.92);
+  color: #0c0c0c;
+  border: 2px solid #ffe4ae;
+  font-weight: 700;
+  padding: 11px 22px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65), 0 0 18px rgba(242, 196, 121, 0.45);
+}
+
+.cuartel-intro__btn--skip:hover,
+.cuartel-intro__btn--skip:focus-visible {
+  background: #ffe4ae;
+  color: #000000;
+  border-color: #ffffff;
+  box-shadow: 0 8px 28px rgba(0, 0, 0, 0.72), 0 0 24px rgba(242, 196, 121, 0.65);
+}
+
+.cuartel-intro__dont-show {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 14px;
+  border-radius: 999px;
+  background: rgba(12, 12, 12, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 0 4px 18px rgba(0, 0, 0, 0.5);
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.cuartel-intro__dont-show:hover {
+  border-color: rgba(242, 196, 121, 0.65);
+  color: #f2c479;
+}
+
+.cuartel-intro__checkbox {
+  width: 15px;
+  height: 15px;
+  margin: 0;
+  accent-color: #f2c479;
+  cursor: pointer;
+}
+
 .cuartel-intro__icon {
   width: 17px;
   height: 17px;
@@ -930,73 +980,168 @@ body.cuartel-intro-active #avatar-guide {
   transform: translateX(-50%);
 }
 
-/* ─── INDICADOR DE DESLIZAMIENTO (Pantallas verticales) ─────────────────── */
+/* ─── INDICADOR DINÁMICO DE DESLIZAMIENTO (Pantallas verticales) ────────── */
 .cuartel-drag-hint {
   display: none;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
   position: absolute;
   bottom: 22px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 250;
-  background: rgba(12, 12, 12, 0.82);
-  border: 1px solid rgba(242, 196, 121, 0.45);
-  backdrop-filter: blur(6px);
-  -webkit-backdrop-filter: blur(6px);
-  color: #f2c479;
-  padding: 9px 18px;
-  border-radius: 999px;
+  background: linear-gradient(155deg, rgba(22, 17, 10, 0.9) 0%, rgba(10, 9, 8, 0.88) 100%);
+  border: 1px solid rgba(242, 196, 121, 0.62);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #f6d08d;
+  padding: 10px 18px 9px;
+  border-radius: 18px;
   font-family: 'Roboto', sans-serif;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0.04em;
-  align-items: center;
-  gap: 10px;
-  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.65);
+  box-shadow:
+    0 8px 28px rgba(0, 0, 0, 0.72),
+    0 0 22px rgba(242, 196, 121, 0.22),
+    inset 0 1px 0 rgba(255, 232, 185, 0.25);
   pointer-events: none;
   transition: opacity 0.45s ease, transform 0.45s ease;
   white-space: nowrap;
+  animation: cuartelHintDrift 3.2s ease-in-out infinite;
 }
 
 .cuartel-drag-hint.is-hidden {
   opacity: 0;
-  transform: translateX(-50%) translateY(10px);
+  animation: none;
+  transform: translateX(-50%) translateY(12px);
 }
 
-.cuartel-drag-hint__arrow {
-  display: inline-block;
-  font-size: 16px;
-  line-height: 1;
-  animation: cuartelArrowPulse 1.6s ease-in-out infinite;
+.cuartel-drag-hint__row {
+  display: flex;
+  align-items: center;
+  gap: 9px;
 }
 
-.cuartel-drag-hint__arrow--left {
-  animation-name: cuartelArrowLeft;
+.cuartel-drag-hint__text {
+  color: #fff3db;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
 }
 
-.cuartel-drag-hint__arrow--right {
-  animation-name: cuartelArrowRight;
+.cuartel-drag-hint__chevrons {
+  display: inline-flex;
+  align-items: center;
+  color: #f2c479;
+}
+
+.cuartel-drag-hint__chevrons svg {
+  width: 15px;
+  height: 15px;
+}
+
+.cuartel-drag-hint__chevrons svg + svg {
+  margin-left: -8px;
+}
+
+.cuartel-drag-hint__chevrons--left svg:nth-child(2) {
+  animation: cuartelChevronLeft 1.5s ease-in-out infinite;
+}
+.cuartel-drag-hint__chevrons--left svg:nth-child(1) {
+  animation: cuartelChevronLeft 1.5s ease-in-out 0.2s infinite;
+}
+
+.cuartel-drag-hint__chevrons--right svg:nth-child(1) {
+  animation: cuartelChevronRight 1.5s ease-in-out infinite;
+}
+.cuartel-drag-hint__chevrons--right svg:nth-child(2) {
+  animation: cuartelChevronRight 1.5s ease-in-out 0.2s infinite;
 }
 
 .cuartel-drag-hint__icon {
-  width: 18px;
-  height: 18px;
+  width: 19px;
+  height: 19px;
   flex-shrink: 0;
-  animation: cuartelHandSway 1.8s ease-in-out infinite;
+  color: #f2c479;
+  filter: drop-shadow(0 0 6px rgba(242, 196, 121, 0.55));
+  animation: cuartelHandSway 2.2s ease-in-out infinite;
+}
+
+.cuartel-drag-hint__track {
+  position: relative;
+  width: 112px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(242, 196, 121, 0.2);
+  overflow: hidden;
+}
+
+.cuartel-drag-hint__thumb {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 34px;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, rgba(242, 196, 121, 0.35), #ffe2a8, rgba(242, 196, 121, 0.35));
+  box-shadow: 0 0 10px rgba(242, 196, 121, 0.75);
+  animation: cuartelTrackGlide 2.2s ease-in-out infinite;
+}
+
+@keyframes cuartelHintDrift {
+  0%, 100% {
+    transform: translateX(calc(-50% - 10px));
+  }
+  50% {
+    transform: translateX(calc(-50% + 10px));
+  }
 }
 
 @keyframes cuartelHandSway {
-  0%, 100% { transform: translateX(-4px); }
-  50% { transform: translateX(4px); }
+  0%, 100% { transform: translateX(-6px) rotate(-8deg); }
+  50% { transform: translateX(6px) rotate(8deg); }
 }
 
-@keyframes cuartelArrowLeft {
-  0%, 100% { transform: translateX(0); opacity: 0.55; }
-  50% { transform: translateX(-4px); opacity: 1; }
+@keyframes cuartelTrackGlide {
+  0%, 100% { transform: translateX(calc(-50% - 34px)); }
+  50% { transform: translateX(calc(-50% + 34px)); }
 }
 
-@keyframes cuartelArrowRight {
-  0%, 100% { transform: translateX(0); opacity: 0.55; }
-  50% { transform: translateX(4px); opacity: 1; }
+@keyframes cuartelChevronLeft {
+  0%, 100% { transform: translateX(0); opacity: 0.35; }
+  50% { transform: translateX(-5px); opacity: 1; }
+}
+
+@keyframes cuartelChevronRight {
+  0%, 100% { transform: translateX(0); opacity: 0.35; }
+  50% { transform: translateX(5px); opacity: 1; }
+}
+
+/* Estado de reinicio al salir y volver a entrar a #cuartel-home */
+.cuartel-home.is-reset-pending .cuartel-scene {
+  opacity: 0.25;
+  transform: scale(1.03);
+  transition: none;
+}
+
+.cuartel-home.is-reset-pending .cuartel-title,
+.cuartel-home.is-reset-pending .cuartel-dock {
+  opacity: 0;
+  transform: translate(-50%, 14px);
+  transition: none;
+}
+
+.cuartel-home.is-reentering .cuartel-scene {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.cuartel-home.is-reentering .cuartel-title,
+.cuartel-home.is-reentering .cuartel-dock {
+  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.12s,
+              transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.12s;
 }
 
 /* ─── REGLAS RESPONSIVE: HORIZONTAL VS VERTICAL ─────────────────────────── */

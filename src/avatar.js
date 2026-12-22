@@ -109,8 +109,21 @@ const videoHistoria  = new URL('../avatar/historia.webm', import.meta.url).href;
     }
   }
 
+  /* ── Carga diferida del video del avatar (tras la intro) ── */
+  let avatarVideoLoaded = false;
+
+  function ensureAvatarVideoLoaded() {
+    if (!avatarVideo || avatarVideoLoaded) return;
+    avatarVideoLoaded = true;
+    const targetSrc = currentVideoUrl || avatarVideo.dataset.src || DEFAULT_VIDEO;
+    avatarVideo.src = targetSrc;
+    avatarVideo.muted = true;
+    avatarVideo.load();
+  }
+
   /* ── Asegurar carga de video antes de mostrar avatar ── */
   function whenAvatarVideoReady(callback) {
+    ensureAvatarVideoLoaded();
     if (!avatarVideo || avatarVideo.readyState >= 3) {
       callback();
       return;
@@ -166,6 +179,7 @@ const videoHistoria  = new URL('../avatar/historia.webm', import.meta.url).href;
     if (nextVideoUrl === currentVideoUrl) return;
 
     currentVideoUrl = nextVideoUrl;
+    avatarVideoLoaded = true;
     avatarVideo.src = nextVideoUrl;
     avatarVideo.muted = true;
     avatarVideo.load();
@@ -357,8 +371,9 @@ const videoHistoria  = new URL('../avatar/historia.webm', import.meta.url).href;
     avatarGuide.classList.add('is-open');
     avatarGuide.setAttribute('aria-hidden', 'false');
 
-    // Asegurar reproducción del video WebM sin audio
+    // Asegurar carga y reproducción del video WebM sin audio
     if (avatarVideo) {
+      ensureAvatarVideoLoaded();
       avatarVideo.muted = true;
       avatarVideo.play().catch(() => {});
     }
@@ -535,10 +550,15 @@ const videoHistoria  = new URL('../avatar/historia.webm', import.meta.url).href;
     (cuartelHomeEl && (cuartelHomeEl.classList.contains('is-loading') || cuartelHomeEl.classList.contains('is-playing-intro')));
 
   if (isWaitingForIntro) {
+    window.addEventListener('cuartel:intro-loaded', () => {
+      ensureAvatarVideoLoaded();
+    }, { once: true });
     window.addEventListener('cuartel:scene-ready', () => {
+      ensureAvatarVideoLoaded();
       startInitialTimer();
     }, { once: true });
   } else {
+    ensureAvatarVideoLoaded();
     startInitialTimer();
   }
 
@@ -571,6 +591,7 @@ const videoHistoria  = new URL('../avatar/historia.webm', import.meta.url).href;
         avatarGuide.classList.add('is-open');
         avatarGuide.setAttribute('aria-hidden', 'false');
         if (avatarVideo) {
+          ensureAvatarVideoLoaded();
           avatarVideo.muted = true;
           avatarVideo.play().catch(() => {});
         }
