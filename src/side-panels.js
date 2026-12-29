@@ -1,7 +1,5 @@
 /* ═══════════════════════════════════════════════════════
-   SIDE PANELS — Al Lector & Nuevo Tema
-   Agrega este bloque al final de main.js
-   (o impórtalo como módulo aparte)
+   SIDE PANELS — Al Lector, Nuevo Tema & Tienda El General
    ═══════════════════════════════════════════════════════ */
 
 (function () {
@@ -13,19 +11,58 @@
   const closeLeft  = document.getElementById('close-lector');
   const closeRight = document.getElementById('close-tema');
 
-  const btnNotif   = document.getElementById('btn-notificacion');
-  const panelNotif = document.getElementById('panel-notificacion');
-  const closeNotif = document.getElementById('close-notificacion');
+  const btnNotif    = document.getElementById('btn-notificacion');
+  const panelNotif  = document.getElementById('panel-notificacion');
+  const closeNotif  = document.getElementById('close-notificacion');
   const btnVerNotif = document.getElementById('btn-ver-notif');
 
+  const btnTienda         = document.getElementById('btn-tienda');
+  const panelTienda       = document.getElementById('panel-tienda');
+  const closeTienda       = document.getElementById('close-tienda');
+  const tiendaVideo       = document.getElementById('tienda-video');
+  const tiendaAudioToggle = document.getElementById('tienda-audio-toggle');
+  const tiendaExpandBtn   = document.getElementById('tienda-expand-btn');
+
+  const tiendaModal      = document.getElementById('tienda-video-modal');
+  const tiendaModalClose = document.getElementById('tienda-modal-close');
+  const tiendaModalVideo = document.getElementById('tienda-modal-video');
+
+  const triggerSection   = document.getElementById('sobre-general');
+
   /* ── Estado ──────────────────────────────────────── */
-  let leftOpen  = false;
-  let rightOpen = false;
-  let notifOpen = false;
-  let scrollLock = false;  // evita disparos múltiples durante animación
+  let leftOpen         = false;
+  let rightOpen        = false;
+  let notifOpen        = false;
+  let tiendaOpen       = false;
+  let tiendaModalOpen  = false;
+  let tiendaRevealed   = false;
+  let tiendaAutoOpened = false;
+  let tiendaVideoReady = false;
+  let tiendaModalReady = false;
+  let scrollLock       = false; // evita disparos múltiples durante animación
+  let lastScrollY      = window.scrollY;
 
   /* ── Helpers ─────────────────────────────────────── */
   const ANIM_DURATION = 450; // ms — debe coincidir con --panel-speed en CSS
+
+  function loadLazyVideo(videoEl, alreadyLoaded) {
+    if (!videoEl || alreadyLoaded) return true;
+    const src = videoEl.dataset.src;
+    if (!src) return false;
+    videoEl.src = src;
+    videoEl.load();
+    return true;
+  }
+
+  function updateAudioButton() {
+    if (!tiendaAudioToggle || !tiendaVideo) return;
+    const unmuted = !tiendaVideo.muted;
+    tiendaAudioToggle.classList.toggle('is-unmuted', unmuted);
+    tiendaAudioToggle.setAttribute('aria-pressed', unmuted ? 'true' : 'false');
+    const label = unmuted ? 'Silenciar video' : 'Activar audio';
+    tiendaAudioToggle.setAttribute('aria-label', label);
+    tiendaAudioToggle.setAttribute('title', label);
+  }
 
   function openLeft() {
     if (!panelLeft || !btnLector) return;
@@ -79,37 +116,206 @@
     if (cb) setTimeout(cb, ANIM_DURATION);
   }
 
-  /* ── Click botón izquierdo ───────────────────────── */
+  function openTienda() {
+    if (!panelTienda || !btnTienda) return;
+    panelTienda.classList.add('is-open');
+    panelTienda.setAttribute('aria-hidden', 'false');
+    btnTienda.classList.add('panel-open');
+    btnTienda.classList.remove('titilar-tienda');
+    tiendaOpen = true;
+
+    if (tiendaVideo) {
+      tiendaVideoReady = loadLazyVideo(tiendaVideo, tiendaVideoReady);
+      tiendaVideo.currentTime = 0;
+      tiendaVideo.play().catch(() => {
+        // Autoplay bloqueado — el usuario puede interactuar manualmente
+      });
+      updateAudioButton();
+    }
+  }
+
+  function closeTiendaPanel(cb) {
+    if (!panelTienda || !btnTienda) return;
+    panelTienda.classList.remove('is-open');
+    panelTienda.setAttribute('aria-hidden', 'true');
+    btnTienda.classList.remove('panel-open');
+    tiendaOpen = false;
+
+    if (tiendaVideo) {
+      tiendaVideo.pause();
+    }
+    if (cb) setTimeout(cb, ANIM_DURATION);
+  }
+
+  function openTiendaModal() {
+    if (!tiendaModal || !tiendaModalVideo) return;
+    if (tiendaVideo) tiendaVideo.pause();
+
+    tiendaModal.classList.add('is-open');
+    tiendaModal.setAttribute('aria-hidden', 'false');
+    tiendaModalOpen = true;
+    document.body.style.overflow = 'hidden';
+
+    tiendaModalReady = loadLazyVideo(tiendaModalVideo, tiendaModalReady);
+    tiendaModalVideo.currentTime = 0;
+    tiendaModalVideo.muted = false;
+    tiendaModalVideo.play().catch(() => {
+      // Si el navegador exige silencio para reproducir, reintentar en silencio
+      tiendaModalVideo.muted = true;
+      tiendaModalVideo.play().catch(() => {});
+    });
+  }
+
+  function closeTiendaModal() {
+    if (!tiendaModal || !tiendaModalOpen) return;
+    tiendaModal.classList.remove('is-open');
+    tiendaModal.setAttribute('aria-hidden', 'true');
+    tiendaModalOpen = false;
+    document.body.style.overflow = '';
+
+    if (tiendaModalVideo) {
+      tiendaModalVideo.pause();
+    }
+    if (tiendaOpen && tiendaVideo) {
+      tiendaVideo.play().catch(() => {});
+    }
+  }
+
+  function revealTiendaButton() {
+    if (!btnTienda || tiendaRevealed) return;
+    tiendaRevealed = true;
+    btnTienda.classList.add('is-revealed');
+    btnTienda.setAttribute('aria-hidden', 'false');
+    btnTienda.removeAttribute('tabindex');
+  }
+
+  function autoOpenTiendaPanel() {
+    if (!btnTienda || tiendaAutoOpened) return;
+    tiendaAutoOpened = true;
+    revealTiendaButton();
+
+    if (tiendaOpen) return;
+    if (leftOpen) {
+      closeLeftPanel(() => openTienda());
+    } else if (rightOpen) {
+      closeRightPanel(() => openTienda());
+    } else {
+      openTienda();
+    }
+  }
+
+  /* ── Disparador por scroll al pasar #sobre-general ─ */
+  if (btnTienda) {
+    if (triggerSection && 'IntersectionObserver' in window) {
+      const checkAlreadyPassed = () => {
+        const rect = triggerSection.getBoundingClientRect();
+        if (rect.top < window.innerHeight * 0.85) {
+          autoOpenTiendaPanel();
+          return true;
+        }
+        return false;
+      };
+
+      if (!checkAlreadyPassed()) {
+        const tiendaObserver = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.85) {
+                autoOpenTiendaPanel();
+                tiendaObserver.disconnect();
+              }
+            });
+          },
+          { threshold: 0.05 }
+        );
+        tiendaObserver.observe(triggerSection);
+      }
+    } else {
+      revealTiendaButton();
+    }
+  }
+
+  /* ── Click botón izquierdo (Al Lector) ───────────── */
   btnLector?.addEventListener('click', () => {
     if (leftOpen) {
       closeLeftPanel();
       return;
     }
-    if (rightOpen) {
-      // Primero cierra el derecho, luego abre el izquierdo
+    if (tiendaOpen) {
+      closeTiendaPanel(() => openLeft());
+    } else if (rightOpen) {
       closeRightPanel(() => openLeft());
     } else {
       openLeft();
     }
   });
 
-  /* ── Click botón derecho ─────────────────────────── */
+  /* ── Click botón derecho (Nuevo Tema) ────────────── */
   btnTema?.addEventListener('click', () => {
     if (rightOpen) {
       closeRightPanel();
       return;
     }
-    if (leftOpen) {
-      // Primero cierra el izquierdo, luego abre el derecho
+    if (tiendaOpen) {
+      closeTiendaPanel(() => openRight());
+    } else if (leftOpen) {
       closeLeftPanel(() => openRight());
     } else {
       openRight();
     }
   });
 
+  /* ── Click botón Tienda ──────────────────────────── */
+  btnTienda?.addEventListener('click', () => {
+    if (tiendaOpen) {
+      closeTiendaPanel();
+      return;
+    }
+    if (leftOpen) {
+      closeLeftPanel(() => openTienda());
+    } else if (rightOpen) {
+      closeRightPanel(() => openTienda());
+    } else {
+      openTienda();
+    }
+  });
+
+  /* ── Controles del video Tienda ──────────────────── */
+  tiendaAudioToggle?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    if (!tiendaVideo) return;
+    tiendaVideo.muted = !tiendaVideo.muted;
+    updateAudioButton();
+    if (tiendaVideo.paused) {
+      tiendaVideo.play().catch(() => {});
+    }
+  });
+
+  tiendaExpandBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    openTiendaModal();
+  });
+
+  /* ── Modal de video completo (480p) ──────────────── */
+  tiendaModalClose?.addEventListener('click', closeTiendaModal);
+  tiendaModal?.addEventListener('click', (e) => {
+    if (e.target === tiendaModal) closeTiendaModal();
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if (tiendaModalOpen) {
+        closeTiendaModal();
+      } else if (tiendaOpen) {
+        closeTiendaPanel();
+      }
+    }
+  });
+
   /* ── Botones ✕ ───────────────────────────────────── */
-  closeLeft?.addEventListener('click',  () => closeLeftPanel());
-  closeRight?.addEventListener('click', () => closeRightPanel());
+  closeLeft?.addEventListener('click',   () => closeLeftPanel());
+  closeRight?.addEventListener('click',  () => closeRightPanel());
+  closeTienda?.addEventListener('click', () => closeTiendaPanel());
   if (closeNotif) closeNotif.addEventListener('click', () => closeNotifPanel());
 
   /* ── Click botón notificación ────────────────────── */
@@ -121,6 +327,7 @@
       }
       if (leftOpen) closeLeftPanel();
       if (rightOpen) closeRightPanel();
+      if (tiendaOpen) closeTiendaPanel();
       openNotif();
     });
   }
@@ -133,13 +340,11 @@
   }
 
   /* ── Cerrar al hacer scroll ──────────────────────── */
-  let lastScrollY = window.scrollY;
-
   window.addEventListener('scroll', () => {
-    if (scrollLock) return;
+    if (scrollLock || tiendaModalOpen) return;
 
     const delta = Math.abs(window.scrollY - lastScrollY);
-    if (delta < 10) return;   // ignora micro-movimientos
+    if (delta < 10) return; // ignora micro-movimientos
     lastScrollY = window.scrollY;
 
     if (leftOpen) {
@@ -157,6 +362,6 @@
       closeNotifPanel();
       setTimeout(() => { scrollLock = false; }, ANIM_DURATION + 50);
     }
+    // El panel de Tienda permanece abierto hasta que el usuario lo cierre manualmente
   }, { passive: true });
-
 })();

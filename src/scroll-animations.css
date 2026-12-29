@@ -1,5 +1,6 @@
 /* ═══════════════════════════════════════════════════════════════════════════
-   SCROLL ANIMATIONS — Scroll Reveal, Scale Reveal & Stagger Elegante
+   SCROLL ANIMATIONS — Barra de Progreso, Coreografía de Entrada
+   (fade-up, fade-lift, clip-up, slide, scale, stagger) y Depth Scroll
    El General Legacy
    ═══════════════════════════════════════════════════════════════════════════ */
 
@@ -8,48 +9,143 @@
   [data-reveal-stagger] > * {
     opacity: 1 !important;
     transform: none !important;
+    clip-path: none !important;
     transition: none !important;
+    animation: none !important;
   }
+}
+
+/* ─── 0. BARRA DORADA DE PROGRESO DE SCROLL ─────────────────────────────── */
+.scroll-progress-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2.5px;
+  background: rgba(242, 196, 121, 0.12);
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+
+.scroll-progress-bar--fixed {
+  position: fixed;
+  top: 0;
+  bottom: auto;
+  z-index: 1050;
+}
+
+.scroll-progress-bar__fill {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #b67d22 0%, #f2c479 55%, #fff1c9 100%);
+  box-shadow: 0 0 12px rgba(242, 196, 121, 0.7);
 }
 
 /* ─── 1. SCROLL REVEAL (Fade + desplazamiento vertical) ────────────────── */
 [data-reveal="fade-up"] {
   opacity: 0;
-  transform: translate3d(0, 34px, 0);
+  transform: translate3d(0, 32px, 0);
   transition:
-    opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.75s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 [data-reveal="fade-up"].is-revealed {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+  will-change: auto;
 }
 
-/* ─── 2. SCALE REVEAL PARA TÍTULOS DORADOS ──────────────────────────────── */
+/* ─── 2. FADE-LIFT (Fade + elevación sutil + leve escala para cards/paneles) */
+[data-reveal="fade-lift"] {
+  opacity: 0;
+  transform: translate3d(0, 34px, 0) scale(0.96);
+  transition:
+    opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.88s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="fade-lift"].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
+}
+
+/* ─── 3. CLIP-UP EDITORIAL REVEAL (Máscara limpia en GPU) ──────────────── */
+[data-reveal="clip-up"] {
+  opacity: 0;
+  clip-path: inset(0 0 100% 0);
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1),
+    clip-path 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, clip-path, transform;
+}
+
+[data-reveal="clip-up"].is-revealed {
+  opacity: 1;
+  clip-path: inset(0 0 0% 0);
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* ─── 4. SLIDE DIRECCIONAL (Izquierda / Derecha) ───────────────────────── */
+[data-reveal="slide-left"] {
+  opacity: 0;
+  transform: translate3d(-28px, 14px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="slide-right"] {
+  opacity: 0;
+  transform: translate3d(28px, 14px, 0);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+[data-reveal="slide-left"].is-revealed,
+[data-reveal="slide-right"].is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  will-change: auto;
+}
+
+/* ─── 5. SCALE REVEAL PARA TÍTULOS DORADOS Y ESCENAS CENTRALES ─────────── */
 [data-reveal="scale"] {
   opacity: 0;
-  transform: translate3d(0, 22px, 0) scale(0.78);
+  transform: translate3d(0, 20px, 0) scale(0.86);
   transform-origin: center center;
   transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.82s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
 
 [data-reveal="scale"].is-revealed {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
 }
 
-/* ─── 3. STAGGER ANIMATION PARA GRUPOS DE CARDS Y ENCABEZADOS ───────────── */
+/* ─── 6. STAGGER ANIMATION PARA GRUPOS DE CARDS Y ENCABEZADOS ───────────── */
 [data-reveal-stagger] > * {
   opacity: 0;
-  transform: translate3d(0, 44px, 0) scale(0.93);
+  transform: translate3d(0, 34px, 0) scale(0.95);
   transition:
-    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
   transition-delay: var(--reveal-delay, 0ms);
   will-change: opacity, transform;
 }
@@ -57,6 +153,7 @@
 [data-reveal-stagger].is-revealed > * {
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+  will-change: auto;
 }
 
 /* Evitar que el delay de entrada afecte el hover de las cards ya reveladas */
@@ -66,7 +163,43 @@
   transition-delay: 0ms !important;
 }
 
-/* ─── 4. PARALLAX SUTIL EN CONTÁCTENOS ──────────────────────────────────── */
+/* ─── 7. DEPTH / CURTAIN SCROLL NATIVO (CSS Scroll-Driven Animations) ───── */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .sobre-general,
+    .anecdotas-section,
+    .historia-home-section,
+    .musica-home-section,
+    .blog-home-section,
+    .home-comments-section,
+    .contactenos-home-section {
+      animation: section-depth-glide linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+
+    @keyframes section-depth-glide {
+      0% {
+        opacity: 0.72;
+        transform: scale(0.985);
+      }
+      14% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      86% {
+        opacity: 1;
+        transform: scale(1);
+      }
+      100% {
+        opacity: 0.76;
+        transform: scale(0.985);
+      }
+    }
+  }
+}
+
+/* ─── 8. PARALLAX SUTIL EN CONTÁCTENOS ──────────────────────────────────── */
 .contactenos-home-video {
   height: 118%;
   transform: translate3d(0, var(--contactenos-parallax-y, -4%), 0);

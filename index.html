@@ -1511,6 +1511,86 @@
 
 
   <!-- ═══════════════════════════════════════════
+     PANEL IZQUIERDO — TIENDA EL GENERAL
+═══════════════════════════════════════════ -->
+
+  <!-- ── Botón fijo izquierdo (debajo de btn-lector, se despliega al pasar #sobre-general) ── -->
+  <button class="side-btn side-btn--left side-btn--tienda titilar-tienda" id="btn-tienda"
+    aria-label="Abrir Tienda El General" aria-hidden="true" tabindex="-1">
+    <span class="side-btn__badge" aria-hidden="true"></span>
+    <svg class="side-btn__icon" viewBox="0 0 24 24" fill="none" stroke="#f3bb33" stroke-width="1.9"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+      <line x1="3" y1="6" x2="21" y2="6"></line>
+      <path d="M16 10a4 4 0 0 1-8 0"></path>
+    </svg>
+  </button>
+
+  <!-- ── Panel deslizante izquierdo (máx 300px) ── -->
+  <div class="side-panel side-panel--left side-panel--tienda" id="panel-tienda" aria-hidden="true"
+    role="region" aria-label="Promoción Tienda El General">
+    <button class="side-panel__close" id="close-tienda" aria-label="Cerrar panel Tienda">✕</button>
+    <h2 class="side-panel__title bebas">TIENDA EL GENERAL</h2>
+    <p class="side-panel__subtitle roboto-italic accent">Merchandising Oficial</p>
+
+    <div class="tienda-panel__video-wrap">
+      <video class="tienda-panel__video" id="tienda-video" data-src="./tienda/tienda.webm"
+        playsinline loop muted preload="none"></video>
+
+      <button type="button" class="tienda-video-ctrl tienda-video-ctrl--audio" id="tienda-audio-toggle"
+        aria-label="Activar audio" aria-pressed="false" title="Activar audio">
+        <svg class="icon-muted" viewBox="0 0 24 24" width="15" height="15" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <line x1="23" y1="9" x2="17" y2="15"></line>
+          <line x1="17" y1="9" x2="23" y2="15"></line>
+        </svg>
+        <svg class="icon-unmuted" viewBox="0 0 24 24" width="15" height="15" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+        </svg>
+      </button>
+
+      <button type="button" class="tienda-video-ctrl tienda-video-ctrl--expand" id="tienda-expand-btn"
+        aria-label="Ver comercial en tamaño completo" title="Ver en tamaño completo">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
+          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <polyline points="15 3 21 3 21 9"></polyline>
+          <polyline points="9 21 3 21 3 15"></polyline>
+          <line x1="21" y1="3" x2="14" y2="10"></line>
+          <line x1="3" y1="21" x2="10" y2="14"></line>
+        </svg>
+      </button>
+    </div>
+
+    <a href="./tienda.html" target="_blank" rel="noopener noreferrer" class="side-panel__cta tienda-panel__cta">
+      Ir a Tienda
+    </a>
+  </div>
+
+  <!-- ── Modal video completo Tienda (480p) ── -->
+  <div class="tienda-modal-overlay" id="tienda-video-modal" aria-hidden="true" role="dialog"
+    aria-modal="true" aria-label="Comercial Tienda El General en tamaño completo">
+    <div class="tienda-modal">
+      <button type="button" class="tienda-modal__close" id="tienda-modal-close"
+        aria-label="Cerrar video de Tienda">✕</button>
+      <div class="tienda-modal__video-wrap">
+        <video class="tienda-modal__video" id="tienda-modal-video" data-src="./tienda/tienda480.mp4"
+          controls playsinline preload="none"></video>
+      </div>
+      <div class="tienda-modal__footer">
+        <span class="tienda-modal__title bebas">TIENDA EL GENERAL</span>
+        <a href="./tienda.html" target="_blank" rel="noopener noreferrer" class="side-panel__cta">
+          Ir a Tienda
+        </a>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ═══════════════════════════════════════════
      PANEL DERECHO — NUEVO TEMA
 ═══════════════════════════════════════════ -->
 
