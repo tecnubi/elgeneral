@@ -28,6 +28,8 @@
   const tiendaModalVideo = document.getElementById('tienda-modal-video');
 
   const triggerSection   = document.getElementById('sobre-general');
+  const autoOpenDelayMs  = parseInt(panelTienda?.dataset.autoOpenDelay || '', 10);
+  const closeTiendaOnScroll = panelTienda?.dataset.closeOnScroll === 'true';
 
   /* ── Estado ──────────────────────────────────────── */
   let leftOpen         = false;
@@ -123,6 +125,7 @@
     btnTienda.classList.add('panel-open');
     btnTienda.classList.remove('titilar-tienda');
     tiendaOpen = true;
+    lastScrollY = window.scrollY;
 
     if (tiendaVideo) {
       tiendaVideoReady = loadLazyVideo(tiendaVideo, tiendaVideoReady);
@@ -204,35 +207,60 @@
     }
   }
 
-  /* ── Disparador por scroll al pasar #sobre-general ─ */
-  if (btnTienda) {
-    if (triggerSection && 'IntersectionObserver' in window) {
-      const checkAlreadyPassed = () => {
-        const rect = triggerSection.getBoundingClientRect();
-        if (rect.top < window.innerHeight * 0.85) {
-          autoOpenTiendaPanel();
-          return true;
-        }
-        return false;
-      };
+  /* ── Disparador por scroll (IntersectionObserver) al pasar #sobre-general ─ */
+  if (btnTienda && triggerSection) {
+    const MIN_TIENDA_DELAY_MS = 7000;
+    const pageLoadTime = Date.now();
+    let hasUserScrolled = false;
 
-      if (!checkAlreadyPassed()) {
-        const tiendaObserver = new IntersectionObserver(
-          (entries) => {
-            entries.forEach((entry) => {
-              if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight * 0.85) {
-                autoOpenTiendaPanel();
-                tiendaObserver.disconnect();
-              }
-            });
-          },
-          { threshold: 0.05 }
-        );
-        tiendaObserver.observe(triggerSection);
+    const markScrolled = () => {
+      if (window.scrollY > 150) {
+        hasUserScrolled = true;
       }
-    } else {
-      revealTiendaButton();
+    };
+
+    const hasPassedMinDelay = () => (Date.now() - pageLoadTime) >= MIN_TIENDA_DELAY_MS;
+
+    const hasPassedTrigger = (rect) =>
+      rect.height > 0 && (rect.top <= 0 || rect.bottom <= window.innerHeight);
+
+    const tryAutoOpenTienda = (rect, observer) => {
+      if (tiendaAutoOpened || !hasUserScrolled || !hasPassedMinDelay()) return false;
+      if (!hasPassedTrigger(rect)) return false;
+
+      autoOpenTiendaPanel();
+      if (observer) observer.disconnect();
+      window.removeEventListener('scroll', onTiendaTriggerScroll);
+      return true;
+    };
+
+    let tiendaObserver = null;
+
+    const onTiendaTriggerScroll = () => {
+      markScrolled();
+      tryAutoOpenTienda(triggerSection.getBoundingClientRect(), tiendaObserver);
+    };
+
+    if ('IntersectionObserver' in window) {
+      tiendaObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            tryAutoOpenTienda(entry.boundingClientRect, tiendaObserver);
+          });
+        },
+        { threshold: [0, 0.25, 0.5, 0.75, 1] }
+      );
+
+      tiendaObserver.observe(triggerSection);
     }
+
+    window.addEventListener('scroll', onTiendaTriggerScroll, { passive: true });
+  } else if (btnTienda && Number.isFinite(autoOpenDelayMs) && autoOpenDelayMs > 0) {
+    setTimeout(() => {
+      autoOpenTiendaPanel();
+    }, autoOpenDelayMs);
+  } else if (btnTienda) {
+    revealTiendaButton();
   }
 
   /* ── Click botón izquierdo (Al Lector) ───────────── */
@@ -362,6 +390,10 @@
       closeNotifPanel();
       setTimeout(() => { scrollLock = false; }, ANIM_DURATION + 50);
     }
-    // El panel de Tienda permanece abierto hasta que el usuario lo cierre manualmente
+    if (tiendaOpen && closeTiendaOnScroll) {
+      scrollLock = true;
+      closeTiendaPanel();
+      setTimeout(() => { scrollLock = false; }, ANIM_DURATION + 50);
+    }
   }, { passive: true });
 })();

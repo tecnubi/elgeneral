@@ -21,7 +21,7 @@
   --border:   rgba(197,160,89,0.25);
   --border-focus: rgba(243,187,51,0.6);
   --grad-gold: linear-gradient(135deg, #fbe8ae 0%, #f9c837 50%, #e29627 100%);
-  --sidebar-w: 240px;
+  --sidebar-w: 268px;
   --radius: 10px;
 }
 
@@ -153,20 +153,52 @@ html, body, #root {
   border-right: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  padding: 24px 0;
+  padding: 20px 0 0;
   position: fixed;
   top: 0; left: 0; bottom: 0;
   z-index: 50;
+  overflow: hidden;
 }
 
 .admin-sidebar__logo {
-  padding: 0 20px 20px;
+  padding: 0 20px 16px;
   border-bottom: 1px solid var(--border);
-  margin-bottom: 20px;
+  flex-shrink: 0;
 }
 
 .admin-sidebar__logo img {
   height: 44px;
+}
+
+/* Área desplazable del menú acordeón */
+.admin-sidebar__scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 12px 10px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(197, 160, 89, 0.35) transparent;
+}
+
+.admin-sidebar__scroll::-webkit-scrollbar {
+  width: 6px;
+}
+
+.admin-sidebar__scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.admin-sidebar__scroll::-webkit-scrollbar-thumb {
+  background: rgba(197, 160, 89, 0.28);
+  border-radius: 999px;
+}
+
+.admin-sidebar__scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(243, 187, 51, 0.5);
 }
 
 .admin-sidebar__label {
@@ -178,13 +210,125 @@ html, body, #root {
   margin-bottom: 8px;
 }
 
+/* ── Acordeón de secciones del sidebar ── */
+.admin-accordion {
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.02);
+  overflow: hidden;
+  transition: border-color 0.2s, background 0.2s;
+  flex-shrink: 0;
+}
+
+.admin-accordion.is-open {
+  border-color: var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+.admin-accordion.is-active-section {
+  border-color: rgba(243, 187, 51, 0.35);
+}
+
+.admin-accordion__trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  background: none;
+  border: none;
+  color: var(--text-dim);
+  cursor: pointer;
+  padding: 11px 12px;
+  text-align: left;
+  transition: background 0.2s, color 0.2s;
+}
+
+.admin-accordion__trigger:hover {
+  background: var(--bg-hover);
+  color: #fff;
+}
+
+.admin-accordion.is-active-section .admin-accordion__trigger {
+  color: var(--accent);
+}
+
+.admin-accordion.is-open .admin-accordion__trigger {
+  color: #fff;
+}
+
+.admin-accordion.is-open.is-active-section .admin-accordion__trigger {
+  color: var(--accent);
+}
+
+.admin-accordion__title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  flex: 1;
+}
+
+.admin-accordion__icon {
+  font-size: 0.95rem;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.admin-accordion__text {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 0.88rem;
+  letter-spacing: 1.2px;
+  line-height: 1.15;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-accordion__meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.admin-accordion__chevron {
+  color: var(--text-dim);
+  transform: rotate(-90deg);
+  transition: transform 0.22s ease, color 0.2s ease;
+}
+
+.admin-accordion.is-open .admin-accordion__chevron {
+  transform: rotate(0deg);
+  color: var(--accent);
+}
+
+.admin-accordion__panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 0.22s ease, opacity 0.18s ease;
+}
+
+.admin-accordion.is-open .admin-accordion__panel {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.admin-accordion__inner {
+  overflow: hidden;
+}
+
+.admin-accordion__create {
+  padding: 2px 8px 8px;
+}
+
 /* Navegación del sidebar */
 .admin-nav {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  padding: 0 12px;
-  flex: 1;
+  gap: 3px;
+  padding: 0 8px 10px;
 }
 
 .admin-nav__item {
@@ -192,28 +336,29 @@ html, body, #root {
   align-items: center;
   justify-content: space-between;
   background: none;
-  border: none;
+  border: 1px solid transparent;
   border-radius: 8px;
   color: var(--text-dim);
   cursor: pointer;
   font-family: 'Bebas Neue', sans-serif;
-  font-size: 0.95rem;
-  letter-spacing: 1.5px;
-  padding: 12px 16px;
+  font-size: 0.9rem;
+  letter-spacing: 1.2px;
+  padding: 9px 12px;
   text-align: left;
   width: 100%;
-  transition: background 0.2s, color 0.2s;
+  transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 
 .admin-nav__item:hover { background: var(--bg-hover); color: var(--text); }
 .admin-nav__item.active {
   background: rgba(243,187,51,0.12);
   color: var(--accent);
-  border: 1px solid rgba(243,187,51,0.2);
+  border-color: rgba(243,187,51,0.25);
 }
 
 .admin-nav__label {
   flex: 1;
+  min-width: 0;
 }
 
 /* Badge de contadores */
@@ -244,7 +389,7 @@ html, body, #root {
 .admin-sidebar__footer {
   padding: 16px 20px;
   border-top: 1px solid var(--border);
-  margin-top: auto;
+  flex-shrink: 0;
 }
 
 .admin-sidebar__user {

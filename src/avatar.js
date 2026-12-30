@@ -47,36 +47,81 @@ const videoHistoria  = new URL('../avatar/historia.webm', import.meta.url).href;
     'contactenos-home': videoAvatar6
   };
 
-  /* ── Mensajes contextuales según la sección de la web ─ */
-  const SECTION_MESSAGES = {
-    'cuartel-home': 'Hola! te doy la bienvenida al Cuartel Musical de El General, yo seré tu guía',
-    'hero-section': '¡Dale play a los videos y revive la energía de nuestra música!',
-    'anecdotas': '¡Estás en el Mural de Anécdotas! Aquí los fans comparten sus recuerdos con El General.',
-    'sobre-general': 'Recordemos juntos la energía y alegría de una generación inolvidable.',
-    'galeria': 'Explora la Galería Visual con momentos inolvidables de una época dorada.',
-    'galeria-home': 'Explora la Galería Visual con momentos inolvidables de una época dorada.',
-    'historia-home': 'Conoce cada detalle de el Legado Latino y recorre la historia de El General.',
-    'musica-home': 'Explora la discografía completa y el archivo histórico musical de El General.',
-    'historia-scroll-wrapper': 'Recorre paso a paso la historia y los premios internacionales de El General.',
-    'redes-scroll-wrapper': '¡Sigue el ritmo! Conéctate a los canales y plataformas oficiales de El General.',
-    'blog-section': 'Descubre las últimas noticias, artículos e historias del legado musical.',
-    'contactenos-home': '¡Ahora tienes línea directa para comunicarte con El General! Pulsa el botón para ir al formulario o ver sus redes sociales oficiales.',
-    'comentarios': '¡Deja tu huella en el VIP Backstage! Escríbenos tu mensaje o saludo.'
+  /* ── Diapositivas contextuales, breves y concretas por sección ── */
+  const SECTION_SLIDES = {
+    'cuartel-home': [
+      '¡Bienvenido al Cuartel Musical de El General! Yo seré tu guía.',
+      'Haz clic en los objetos del cuartel para descubrir cada rincón de mi legado.'
+    ],
+    'sobre-general': [
+      'Recordemos juntos esta época de la Música Latina',
+      'Saludos y una cordial Bienvenida, te envía El General'
+    ],
+    'anecdotas': [
+      '¡Estás en el Mural de Anécdotas! Aquí los fans comparten sus recuerdos con El General.',
+      '¿Y tú? ¿Qué recuerdo tienes con El General?'
+    ],
+    'galeria-home': [
+      'Explora la Galería Visual con momentos inolvidables de una época dorada.',
+      'Te invitamos a ver nuestra exposición de fotografías'
+    ],
+    'galeria': [
+      'Explora la Galería Visual con momentos inolvidables de una época dorada.',
+      'Te invitamos a ver nuestra exposición de fotografías'
+    ],
+    'transicion-2': [
+      '"Y nadie lo puede Parar aa" "Tu Pum Pum mami mami no me va matar"',
+      '¿Y tú? ¿Qué frase recuerdas del Raggamufin El General?'
+    ],
+    'historia-home': [
+      'Conoce cada detalle de el Legado Latino y recorre nuestra Historia',
+      'Sin duda una de las mejores épocas, con tu Reggamufin El General'
+    ],
+    'musica-home': [
+      'Explora la discografía completa y el museo con archivos históricos',
+      '¿Cuál fue tu disco o canción favorito?'
+    ],
+    'blog-section': [
+      'Descubre las últimas noticias, artículos e historias del legado musical.',
+      'Estos son los 4 últimos artículos publicados, déjanos tu comentario'
+    ],
+    'home-comments-section': [
+      'Los comentarios de nuestra comunidad son recibidos con aprecio por El General',
+      '¿Te gustaría formar parte de nuestra comunidad?'
+    ],
+    'comentarios': [
+      'Los comentarios de nuestra comunidad son recibidos con aprecio por El General',
+      '¿Te gustaría formar parte de nuestra comunidad?'
+    ],
+    'hero-section': [
+      '¡Dale play a los videos y revive la energía de nuestra música!',
+      'Sígue nuestro canal de youtube para más contenido'
+    ],
+    'contactenos-home': [
+      '¡Ahora tienes línea directa para comunicarte con El General! Pulsa el botón y envía tu mensaje',
+      'Todas las redes sociales oficiales las encontrarás aquí'
+    ],
+    'historia-scroll-wrapper': [
+      'Conoce cada detalle de el Legado Latino y recorre nuestra Historia',
+      'Sin duda una de las mejores épocas, con tu Reggamufin El General'
+    ],
+    'redes-scroll-wrapper': [
+      'Conéctate a las plataformas y redes oficiales de El General.',
+      'Todas las redes sociales oficiales las encontrarás aquí'
+    ]
   };
 
-  /* ── Diapositivas del cuadro de diálogo (sin menú numerado; la escena es interactiva) ─ */
-  const slides = [
-    {
-      id: 'welcome',
+  /* ── Diapositivas activas del cuadro de diálogo ─────── */
+  function buildSlidesForSection(sectionId) {
+    const msgs = SECTION_SLIDES[sectionId] || SECTION_SLIDES['cuartel-home'];
+    return msgs.map((text, idx) => ({
+      id: `${sectionId}-${idx}`,
       type: 'text',
-      text: SECTION_MESSAGES['cuartel-home']
-    },
-    {
-      id: 'explore',
-      type: 'text',
-      text: 'Haz clic en los objetos del cuartel para descubrir cada rincón de mi legado musical.'
-    }
-  ];
+      text
+    }));
+  }
+
+  let slides = buildSlidesForSection('cuartel-home');
 
   /* ── Estado interno ─────────────────────────────────── */
   let isOpen                 = false;
@@ -475,16 +520,17 @@ const videoHistoria  = new URL('../avatar/historia.webm', import.meta.url).href;
   }
 
   /* ── Observador de secciones para mensajes y videos dinámicos ── */
-  const observedSectionIds = Object.keys(SECTION_MESSAGES);
+  const observedSectionIds = Object.keys(SECTION_SLIDES);
   const sectionElements = observedSectionIds
     .map((id) => document.getElementById(id))
     .filter(Boolean);
 
   function activateSection(secId) {
-    if (!secId || !SECTION_MESSAGES[secId] || secId === currentSectionId) return;
+    if (!secId || !SECTION_SLIDES[secId] || secId === currentSectionId) return;
     currentSectionId = secId;
     isHoldingCustomMessage = false;
-    slides[0].text = SECTION_MESSAGES[secId];
+    slides = buildSlidesForSection(secId);
+    currentSlideIdx = 0;
     updateAvatarVideoForSection(secId);
 
     if (sectionReappearTimer) {

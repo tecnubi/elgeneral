@@ -1,4 +1,5 @@
 import './page-transition.js';
+import { initHeroParallax } from './utils/heroParallax.js';
 import { createClient } from '@supabase/supabase-js';
 import { getStoragePublicUrl, stripMarkdown } from './utils/markdownRenderer.js';
 import { extractYoutubeId, getYoutubeThumbnail, escapeHtml } from './utils/discografiaData.js';
@@ -349,5 +350,8 @@ function setupEventListeners() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', initCuriosidadesPage);
+document.addEventListener('DOMContentLoaded', () => {
+  initHeroParallax();
+  initCuriosidadesPage();
+});
 

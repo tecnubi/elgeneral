@@ -5,6 +5,7 @@
  */
 
 import './page-transition.js';
+import { initHeroParallax } from './utils/heroParallax.js';
 import { createClient } from '@supabase/supabase-js';
 import {
   slugify,
@@ -930,5 +931,6 @@ async function initArchivoPage() {
   }
 }
 
+initHeroParallax();
 initArchivoPage();
 

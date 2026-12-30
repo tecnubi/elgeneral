@@ -1,7 +1,8 @@
 /**
  * scroll-animations.js — Sistema cinematográfico de Scroll Progress,
- * Coreografía de Entrada (fade-up, fade-lift, clip-up, slide, scale, stagger),
- * Contadores Animados, Parallax y Pausa Automática de Videos fuera de vista.
+ * Conectores de Capítulo, Coreografía Diferenciada por Sección,
+ * Rotación del Disco (Historia → Música), Contadores Animados,
+ * Parallax y Pausa Automática de Videos fuera de vista.
  */
 
 (function initScrollAnimations() {
@@ -43,57 +44,57 @@
 
   if (!('IntersectionObserver' in window)) return;
 
-  /* ── 1. Coreografía de Reveal (scale, clip-up, fade-lift, slide, fade-up) ── */
+  /* ── 1. Coreografía Diferenciada por Sección ─────────────────
+     Evita repetir la misma entrada en cada capítulo; reserva
+     movimientos fuertes solo para momentos focales.
+  ──────────────────────────────────────────────────────────── */
   const revealTargets = [
-    // Títulos principales y elementos destacados
-    { selector: '.sobre-p2-recordemos', type: 'scale' },
+    // Bienvenida / Sobre El General (editorial limpio; la frase ya anima en sobre.js)
+    { selector: '.sobre-p2-recordemos', type: 'clip-up' },
     { selector: '.sobre-p2-separador', type: 'fade-up' },
-    { selector: '.anecdotas-titulo', type: 'scale' },
-    { selector: '.galeria-home-titulo', type: 'scale' },
-    { selector: '.historia-home-titulo', type: 'scale' },
-    { selector: '.historia-home-stage', type: 'scale' },
-    { selector: '.musica-home-titulo', type: 'scale' },
-    { selector: '.blog-home-titulo', type: 'scale' },
-    { selector: '.contactenos-home-title', type: 'scale' },
+    { selector: '.sobre-p2-left', type: 'fade-lift' },
 
-    // Subtítulos editoriales con máscara clip-up
-    { selector: '.anecdotas-subtitulo', type: 'clip-up' },
-    { selector: '.historia-home-subtitulo', type: 'clip-up' },
-    { selector: '.musica-home-subtitulo', type: 'clip-up' },
-    { selector: '.blog-home-subtitulo', type: 'clip-up' },
-
-    // Cards y paneles protagonistas con fade + elevación suave
-    { selector: '#musica-top-panel', type: 'fade-lift' },
-    { selector: '.galeria-home-card', type: 'fade-lift' },
-    { selector: '.home-comment-form-wrap', type: 'fade-lift' },
-
-    // Columnas enfrentadas con entrada lateral sutil
-    { selector: '.sobre-p2-left', type: 'slide-left' },
-    { selector: '.sobre-p2-right', type: 'slide-right' },
-    { selector: '.historia-home-left', type: 'slide-left' },
-    { selector: '.historia-era-panel', type: 'slide-right' },
-    { selector: '.contactenos-signal-panel', type: 'slide-left' },
-    { selector: '.contactenos-home-card', type: 'slide-right' },
-
-    // Elementos de apoyo, controles y CTAs con fade-up
-    { selector: '.musica-ambient-tag', type: 'fade-up' },
+    // Anécdotas / Mural (entrada directa, sin competir con el mural de fondo)
     { selector: '.anecdotas-pagination', type: 'fade-up' },
     { selector: '.anecdotas-bottom-cta', type: 'fade-up' },
+
+    // Galería (el túnel Polaroid es el protagonista; la tarjeta entra sutil)
+    { selector: '.galeria-home-card', type: 'fade-lift' },
+
+    // Historia (enfoque cinematográfico blur-in + escenario central)
+    { selector: '.historia-home-titulo', type: 'blur-in' },
+    { selector: '.historia-home-subtitulo', type: 'fade-up' },
+    { selector: '.historia-home-stage', type: 'scale' },
+    { selector: '.historia-home-left', type: 'fade-up' },
+    { selector: '.historia-era-panel', type: 'fade-lift' },
+
+    // Música (título con máscara editorial + paneles sobrios)
+    { selector: '.musica-home-titulo', type: 'clip-up' },
+    { selector: '.musica-home-subtitulo', type: 'fade-up' },
+    { selector: '#musica-top-panel', type: 'fade-lift' },
+    { selector: '.musica-ambient-tag', type: 'fade-up' },
+
+    // Blog / Noticias y Comentarios (sobrio y legible)
     { selector: '.blog-home-cta-wrap', type: 'fade-up' },
     { selector: '.home-comments-list', type: 'fade-up' },
+    { selector: '.home-comment-form-wrap', type: 'fade-lift' },
+
+    // Hero Slider de Videos y Contáctenos
     { selector: '.hero-slider-hud', type: 'fade-up' },
+    { selector: '.contactenos-signal-panel', type: 'slide-left' },
+    { selector: '.contactenos-home-card', type: 'fade-lift' },
     { selector: '.contactenos-socials-wrap', type: 'fade-up' },
   ];
 
   /* ── 2. Stagger ágil en Grupos de Cards, Stats y Encabezados ── */
   const staggerTargets = [
-    { selector: '.historia-era-stats', stagger: 100 },
-    { selector: '.historia-home-cards', stagger: 90 },
-    { selector: '.musica-home-cards', stagger: 110 },
-    { selector: '.anecdotas-header', stagger: 85 },
-    { selector: '.blog-home-header', stagger: 85 },
-    { selector: '.home-comments-header', stagger: 85 },
-    { selector: '.main-footer .footer-content', stagger: 80 },
+    { selector: '.historia-era-stats', stagger: 90 },
+    { selector: '.historia-home-cards', stagger: 75 },
+    { selector: '.musica-home-cards', stagger: 95 },
+    { selector: '.anecdotas-header', stagger: 75 },
+    { selector: '.blog-home-header', stagger: 75 },
+    { selector: '.home-comments-header', stagger: 75 },
+    { selector: '.main-footer .footer-content', stagger: 70 },
   ];
 
   const observedEls = [];
@@ -115,6 +116,11 @@
     });
   });
 
+  // Conectores dorados de capítulo
+  document.querySelectorAll('.chapter-divider').forEach((el) => {
+    observedEls.push(el);
+  });
+
   const observer = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
@@ -126,7 +132,7 @@
     },
     {
       threshold: 0.14,
-      rootMargin: '0px 0px -10% 0px',
+      rootMargin: '0px 0px -8% 0px',
     }
   );
 
@@ -152,7 +158,7 @@
           const target = parseInt(rawText, 10);
           if (!Number.isFinite(target) || target <= 0) return;
 
-          const duration = 950;
+          const duration = 900;
           const start = performance.now();
 
           const step = (now) => {
@@ -177,7 +183,36 @@
     statNumbers.forEach((el) => statObserver.observe(el));
   }
 
-  /* ── 4. Pausa automática de videos de fondo fuera de pantalla ─ */
+  /* ── 4. Giro de vinilo vinculado al scroll (Historia → Música) ─ */
+  const historiaSection = document.getElementById('historia-home');
+  const historiaDisco = historiaSection?.querySelector('.t1-disco-img');
+
+  if (historiaSection && historiaDisco && !REDUCED_MOTION) {
+    let discoRaf = null;
+
+    const updateHistoriaDisco = () => {
+      discoRaf = null;
+      const rect = historiaSection.getBoundingClientRect();
+      const viewH = window.innerHeight;
+      if (rect.bottom < -120 || rect.top > viewH + 120) return;
+
+      const progress = Math.max(0, Math.min(1, (viewH - rect.top) / (viewH + rect.height)));
+      const deg = (progress - 0.5) * 48;
+      const shiftY = (progress - 0.5) * 36;
+      historiaDisco.style.setProperty('--historia-disco-rot', `${deg.toFixed(2)}deg`);
+      historiaDisco.style.setProperty('--historia-disco-y', `${shiftY.toFixed(1)}px`);
+    };
+
+    const scheduleDisco = () => {
+      if (!discoRaf) discoRaf = requestAnimationFrame(updateHistoriaDisco);
+    };
+
+    window.addEventListener('scroll', scheduleDisco, { passive: true });
+    window.addEventListener('resize', scheduleDisco, { passive: true });
+    updateHistoriaDisco();
+  }
+
+  /* ── 5. Pausa automática de videos de fondo fuera de pantalla ─ */
   const bgVideos = Array.from(
     document.querySelectorAll('.musica-home-video, .contactenos-home-video')
   );
@@ -201,7 +236,7 @@
     bgVideos.forEach((vid) => videoVisibilityObserver.observe(vid));
   }
 
-  /* ── 5. Stagger dinámico + explosión dorada para las cards del Blog (#blog-cards-grid) ── */
+  /* ── 6. Stagger dinámico + explosión dorada para las cards del Blog (#blog-cards-grid) ── */
   const blogGrid = document.getElementById('blog-cards-grid');
   if (blogGrid) {
     blogGrid.setAttribute('data-reveal-stagger', '');
@@ -316,7 +351,7 @@
     mut.observe(blogGrid, { childList: true });
   }
 
-  /* ── 6. Parallax sutil para el video de Contáctenos ────────────── */
+  /* ── 7. Parallax sutil para el video de Contáctenos ────────────── */
   const contactenosSection = document.getElementById('contactenos-home');
   const contactenosVideo = contactenosSection?.querySelector('.contactenos-home-video');
 

@@ -3,6 +3,8 @@
  * para discografia.html, disco.html y cancion.html
  */
 
+import { initSubscribeModal, closeSubscribeModal } from '../subscribe-modal.js';
+
 const DISCOS_JSON_PATHS = [
   './discografia/discos.json',
   '/discografia/discos.json'
@@ -845,58 +847,8 @@ export function initHeaderAndDrawer() {
     link.addEventListener('click', closeDrawer);
   });
 
-  // Modal Suscríbete (si existe en la página)
-  const subscribeBtn = document.getElementById('subscribe-btn');
-  const modalOverlay = document.getElementById('subscribe-modal-overlay');
-  const modalClose = document.getElementById('modal-close');
-  const submitEmail = document.getElementById('submit-email');
-  const submitPhone = document.getElementById('submit-phone');
-
-  function openSubscribeModal() {
-    if (!modalOverlay) return;
-    modalOverlay.classList.add('active');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeSubscribeModal() {
-    if (!modalOverlay) return;
-    modalOverlay.classList.remove('active');
-    document.body.style.overflow = '';
-  }
-
-  subscribeBtn?.addEventListener('click', openSubscribeModal);
-  modalClose?.addEventListener('click', closeSubscribeModal);
-  modalOverlay?.addEventListener('click', e => {
-    if (e.target === modalOverlay) closeSubscribeModal();
-  });
-
-  submitEmail?.addEventListener('click', () => {
-    const input = document.getElementById('subscribe-email');
-    if (!input || !input.value || !input.value.includes('@')) {
-      if (input) {
-        input.style.borderColor = '#e74c3c';
-        setTimeout(() => (input.style.borderColor = ''), 1500);
-      }
-      return;
-    }
-    submitEmail.textContent = '✓ ¡Suscrito!';
-    submitEmail.style.background = '#27ae60';
-    setTimeout(closeSubscribeModal, 1500);
-  });
-
-  submitPhone?.addEventListener('click', () => {
-    const input = document.getElementById('subscribe-phone');
-    if (!input || !input.value || input.value.length < 7) {
-      if (input) {
-        input.style.borderColor = '#e74c3c';
-        setTimeout(() => (input.style.borderColor = ''), 1500);
-      }
-      return;
-    }
-    submitPhone.textContent = '✓ ¡Unido!';
-    submitPhone.style.background = '#27ae60';
-    setTimeout(closeSubscribeModal, 1500);
-  });
+  // Modal Suscríbete unificado (Supabase + Cloudflare Turnstile)
+  initSubscribeModal();
 
   document.addEventListener('keydown', e => {
     if (e.key === 'Escape') {

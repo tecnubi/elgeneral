@@ -7,6 +7,7 @@ import ArticleModal from '../components/ArticleModal.jsx';
 import CuriosidadTable from '../components/CuriosidadTable.jsx';
 import CuriosidadModal from '../components/CuriosidadModal.jsx';
 import CommentTable from '../components/CommentTable.jsx';
+import SubscriberTable from '../components/SubscriberTable.jsx';
 
 const ANECDOTA_TABS = [
   { id: 'pendiente', label: 'Pendientes' },
@@ -32,9 +33,23 @@ const COMMENT_TABS = [
   { id: 'rechazado', label: 'Rechazados' },
 ];
 
+const SUBSCRIBER_TABS = [
+  { id: 'activo', label: 'Activos' },
+  { id: 'inactivo', label: 'No activos' },
+];
+
 export default function Dashboard({ session }) {
-  // Sección activa: 'articulos', 'curiosidades', 'anecdotas' o 'comentarios'
+  // Sección activa: 'articulos', 'curiosidades', 'anecdotas', 'comentarios' o 'suscriptores'
   const [activeSection, setActiveSection] = useState('articulos');
+  // Secciones del menú acordeón abiertas en el sidebar
+  const [openSections, setOpenSections] = useState({ articulos: true });
+
+  const toggleSection = (sectionId) => {
+    setOpenSections((prev) => ({
+      ...prev,
+      [sectionId]: !prev[sectionId],
+    }));
+  };
 
   // Estados para Anécdotas
   const [anecdotaTab, setAnecdotaTab] = useState('pendiente');
@@ -68,6 +83,13 @@ export default function Dashboard({ session }) {
   const [commentCounts, setCommentCounts] = useState({ pendiente: 0, aprobado: 0, rechazado: 0 });
   const [commentActionLoading, setCommentActionLoading] = useState(null);
 
+  // Estados para Suscriptores
+  const [subscriberTab, setSubscriberTab] = useState('activo');
+  const [subscribers, setSubscribers] = useState([]);
+  const [subscriberLoading, setSubscriberLoading] = useState(true);
+  const [subscriberCounts, setSubscriberCounts] = useState({ activo: 0, inactivo: 0 });
+  const [subscriberActionLoading, setSubscriberActionLoading] = useState(null);
+
   /* ─────────────────────────────────────────────────────────────
      1. LÓGICA DE ANÉCDOTAS
   ───────────────────────────────────────────────────────────── */
@@ -95,6 +117,10 @@ export default function Dashboard({ session }) {
       rechazado: rechRes.count || 0,
     });
   }, []);
+
+  useEffect(() => {
+    loadAnecdotaCounts();
+  }, [loadAnecdotaCounts]);
 
   useEffect(() => {
     if (activeSection === 'anecdotas') {
@@ -148,6 +174,10 @@ export default function Dashboard({ session }) {
       console.error('Error cargando contadores de artículos:', err);
     }
   }, []);
+
+  useEffect(() => {
+    loadArticleCounts();
+  }, [loadArticleCounts]);
 
   useEffect(() => {
     if (activeSection === 'articulos') {
@@ -273,7 +303,64 @@ export default function Dashboard({ session }) {
   }, [activeSection, commentTab, commentSectionFilter, loadComments, loadCommentCounts]);
 
   /* ─────────────────────────────────────────────────────────────
-     5. REALTIME SUBSCRIPTIONS
+     5. LÓGICA DE SUSCRIPTORES
+  ───────────────────────────────────────────────────────────── */
+  const loadSubscribers = useCallback(async (tab = subscriberTab) => {
+    setSubscriberLoading(true);
+    try {
+      let query = supabase
+        .from('subscribers')
+        .select('*')
+        .order('created_at', { ascending: false });
+
+      if (tab === 'activo') {
+        query = query.eq('status', 'activo');
+      } else {
+        query = query.neq('status', 'activo');
+      }
+
+      const { data, error } = await query;
+      if (!error && data) {
+        setSubscribers(data);
+      } else {
+        setSubscribers([]);
+      }
+    } catch (err) {
+      console.error('Error cargando suscriptores:', err);
+      setSubscribers([]);
+    } finally {
+      setSubscriberLoading(false);
+    }
+  }, [subscriberTab]);
+
+  const loadSubscriberCounts = useCallback(async () => {
+    try {
+      const [actRes, inactRes] = await Promise.all([
+        supabase.from('subscribers').select('*', { count: 'exact', head: true }).eq('status', 'activo'),
+        supabase.from('subscribers').select('*', { count: 'exact', head: true }).neq('status', 'activo'),
+      ]);
+      setSubscriberCounts({
+        activo: actRes.count || 0,
+        inactivo: inactRes.count || 0,
+      });
+    } catch (err) {
+      console.error('Error cargando contadores de suscriptores:', err);
+    }
+  }, []);
+
+  useEffect(() => {
+    loadSubscriberCounts();
+  }, [loadSubscriberCounts]);
+
+  useEffect(() => {
+    if (activeSection === 'suscriptores') {
+      loadSubscribers(subscriberTab);
+      loadSubscriberCounts();
+    }
+  }, [activeSection, subscriberTab, loadSubscribers, loadSubscriberCounts]);
+
+  /* ─────────────────────────────────────────────────────────────
+     6. REALTIME SUBSCRIPTIONS
   ───────────────────────────────────────────────────────────── */
   useEffect(() => {
     const channel = supabase
@@ -302,6 +389,12 @@ export default function Dashboard({ session }) {
         }
         loadCommentCounts();
       })
+      .on('postgres_changes', { event: '*', schema: 'public', table: 'subscribers' }, () => {
+        if (activeSection === 'suscriptores') {
+          loadSubscribers(subscriberTab);
+        }
+        loadSubscriberCounts();
+      })
       .subscribe();
 
     return () => supabase.removeChannel(channel);
@@ -312,6 +405,7 @@ export default function Dashboard({ session }) {
     curiosidadTab,
     commentTab,
     commentSectionFilter,
+    subscriberTab,
     loadAnecdotas,
     loadAnecdotaCounts,
     loadArticles,
@@ -320,6 +414,8 @@ export default function Dashboard({ session }) {
     loadCuriosidadCounts,
     loadComments,
     loadCommentCounts,
+    loadSubscribers,
+    loadSubscriberCounts,
   ]);
 
   /* ── Acciones CRUD Anécdotas ── */
@@ -472,7 +568,128 @@ export default function Dashboard({ session }) {
     setCommentActionLoading(null);
   };
 
+  /* ── Acciones CRUD Suscriptores ── */
+  const handleToggleSubscriberStatus = async (sub) => {
+    const newStatus = sub.status === 'activo' ? 'baja' : 'activo';
+    setSubscriberActionLoading(sub.id);
+    const { error } = await supabase
+      .from('subscribers')
+      .update({ status: newStatus })
+      .eq('id', sub.id);
+    if (!error) {
+      loadSubscribers(subscriberTab);
+      loadSubscriberCounts();
+    }
+    setSubscriberActionLoading(null);
+  };
+
+  const handleDeleteSubscriber = async (id, name) => {
+    if (!window.confirm(`¿Eliminar permanentemente al suscriptor "${name}"?`)) {
+      return;
+    }
+    setSubscriberActionLoading(id);
+    const { error } = await supabase.from('subscribers').delete().eq('id', id);
+    if (!error) {
+      loadSubscribers(subscriberTab);
+      loadSubscriberCounts();
+    }
+    setSubscriberActionLoading(null);
+  };
+
   const handleLogout = async () => supabase.auth.signOut();
+
+  const SIDEBAR_SECTIONS = [
+    {
+      id: 'articulos',
+      label: 'Gestión de Blog',
+      icon: '📰',
+      tabs: ARTICLE_TABS,
+      activeTab: articleTab,
+      counts: articleCounts,
+      badgeCount: articleCounts.activo || 0,
+      badgeClass: articleCounts.activo > 0 ? 'is-active-badge' : '',
+      badgeTitle: 'Artículos activos',
+      subBadgeRule: (tabId) => tabId === 'activo' && articleCounts[tabId] > 0 ? 'is-active-badge' : '',
+      createAction: {
+        label: '✨ + CREAR ARTÍCULO',
+        title: 'Crear un nuevo artículo',
+        onClick: () => setArticleModalData({}),
+      },
+      onSelectTab: (tabId) => {
+        setActiveSection('articulos');
+        setArticleTab(tabId);
+      },
+    },
+    {
+      id: 'curiosidades',
+      label: 'Gestión de Curiosidades',
+      icon: '🎬',
+      tabs: CURIOSIDAD_TABS,
+      activeTab: curiosidadTab,
+      counts: curiosidadCounts,
+      badgeCount: curiosidadCounts.activo || 0,
+      badgeClass: curiosidadCounts.activo > 0 ? 'is-active-badge' : '',
+      badgeTitle: 'Curiosidades activas',
+      subBadgeRule: (tabId) => tabId === 'activo' && curiosidadCounts[tabId] > 0 ? 'is-active-badge' : '',
+      createAction: {
+        label: '🎬 + CREAR CURIOSIDAD',
+        title: 'Crear una nueva curiosidad',
+        onClick: () => setCuriosidadModalData({}),
+      },
+      onSelectTab: (tabId) => {
+        setActiveSection('curiosidades');
+        setCuriosidadTab(tabId);
+      },
+    },
+    {
+      id: 'anecdotas',
+      label: 'Historias & Anécdotas',
+      icon: '📖',
+      tabs: ANECDOTA_TABS,
+      activeTab: anecdotaTab,
+      counts: anecdotaCounts,
+      badgeCount: anecdotaCounts.pendiente || 0,
+      badgeClass: anecdotaCounts.pendiente > 0 ? 'is-pending' : '',
+      badgeTitle: 'Anécdotas pendientes',
+      subBadgeRule: (tabId) => tabId === 'pendiente' && anecdotaCounts[tabId] > 0 ? 'is-pending' : '',
+      onSelectTab: (tabId) => {
+        setActiveSection('anecdotas');
+        setAnecdotaTab(tabId);
+      },
+    },
+    {
+      id: 'comentarios',
+      label: 'Comentarios (Web)',
+      icon: '💬',
+      tabs: COMMENT_TABS,
+      activeTab: commentTab,
+      counts: commentCounts,
+      badgeCount: commentCounts.pendiente || 0,
+      badgeClass: commentCounts.pendiente > 0 ? 'is-pending' : '',
+      badgeTitle: 'Comentarios pendientes',
+      subBadgeRule: (tabId) => tabId === 'pendiente' && commentCounts[tabId] > 0 ? 'is-pending' : '',
+      onSelectTab: (tabId) => {
+        setActiveSection('comentarios');
+        setCommentTab(tabId);
+      },
+    },
+    {
+      id: 'suscriptores',
+      label: 'Suscriptores',
+      icon: '📬',
+      tabs: SUBSCRIBER_TABS,
+      activeTab: subscriberTab,
+      counts: subscriberCounts,
+      badgeCount: subscriberCounts.activo || 0,
+      badgeClass: subscriberCounts.activo > 0 ? 'is-active-badge' : '',
+      badgeTitle: 'Suscriptores activos',
+      subBadgeRule: (tabId) => tabId === 'activo' && subscriberCounts[tabId] > 0 ? 'is-active-badge' : '',
+      onSelectTab: (tabId) => {
+        setActiveSection('suscriptores');
+        setSubscriberTab(tabId);
+      },
+    },
+  ];
 
   return (
     <div className="admin-layout">
@@ -482,137 +699,100 @@ export default function Dashboard({ session }) {
           <img src="/admin/logo_general.png" alt="El General Legacy" />
         </div>
 
-        {/* Sección 1: Artículos / Blog */}
-        <p className="admin-sidebar__label" style={{ marginTop: '4px' }}>
-          Gestión de Blog
-        </p>
-        <div style={{ padding: '0 12px 10px' }}>
-          <button
-            className="admin-create-btn"
-            onClick={() => setArticleModalData({})}
-            title="Crear un nuevo artículo"
-          >
-            ✨ + CREAR ARTÍCULO
-          </button>
+        {/* Contenedor con scroll para el menú acordeón */}
+        <div className="admin-sidebar__scroll">
+          {SIDEBAR_SECTIONS.map((section) => {
+            const isOpen = !!openSections[section.id];
+            const isSectionActive = activeSection === section.id;
+
+            return (
+              <div
+                key={section.id}
+                className={`admin-accordion ${isOpen ? 'is-open' : ''} ${
+                  isSectionActive ? 'is-active-section' : ''
+                }`}
+              >
+                <button
+                  type="button"
+                  className="admin-accordion__trigger"
+                  onClick={() => toggleSection(section.id)}
+                  aria-expanded={isOpen}
+                  aria-controls={`sidebar-panel-${section.id}`}
+                >
+                  <span className="admin-accordion__title">
+                    <span className="admin-accordion__icon" aria-hidden="true">
+                      {section.icon}
+                    </span>
+                    <span className="admin-accordion__text">{section.label}</span>
+                  </span>
+                  <span className="admin-accordion__meta">
+                    {!isOpen && section.badgeCount > 0 && (
+                      <span
+                        className={`admin-nav__count ${section.badgeClass}`}
+                        title={section.badgeTitle}
+                      >
+                        {section.badgeCount}
+                      </span>
+                    )}
+                    <svg
+                      className="admin-accordion__chevron"
+                      width="14"
+                      height="14"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2.5"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      aria-hidden="true"
+                    >
+                      <polyline points="6 9 12 15 18 9" />
+                    </svg>
+                  </span>
+                </button>
+
+                <div
+                  id={`sidebar-panel-${section.id}`}
+                  className="admin-accordion__panel"
+                  aria-hidden={!isOpen}
+                >
+                  <div className="admin-accordion__inner">
+                    {section.createAction && (
+                      <div className="admin-accordion__create">
+                        <button
+                          type="button"
+                          className="admin-create-btn"
+                          onClick={section.createAction.onClick}
+                          title={section.createAction.title}
+                        >
+                          {section.createAction.label}
+                        </button>
+                      </div>
+                    )}
+
+                    <nav className="admin-nav">
+                      {section.tabs.map((tab) => (
+                        <button
+                          type="button"
+                          key={tab.id}
+                          className={`admin-nav__item ${
+                            isSectionActive && section.activeTab === tab.id ? 'active' : ''
+                          }`}
+                          onClick={() => section.onSelectTab(tab.id)}
+                        >
+                          <span className="admin-nav__label">{tab.label}</span>
+                          <span className={`admin-nav__count ${section.subBadgeRule(tab.id)}`}>
+                            {section.counts[tab.id] || 0}
+                          </span>
+                        </button>
+                      ))}
+                    </nav>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
         </div>
-
-        <nav className="admin-nav" style={{ flex: 'none', marginBottom: '12px' }}>
-          {ARTICLE_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              className={`admin-nav__item ${
-                activeSection === 'articulos' && articleTab === tab.id ? 'active' : ''
-              }`}
-              onClick={() => {
-                setActiveSection('articulos');
-                setArticleTab(tab.id);
-              }}
-            >
-              <span className="admin-nav__label">{tab.label}</span>
-              <span
-                className={`admin-nav__count ${
-                  tab.id === 'activo' && articleCounts[tab.id] > 0 ? 'is-active-badge' : ''
-                }`}
-              >
-                {articleCounts[tab.id] || 0}
-              </span>
-            </button>
-          ))}
-        </nav>
-
-        {/* Sección 2: Curiosidades en Video */}
-        <p className="admin-sidebar__label" style={{ marginTop: '6px', borderTop: '1px solid var(--border)', paddingTop: '12px' }}>
-          Gestión de Curiosidades
-        </p>
-        <div style={{ padding: '0 12px 10px' }}>
-          <button
-            className="admin-create-btn"
-            onClick={() => setCuriosidadModalData({})}
-            title="Crear una nueva curiosidad"
-          >
-            🎬 + CREAR CURIOSIDAD
-          </button>
-        </div>
-
-        <nav className="admin-nav" style={{ flex: 'none', marginBottom: '12px' }}>
-          {CURIOSIDAD_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              className={`admin-nav__item ${
-                activeSection === 'curiosidades' && curiosidadTab === tab.id ? 'active' : ''
-              }`}
-              onClick={() => {
-                setActiveSection('curiosidades');
-                setCuriosidadTab(tab.id);
-              }}
-            >
-              <span className="admin-nav__label">{tab.label}</span>
-              <span
-                className={`admin-nav__count ${
-                  tab.id === 'activo' && curiosidadCounts[tab.id] > 0 ? 'is-active-badge' : ''
-                }`}
-              >
-                {curiosidadCounts[tab.id] || 0}
-              </span>
-            </button>
-          ))}
-        </nav>
-
-        {/* Sección 3: Anécdotas */}
-        <p className="admin-sidebar__label" style={{ marginTop: '6px', borderTop: '1px solid var(--border)', paddingTop: '12px' }}>
-          Historias & Anécdotas
-        </p>
-        <nav className="admin-nav" style={{ flex: 'none', marginBottom: '12px' }}>
-          {ANECDOTA_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              className={`admin-nav__item ${
-                activeSection === 'anecdotas' && anecdotaTab === tab.id ? 'active' : ''
-              }`}
-              onClick={() => {
-                setActiveSection('anecdotas');
-                setAnecdotaTab(tab.id);
-              }}
-            >
-              <span className="admin-nav__label">{tab.label}</span>
-              <span
-                className={`admin-nav__count ${
-                  tab.id === 'pendiente' && anecdotaCounts[tab.id] > 0 ? 'is-pending' : ''
-                }`}
-              >
-                {anecdotaCounts[tab.id] || 0}
-              </span>
-            </button>
-          ))}
-        </nav>
-
-        {/* Sección 4: Comentarios */}
-        <p className="admin-sidebar__label" style={{ marginTop: '6px', borderTop: '1px solid var(--border)', paddingTop: '12px' }}>
-          Comentarios (Web)
-        </p>
-        <nav className="admin-nav" style={{ flex: 1 }}>
-          {COMMENT_TABS.map((tab) => (
-            <button
-              key={tab.id}
-              className={`admin-nav__item ${
-                activeSection === 'comentarios' && commentTab === tab.id ? 'active' : ''
-              }`}
-              onClick={() => {
-                setActiveSection('comentarios');
-                setCommentTab(tab.id);
-              }}
-            >
-              <span className="admin-nav__label">{tab.label}</span>
-              <span
-                className={`admin-nav__count ${
-                  tab.id === 'pendiente' && commentCounts[tab.id] > 0 ? 'is-pending' : ''
-                }`}
-              >
-                {commentCounts[tab.id] || 0}
-              </span>
-            </button>
-          ))}
-        </nav>
 
         {/* Footer Sidebar */}
         <div className="admin-sidebar__footer">
@@ -746,7 +926,7 @@ export default function Dashboard({ session }) {
               onEditar={(rec) => setEditRecord(rec)}
             />
           </>
-        ) : (
+        ) : activeSection === 'comentarios' ? (
           <>
             <header className="admin-header">
               <div>
@@ -805,7 +985,41 @@ export default function Dashboard({ session }) {
               onEliminar={handleDeleteComment}
             />
           </>
-        )}
+        ) : activeSection === 'suscriptores' ? (
+          <>
+            <header className="admin-header">
+              <div>
+                <h1 className="admin-header__title">
+                  Suscriptores — {SUBSCRIBER_TABS.find((t) => t.id === subscriberTab)?.label}
+                </h1>
+                <p className="admin-header__subtitle">
+                  {subscribers.length}{' '}
+                  {subscribers.length === 1 ? 'suscriptor' : 'suscriptores'}{' '}
+                  {subscriberTab === 'activo' ? 'activos' : 'no activos'}
+                </p>
+              </div>
+              <button
+                className="admin-refresh-btn"
+                onClick={() => {
+                  loadSubscribers(subscriberTab);
+                  loadSubscriberCounts();
+                }}
+                title="Refrescar"
+              >
+                ↻
+              </button>
+            </header>
+
+            <SubscriberTable
+              records={subscribers}
+              loading={subscriberLoading}
+              tab={subscriberTab}
+              actionLoading={subscriberActionLoading}
+              onToggleStatus={handleToggleSubscriberStatus}
+              onEliminar={handleDeleteSubscriber}
+            />
+          </>
+        ) : null}
       </main>
 
       {/* ── Modal de Edición de Anécdotas ── */}

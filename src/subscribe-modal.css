@@ -1,0 +1,328 @@
+/* =============================================================================
+   SUBSCRIBE MODAL — FORMULARIO UNIFICADO "ÚNETE AL LEGADO"
+   ============================================================================= */
+
+.modal-overlay {
+  padding: 16px;
+}
+
+.subscribe-modal {
+  background: linear-gradient(180deg, #161411 0%, #0e0d0b 100%);
+  border: 1px solid rgba(206, 172, 113, 0.28);
+  border-radius: 20px;
+  padding: 34px 32px 28px;
+  width: 100%;
+  max-width: 490px;
+  max-height: 92vh;
+  overflow-y: auto;
+  position: relative;
+  transform: translateY(20px) scale(0.97);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.85), 0 0 0 1px rgba(206, 172, 113, 0.1);
+}
+
+.subscribe-modal::-webkit-scrollbar {
+  width: 6px;
+}
+
+.subscribe-modal::-webkit-scrollbar-thumb {
+  background: rgba(206, 172, 113, 0.25);
+  border-radius: 999px;
+}
+
+.subscribe-modal .modal-close {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text, #f5f0e6);
+  font-size: 18px;
+  opacity: 0.65;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  cursor: pointer;
+  transition: opacity 0.2s ease, color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.subscribe-modal .modal-close:hover {
+  opacity: 1;
+  color: var(--color-accent, #f3bb33);
+  border-color: rgba(243, 187, 51, 0.4);
+  background: rgba(243, 187, 51, 0.08);
+}
+
+.subscribe-modal .modal-logo {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 14px;
+}
+
+.subscribe-modal .modal-logo img {
+  height: 54px;
+  width: auto;
+  object-fit: contain;
+}
+
+.subscribe-modal .modal-title {
+  text-align: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 34px;
+  letter-spacing: 0.06em;
+  line-height: 1.05;
+  margin: 0 0 6px;
+  color: var(--color-logo, #f5e6c8);
+}
+
+.subscribe-modal .modal-subtitle {
+  text-align: center;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.68);
+  margin: 0 0 22px;
+  line-height: 1.45;
+}
+
+/* Formulario único */
+.subscribe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.subscribe-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.subscribe-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.subscribe-required {
+  color: var(--color-accent, #f3bb33);
+  font-weight: 700;
+}
+
+.subscribe-optional {
+  font-size: 12px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.48);
+}
+
+.subscribe-input {
+  width: 100%;
+  padding: 11px 14px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 10px;
+  color: #ffffff;
+  font-family: 'Roboto', sans-serif;
+  font-size: 14px;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.subscribe-input:focus {
+  border-color: var(--color-accent, #f3bb33);
+  background: rgba(255, 255, 255, 0.09);
+  box-shadow: 0 0 0 3px rgba(243, 187, 51, 0.14);
+}
+
+.subscribe-input.is-invalid {
+  border-color: #ff6b6b;
+  box-shadow: 0 0 0 3px rgba(255, 107, 107, 0.14);
+}
+
+.subscribe-input::placeholder {
+  color: rgba(255, 255, 255, 0.38);
+}
+
+/* Checkboxes */
+.subscribe-checkboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.subscribe-check-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  cursor: pointer;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.8);
+  user-select: none;
+}
+
+.subscribe-check-item input[type='checkbox'] {
+  appearance: none;
+  -webkit-appearance: none;
+  flex-shrink: 0;
+  width: 18px;
+  height: 18px;
+  margin-top: 2px;
+  border-radius: 5px;
+  border: 1.5px solid rgba(206, 172, 113, 0.5);
+  background: rgba(255, 255, 255, 0.05);
+  cursor: pointer;
+  position: relative;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.subscribe-check-item input[type='checkbox']:checked {
+  background: var(--color-accent, #f3bb33);
+  border-color: var(--color-accent, #f3bb33);
+}
+
+.subscribe-check-item input[type='checkbox']:checked::after {
+  content: '';
+  position: absolute;
+  left: 5px;
+  top: 2px;
+  width: 5px;
+  height: 9px;
+  border: solid #111;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+
+.subscribe-check-item input[type='checkbox']:focus-visible {
+  outline: 2px solid var(--color-accent, #f3bb33);
+  outline-offset: 2px;
+}
+
+/* Turnstile */
+.subscribe-turnstile-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+.subscribe-turnstile-frame {
+  width: 100%;
+  min-height: 65px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+
+/* Errores y feedback */
+.subscribe-field-error {
+  font-family: 'Roboto', sans-serif;
+  font-size: 12px;
+  line-height: 1.35;
+  color: #ff8585;
+}
+
+.subscribe-field-error:empty {
+  display: none;
+}
+
+.subscribe-feedback {
+  display: none;
+  padding: 12px 14px;
+  border-radius: 10px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 13px;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.subscribe-feedback.is-visible {
+  display: block;
+}
+
+.subscribe-feedback.is-success {
+  background: rgba(39, 174, 96, 0.16);
+  border: 1px solid rgba(39, 174, 96, 0.45);
+  color: #8bf0b3;
+}
+
+.subscribe-feedback.is-error {
+  background: rgba(231, 76, 60, 0.15);
+  border: 1px solid rgba(231, 76, 60, 0.45);
+  color: #ff9c92;
+}
+
+/* Botón enviar */
+.subscribe-submit-btn {
+  width: 100%;
+  min-height: 46px;
+  padding: 12px 18px;
+  margin-top: 4px;
+  background: linear-gradient(135deg, #f3bb33 0%, #d89b1c 100%);
+  color: #111111;
+  font-family: 'Roboto', sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border-radius: 10px;
+  border: 1px solid #f5cf6b;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: filter 0.2s ease, transform 0.2s ease, opacity 0.2s ease;
+}
+
+.subscribe-submit-btn:hover:not(:disabled) {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.subscribe-submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.subscribe-spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(17, 17, 17, 0.3);
+  border-top-color: #111111;
+  border-radius: 50%;
+  animation: subscribeSpin 0.7s linear infinite;
+}
+
+@keyframes subscribeSpin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (max-width: 520px) {
+  .subscribe-modal {
+    padding: 28px 20px 22px;
+    border-radius: 16px;
+  }
+
+  .subscribe-modal .modal-logo img {
+    height: 44px;
+  }
+
+  .subscribe-modal .modal-title {
+    font-size: 28px;
+  }
+}

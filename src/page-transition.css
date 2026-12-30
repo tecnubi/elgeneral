@@ -79,8 +79,8 @@
   width: max-content;
   max-width: calc(100vw - 2rem);
   text-align: center;
-  font-size: clamp(1.5rem, 2.7vw, 1.95rem);
-  font-weight: 500;
+  font-size: clamp(2.4rem, 3.94vw, 2.94rem);
+  font-weight: 700;
   letter-spacing: 0.08em;
   text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
   pointer-events: none;
@@ -104,7 +104,7 @@
 }
 
 .elg-transition-airplane .screw {
-  transform-origin: 50% 46%;
+  transform-origin: 50% 56.7%;
   animation: elg-screw 100ms infinite;
 }
 
@@ -141,11 +141,11 @@
   }
 
   60% {
-    translate: -50vw 40vh;
+    translate: -50vw 25vh;
   }
 
   100% {
-    translate: -50vw 50vh;
+    translate: -50vw 35vh;
     scale: 3;
   }
 }

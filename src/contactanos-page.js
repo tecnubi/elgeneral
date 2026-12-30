@@ -3,6 +3,7 @@
  */
 import './style.css';
 import './reestructuracion.css';
+import './contactanos-form.css';
 import './redes.js';
 import './contact.js';
 import './side-panels.js';

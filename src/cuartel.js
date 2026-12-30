@@ -503,7 +503,7 @@ const icoHistoria     = new URL('../cuartel/ico-historia.svg', import.meta.url).
       title: 'Historia y Biografía',
       icon: icoHistoria,
       description: 'Conoce a fondo la vida de Edgardo Franco, desde sus inicios en Río Abajo, Panamá, hasta convertirse en leyenda global.',
-      href: './biografia.html',
+      href: './historia.html',
       sectionId: 'cuartel-home',
       avatarComment: 'En estos libros está escrita mi biografía completa: mis raíces en Panamá, mi trayectoria y mi camino de vida.'
     },

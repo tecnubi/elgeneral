@@ -5,6 +5,7 @@
  */
 
 import './page-transition.js';
+import { initHeroParallax } from './utils/heroParallax.js';
 import {
   loadDiscografiaData,
   buildImgTag,
@@ -460,5 +461,6 @@ async function initDiscografiaPage() {
   }
 }
 
+initHeroParallax();
 initDiscografiaPage();
 

@@ -126,7 +126,8 @@
         <li><a href="./archivo.html" class="drawer-link">Archivo Histórico</a></li>
         <li><a href="./curiosidades.html" class="drawer-link">Curiosidades</a></li>
         <li><a href="#blog-section" class="drawer-link">Noticias</a></li>
-        <li><a href="./biografia.html" target="_blank" rel="noopener noreferrer" class="drawer-link">Para el Lector</a></li>
+        <li><a href="./biografia.html" target="_blank" rel="noopener noreferrer" class="drawer-link">Para el Lector</a>
+        </li>
         <li><a href="./contactanos.html" class="drawer-link">Contáctanos</a></li>
       </ul>
     </nav>
@@ -150,812 +151,436 @@
          HOME — ESCENA CUARTEL MUSICAL DE EL GENERAL
     ═══════════════════════════════════════════ -->
   <main id="main-content">
-  <section class="cuartel-home is-loading" id="cuartel-home" aria-label="Cuartel Musical de El General">
+    <section class="cuartel-home is-loading" id="cuartel-home" aria-label="Cuartel Musical de El General">
 
-    <!-- Preloader de la escena del Cuartel (con Logo) -->
-    <div class="cuartel-preloader" id="cuartel-preloader" role="status" aria-live="polite"
-      aria-label="Cargando Cuartel Musical">
-      <div class="cuartel-preloader__inner">
+      <!-- Preloader de la escena del Cuartel (con Logo) -->
+      <div class="cuartel-preloader" id="cuartel-preloader" role="status" aria-live="polite"
+        aria-label="Cargando Cuartel Musical">
+        <div class="cuartel-preloader__inner">
 
-        <!-- Emblema original con el logo de El General -->
-        <div class="cuartel-preloader__emblem">
-          <span class="cuartel-preloader__ring"></span>
-          <img src="./logo_general.png" alt="El General Legacy" class="cuartel-preloader__logo" />
-        </div>
-
-        <!-- Barra de progreso inferior -->
-        <div class="cuartel-preloader__footer">
-          <p class="cuartel-preloader__title">CUARTEL MUSICAL</p>
-          <p class="cuartel-preloader__subtitle" id="cuartel-preloader-subtitle">Preparando la escena...</p>
-          <div class="cuartel-preloader__bar-track">
-            <div class="cuartel-preloader__bar-fill" id="cuartel-preloader-bar"></div>
+          <!-- Emblema original con el logo de El General -->
+          <div class="cuartel-preloader__emblem">
+            <span class="cuartel-preloader__ring"></span>
+            <img src="./logo_general.png" alt="El General Legacy" class="cuartel-preloader__logo" />
           </div>
-          <span class="cuartel-preloader__percent" id="cuartel-preloader-percent">0%</span>
-        </div>
 
-      </div>
-    </div>
+          <!-- Barra de progreso inferior -->
+          <div class="cuartel-preloader__footer">
+            <p class="cuartel-preloader__title">CUARTEL MUSICAL</p>
+            <p class="cuartel-preloader__subtitle" id="cuartel-preloader-subtitle">Preparando la escena...</p>
+            <div class="cuartel-preloader__bar-track">
+              <div class="cuartel-preloader__bar-fill" id="cuartel-preloader-bar"></div>
+            </div>
+            <span class="cuartel-preloader__percent" id="cuartel-preloader-percent">0%</span>
+          </div>
 
-    <!-- Video de Intro (se reproduce al terminar la precarga, antes de mostrar la escena) -->
-    <div class="cuartel-intro" id="cuartel-intro" aria-label="Video de introducción del Cuartel Musical">
-      <video class="cuartel-intro__video" id="cuartel-intro-video" src="./cuartel/intro.webm" muted playsinline
-        preload="auto"></video>
-
-      <!-- Contenedor con leve transparencia oscura sobre el video -->
-      <div class="cuartel-intro__overlay">
-        <div class="cuartel-intro__controls">
-          <label class="cuartel-intro__dont-show" for="cuartel-intro-dont-show">
-            <input type="checkbox" id="cuartel-intro-dont-show" class="cuartel-intro__checkbox" />
-            <span>No volver a mostrar intro</span>
-          </label>
-
-          <button type="button" class="cuartel-intro__btn cuartel-intro__btn--sound" id="cuartel-intro-sound"
-            aria-label="Activar sonido" aria-pressed="false">
-            <!-- Ícono sonido silenciado (por defecto) -->
-            <svg class="cuartel-intro__icon cuartel-intro__icon--muted" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <line x1="23" y1="9" x2="17" y2="15"></line>
-              <line x1="17" y1="9" x2="23" y2="15"></line>
-            </svg>
-            <!-- Ícono sonido activo -->
-            <svg class="cuartel-intro__icon cuartel-intro__icon--unmuted" viewBox="0 0 24 24" fill="none"
-              stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-            </svg>
-            <span id="cuartel-intro-sound-text">Activar sonido</span>
-          </button>
-
-          <button type="button" class="cuartel-intro__btn cuartel-intro__btn--skip" id="cuartel-intro-skip"
-            aria-label="Saltar intro">
-            <span>Saltar intro</span>
-            <svg class="cuartel-intro__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <polygon points="5 4 15 12 5 20 5 4"></polygon>
-              <line x1="19" y1="5" x2="19" y2="19"></line>
-            </svg>
-          </button>
         </div>
       </div>
-    </div>
 
-    <div class="cuartel-viewport" id="cuartel-viewport">
-      <div class="cuartel-scene" id="cuartel-scene">
+      <!-- Video de Intro (se reproduce al terminar la precarga, antes de mostrar la escena) -->
+      <div class="cuartel-intro" id="cuartel-intro" aria-label="Video de introducción del Cuartel Musical">
+        <video class="cuartel-intro__video" id="cuartel-intro-video" src="./cuartel/intro.webm" muted playsinline
+          preload="auto"></video>
 
-        <!-- Iluminación ambiental cálida y spotlight interactivo -->
-        <div class="cuartel-ambient-light" id="cuartel-ambient-light" aria-hidden="true"></div>
+        <!-- Contenedor con leve transparencia oscura sobre el video -->
+        <div class="cuartel-intro__overlay">
+          <div class="cuartel-intro__controls">
+            <label class="cuartel-intro__dont-show" for="cuartel-intro-dont-show">
+              <input type="checkbox" id="cuartel-intro-dont-show" class="cuartel-intro__checkbox" />
+              <span>No volver a mostrar intro</span>
+            </label>
 
-        <!-- Capa 2: Piso (z-index: 10) -->
-        <div class="cuartel-layer cuartel-layer--static cuartel-piso">
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/piso.svg" type="image/svg+xml" />
-            <source srcset="./cuartel/piso.webp" type="image/webp" />
-            <img src="./cuartel/piso.png" width="1920" height="281" fetchpriority="high" decoding="async" alt=""
-              class="cuartel-img" aria-hidden="true" />
-          </picture>
+            <button type="button" class="cuartel-intro__btn cuartel-intro__btn--sound" id="cuartel-intro-sound"
+              aria-label="Activar sonido" aria-pressed="false">
+              <!-- Ícono sonido silenciado (por defecto) -->
+              <svg class="cuartel-intro__icon cuartel-intro__icon--muted" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+              </svg>
+              <!-- Ícono sonido activo -->
+              <svg class="cuartel-intro__icon cuartel-intro__icon--unmuted" viewBox="0 0 24 24" fill="none"
+                stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <span id="cuartel-intro-sound-text">Activar sonido</span>
+            </button>
+
+            <button type="button" class="cuartel-intro__btn cuartel-intro__btn--skip" id="cuartel-intro-skip"
+              aria-label="Saltar intro">
+              <span>Saltar intro</span>
+              <svg class="cuartel-intro__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                <line x1="19" y1="5" x2="19" y2="19"></line>
+              </svg>
+            </button>
+          </div>
         </div>
-
-        <!-- Capa 3: Paredes en perspectiva (z-index: 20) -->
-        <div class="cuartel-layer cuartel-layer--static cuartel-paredes">
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/paredes.svg" type="image/svg+xml" />
-            <source srcset="./cuartel/paredes.webp" type="image/webp" />
-            <img src="./cuartel/paredes.png" width="1920" height="840" fetchpriority="high" decoding="async" alt=""
-              class="cuartel-img" aria-hidden="true" />
-          </picture>
-        </div>
-
-        <!-- LADO IZQUIERDO -->
-        <!-- Capa 4: Cartelera (z-index: 40) — ANÉCDOTAS -->
-        <a href="#anecdotas" data-cuartel-item="anecdotas"
-          class="cuartel-item cuartel-item--interactive cuartel-cartelera" aria-label="Anécdotas">
-          <span class="cuartel-label">ANÉCDOTAS</span>
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/cartelera.webp" type="image/webp" />
-            <img src="./cuartel/cartelera.png" width="268" height="240" decoding="async"
-              alt="Cartelera de Anécdotas" class="cuartel-img" />
-          </picture>
-        </a>
-
-        <!-- Capa 9: Mueble 1 (z-index: 90) -->
-        <div class="cuartel-item cuartel-item--static cuartel-mueble1">
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/mueble1.webp" type="image/webp" />
-            <img src="./cuartel/mueble1.png" width="422" height="364" decoding="async" alt=""
-              class="cuartel-img" aria-hidden="true" />
-          </picture>
-        </div>
-
-        <!-- Capa 13: Baúl (z-index: 130) — ARCHIVOS / REPOSITORIO -->
-        <a href="./archivo.html" data-cuartel-item="archivos"
-          class="cuartel-item cuartel-item--interactive cuartel-baul" aria-label="Archivos y Repositorio">
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/baul.webp" type="image/webp" />
-            <img src="./cuartel/baul.png" width="234" height="189" decoding="async"
-              alt="Baúl de Archivos y Repositorio" class="cuartel-img" />
-          </picture>
-          <span class="cuartel-label">ARCHIVOS /<br />REPOSITORIO</span>
-        </a>
-
-        <!-- Capa 14: Tocadisco (z-index: 140) — DISCOGRAFÍA -->
-        <a href="./discografia.html" data-cuartel-item="discografia"
-          class="cuartel-item cuartel-item--interactive cuartel-tocadisco" aria-label="Discografía">
-          <span class="cuartel-label">DISCOGRAFÍA</span>
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/tocadisco.webp" type="image/webp" />
-            <img src="./cuartel/tocadisco.png" width="265" height="219" decoding="async"
-              alt="Tocadisco — Discografía" class="cuartel-img" />
-          </picture>
-        </a>
-
-        <!-- Capa 15: Lámpara (z-index: 150) -->
-        <div class="cuartel-item cuartel-item--static cuartel-lampara">
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/lampara.webp" type="image/webp" />
-            <img src="./cuartel/lampara.png" width="116" height="515" decoding="async" alt=""
-              class="cuartel-img" aria-hidden="true" />
-          </picture>
-        </div>
-
-        <!-- CENTRO -->
-        <!-- Capa 7: Escritorio (z-index: 70) -->
-        <div class="cuartel-item cuartel-item--static cuartel-escritorio">
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/escritorio.webp" type="image/webp" />
-            <img src="./cuartel/escritorio.png" width="410" height="310" decoding="async"
-              alt="Escritorio de El General" class="cuartel-img" />
-          </picture>
-        </div>
-
-        <!-- Capa 16: Silla izquierda (z-index: 160) -->
-        <div class="cuartel-item cuartel-item--static cuartel-silla-izq">
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/silla.webp" type="image/webp" />
-            <img src="./cuartel/silla.png" width="150" height="214" decoding="async" alt=""
-              class="cuartel-img" aria-hidden="true" />
-          </picture>
-        </div>
-
-        <!-- Capa 17: Silla derecha volteada (z-index: 170) -->
-        <div class="cuartel-item cuartel-item--static cuartel-silla-der">
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/silla.webp" type="image/webp" />
-            <img src="./cuartel/silla.png" width="150" height="214" decoding="async" alt=""
-              class="cuartel-img" aria-hidden="true" />
-          </picture>
-        </div>
-
-        <!-- LADO DERECHO -->
-        <!-- Capa 5: Estante / Biblioteca (z-index: 50) — HISTORIA -->
-        <a href="./biografia.html" data-cuartel-item="historia"
-          class="cuartel-item cuartel-item--interactive cuartel-estante" aria-label="Historia">
-          <span class="cuartel-label">HISTORIA</span>
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/estante.webp" type="image/webp" />
-            <img src="./cuartel/estante.png" width="258" height="482" decoding="async"
-              alt="Biblioteca — Historia" class="cuartel-img" />
-          </picture>
-        </a>
-
-        <!-- Capa 6: Fotos en la pared (z-index: 60) — GALERÍA -->
-        <a href="./galeria.html" data-cuartel-item="galeria"
-          class="cuartel-item cuartel-item--interactive cuartel-fotos" aria-label="Galería">
-          <span class="cuartel-label">GALERÍA</span>
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/fotos.webp" type="image/webp" />
-            <img src="./cuartel/fotos.png" width="360" height="271" decoding="async"
-              alt="Fotos en la pared — Galería" class="cuartel-img" />
-          </picture>
-        </a>
-
-        <!-- Capa 8: Mueble 2 (z-index: 80) -->
-        <div class="cuartel-item cuartel-item--static cuartel-mueble2">
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/mueble2.webp" type="image/webp" />
-            <img src="./cuartel/mueble2.png" width="602" height="373" decoding="async" alt=""
-              class="cuartel-img" aria-hidden="true" />
-          </picture>
-        </div>
-
-        <!-- Capa 10: Trofeos (z-index: 100) — CURIOSIDADES -->
-        <a href="./curiosidades.html" data-cuartel-item="curiosidades"
-          class="cuartel-item cuartel-item--interactive cuartel-trofeos" aria-label="Curiosidades">
-          <span class="cuartel-label">CURIOSIDADES</span>
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/trofeos.webp" type="image/webp" />
-            <img src="./cuartel/trofeos.png" width="219" height="166" decoding="async"
-              alt="Trofeos — Curiosidades" class="cuartel-img" />
-          </picture>
-        </a>
-
-        <!-- Capa 11: Radio militar (z-index: 110) -->
-        <div class="cuartel-item cuartel-item--static cuartel-radio">
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/radio.webp" type="image/webp" />
-            <img src="./cuartel/radio.png" width="178" height="119" decoding="async" alt=""
-              class="cuartel-img" aria-hidden="true" />
-          </picture>
-        </div>
-
-        <!-- Capa 12: Teléfono (z-index: 120) — CONTÁCTANOS -->
-        <a href="./contactanos.html" data-cuartel-item="contacto"
-          class="cuartel-item cuartel-item--interactive cuartel-telefono" aria-label="Contáctanos">
-          <span class="cuartel-label">CONTÁCTANOS</span>
-          <picture class="cuartel-picture">
-            <source srcset="./cuartel/telefono.webp" type="image/webp" />
-            <img src="./cuartel/telefono.png" width="172" height="122" decoding="async"
-              alt="Teléfono — Contáctanos" class="cuartel-img" />
-          </picture>
-        </a>
-
-        <!-- Capa 20: Título (z-index: 200) -->
-        <h1 class="cuartel-title">
-          <span class="cuartel-title__line1">Cuartel Musical de</span>
-          <span class="cuartel-title__line2">El General</span>
-        </h1>
-
       </div>
-    </div>
 
-    <!-- Popup Central de Objetos Interactivos del Cuartel -->
-    <div class="cuartel-popup-overlay" id="cuartel-popup-overlay" role="dialog" aria-modal="true" aria-hidden="true"
-      aria-labelledby="cuartel-popup-title">
-      <div class="cuartel-popup" id="cuartel-popup">
-        <div class="cuartel-popup__icon-wrap">
-          <img src="./cuartel/ico-discografia.svg" alt="" class="cuartel-popup__icon" id="cuartel-popup-icon"
-            aria-hidden="true" />
-        </div>
-        <h2 class="cuartel-popup__title" id="cuartel-popup-title">Discografía</h2>
-        <p class="cuartel-popup__desc" id="cuartel-popup-desc"></p>
-        <div class="cuartel-popup__actions">
-          <button type="button" class="cuartel-popup__btn cuartel-popup__btn--cancel" id="cuartel-popup-cancel"
-            aria-label="Cancelar y cerrar ventana">
-            <span>Cancelar</span>
-            <kbd class="cuartel-popup__kbd">Esc</kbd>
-          </button>
-          <a href="#" class="cuartel-popup__btn cuartel-popup__btn--go" id="cuartel-popup-go">
-            <span>Ir</span>
-            <svg class="cuartel-popup__go-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none"
-              stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
+      <div class="cuartel-viewport" id="cuartel-viewport">
+        <div class="cuartel-scene" id="cuartel-scene">
+
+          <!-- Iluminación ambiental cálida y spotlight interactivo -->
+          <div class="cuartel-ambient-light" id="cuartel-ambient-light" aria-hidden="true"></div>
+
+          <!-- Capa 2: Piso (z-index: 10) -->
+          <div class="cuartel-layer cuartel-layer--static cuartel-piso">
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/piso.svg" type="image/svg+xml" />
+              <source srcset="./cuartel/piso.webp" type="image/webp" />
+              <img src="./cuartel/piso.png" width="1920" height="281" fetchpriority="high" decoding="async" alt=""
+                class="cuartel-img" aria-hidden="true" />
+            </picture>
+          </div>
+
+          <!-- Capa 3: Paredes en perspectiva (z-index: 20) -->
+          <div class="cuartel-layer cuartel-layer--static cuartel-paredes">
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/paredes.svg" type="image/svg+xml" />
+              <source srcset="./cuartel/paredes.webp" type="image/webp" />
+              <img src="./cuartel/paredes.png" width="1920" height="840" fetchpriority="high" decoding="async" alt=""
+                class="cuartel-img" aria-hidden="true" />
+            </picture>
+          </div>
+
+          <!-- LADO IZQUIERDO -->
+          <!-- Capa 4: Cartelera (z-index: 40) — ANÉCDOTAS -->
+          <a href="#anecdotas" data-cuartel-item="anecdotas"
+            class="cuartel-item cuartel-item--interactive cuartel-cartelera" aria-label="Anécdotas">
+            <span class="cuartel-label">ANÉCDOTAS</span>
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/cartelera.webp" type="image/webp" />
+              <img src="./cuartel/cartelera.png" width="268" height="240" decoding="async" alt="Cartelera de Anécdotas"
+                class="cuartel-img" />
+            </picture>
           </a>
+
+          <!-- Capa 9: Mueble 1 (z-index: 90) -->
+          <div class="cuartel-item cuartel-item--static cuartel-mueble1">
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/mueble1.webp" type="image/webp" />
+              <img src="./cuartel/mueble1.png" width="422" height="364" decoding="async" alt="" class="cuartel-img"
+                aria-hidden="true" />
+            </picture>
+          </div>
+
+          <!-- Capa 13: Baúl (z-index: 130) — ARCHIVOS / REPOSITORIO -->
+          <a href="./archivo.html" data-cuartel-item="archivos"
+            class="cuartel-item cuartel-item--interactive cuartel-baul" aria-label="Archivos y Repositorio">
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/baul.webp" type="image/webp" />
+              <img src="./cuartel/baul.png" width="234" height="189" decoding="async"
+                alt="Baúl de Archivos y Repositorio" class="cuartel-img" />
+            </picture>
+            <span class="cuartel-label">ARCHIVOS /<br />REPOSITORIO</span>
+          </a>
+
+          <!-- Capa 14: Tocadisco (z-index: 140) — DISCOGRAFÍA -->
+          <a href="./discografia.html" data-cuartel-item="discografia"
+            class="cuartel-item cuartel-item--interactive cuartel-tocadisco" aria-label="Discografía">
+            <span class="cuartel-label">DISCOGRAFÍA</span>
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/tocadisco.webp" type="image/webp" />
+              <img src="./cuartel/tocadisco.png" width="265" height="219" decoding="async" alt="Tocadisco — Discografía"
+                class="cuartel-img" />
+            </picture>
+          </a>
+
+          <!-- Capa 15: Lámpara (z-index: 150) -->
+          <div class="cuartel-item cuartel-item--static cuartel-lampara">
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/lampara.webp" type="image/webp" />
+              <img src="./cuartel/lampara.png" width="116" height="515" decoding="async" alt="" class="cuartel-img"
+                aria-hidden="true" />
+            </picture>
+          </div>
+
+          <!-- CENTRO -->
+          <!-- Capa 7: Escritorio (z-index: 70) -->
+          <div class="cuartel-item cuartel-item--static cuartel-escritorio">
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/escritorio.webp" type="image/webp" />
+              <img src="./cuartel/escritorio.png" width="410" height="310" decoding="async"
+                alt="Escritorio de El General" class="cuartel-img" />
+            </picture>
+          </div>
+
+          <!-- Capa 16: Silla izquierda (z-index: 160) -->
+          <div class="cuartel-item cuartel-item--static cuartel-silla-izq">
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/silla.webp" type="image/webp" />
+              <img src="./cuartel/silla.png" width="150" height="214" decoding="async" alt="" class="cuartel-img"
+                aria-hidden="true" />
+            </picture>
+          </div>
+
+          <!-- Capa 17: Silla derecha volteada (z-index: 170) -->
+          <div class="cuartel-item cuartel-item--static cuartel-silla-der">
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/silla.webp" type="image/webp" />
+              <img src="./cuartel/silla.png" width="150" height="214" decoding="async" alt="" class="cuartel-img"
+                aria-hidden="true" />
+            </picture>
+          </div>
+
+          <!-- LADO DERECHO -->
+          <!-- Capa 5: Estante / Biblioteca (z-index: 50) — HISTORIA -->
+          <a href="./historia.html" data-cuartel-item="historia"
+            class="cuartel-item cuartel-item--interactive cuartel-estante" aria-label="Historia">
+            <span class="cuartel-label">HISTORIA</span>
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/estante.webp" type="image/webp" />
+              <img src="./cuartel/estante.png" width="258" height="482" decoding="async" alt="Biblioteca — Historia"
+                class="cuartel-img" />
+            </picture>
+          </a>
+
+          <!-- Capa 6: Fotos en la pared (z-index: 60) — GALERÍA -->
+          <a href="./galeria.html" data-cuartel-item="galeria"
+            class="cuartel-item cuartel-item--interactive cuartel-fotos" aria-label="Galería">
+            <span class="cuartel-label">GALERÍA</span>
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/fotos.webp" type="image/webp" />
+              <img src="./cuartel/fotos.png" width="360" height="271" decoding="async" alt="Fotos en la pared — Galería"
+                class="cuartel-img" />
+            </picture>
+          </a>
+
+          <!-- Capa 8: Mueble 2 (z-index: 80) -->
+          <div class="cuartel-item cuartel-item--static cuartel-mueble2">
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/mueble2.webp" type="image/webp" />
+              <img src="./cuartel/mueble2.png" width="602" height="373" decoding="async" alt="" class="cuartel-img"
+                aria-hidden="true" />
+            </picture>
+          </div>
+
+          <!-- Capa 10: Trofeos (z-index: 100) — CURIOSIDADES -->
+          <a href="./curiosidades.html" data-cuartel-item="curiosidades"
+            class="cuartel-item cuartel-item--interactive cuartel-trofeos" aria-label="Curiosidades">
+            <span class="cuartel-label">CURIOSIDADES</span>
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/trofeos.webp" type="image/webp" />
+              <img src="./cuartel/trofeos.png" width="219" height="166" decoding="async" alt="Trofeos — Curiosidades"
+                class="cuartel-img" />
+            </picture>
+          </a>
+
+          <!-- Capa 11: Radio militar (z-index: 110) -->
+          <div class="cuartel-item cuartel-item--static cuartel-radio">
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/radio.webp" type="image/webp" />
+              <img src="./cuartel/radio.png" width="178" height="119" decoding="async" alt="" class="cuartel-img"
+                aria-hidden="true" />
+            </picture>
+          </div>
+
+          <!-- Capa 12: Teléfono (z-index: 120) — CONTÁCTANOS -->
+          <a href="./contactanos.html" data-cuartel-item="contacto"
+            class="cuartel-item cuartel-item--interactive cuartel-telefono" aria-label="Contáctanos">
+            <span class="cuartel-label">CONTÁCTANOS</span>
+            <picture class="cuartel-picture">
+              <source srcset="./cuartel/telefono.webp" type="image/webp" />
+              <img src="./cuartel/telefono.png" width="172" height="122" decoding="async" alt="Teléfono — Contáctanos"
+                class="cuartel-img" />
+            </picture>
+          </a>
+
+          <!-- Capa 20: Título (z-index: 200) -->
+          <h1 class="cuartel-title">
+            <span class="cuartel-title__line1">Cuartel Musical de</span>
+            <span class="cuartel-title__line2">El General</span>
+          </h1>
+
         </div>
       </div>
-    </div>
 
-    <!-- Barra rápida interactiva de los 7 rincones del Cuartel -->
-    <nav class="cuartel-dock" id="cuartel-dock" aria-label="Accesos rápidos del Cuartel Musical">
-      <span class="cuartel-dock__hint bebas" aria-hidden="true">EXPLORA EL CUARTEL</span>
-      <div class="cuartel-dock__pills">
-        <button type="button" class="cuartel-dock__pill" data-dock-item="anecdotas">Anécdotas</button>
-        <button type="button" class="cuartel-dock__pill" data-dock-item="discografia">Discografía</button>
-        <button type="button" class="cuartel-dock__pill" data-dock-item="archivos">Archivos</button>
-        <button type="button" class="cuartel-dock__pill" data-dock-item="historia">Historia</button>
-        <button type="button" class="cuartel-dock__pill" data-dock-item="galeria">Galería</button>
-        <button type="button" class="cuartel-dock__pill" data-dock-item="curiosidades">Curiosidades</button>
-        <button type="button" class="cuartel-dock__pill" data-dock-item="contacto">Contáctanos</button>
-      </div>
-    </nav>
-
-    <!-- Indicador dinámico de deslizamiento para pantallas verticales -->
-    <div class="cuartel-drag-hint" id="cuartel-drag-hint" aria-hidden="true">
-      <div class="cuartel-drag-hint__row">
-        <span class="cuartel-drag-hint__chevrons cuartel-drag-hint__chevrons--left">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"></polyline></svg>
-        </span>
-        <svg class="cuartel-drag-hint__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
-          stroke-linecap="round" stroke-linejoin="round">
-          <path d='M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0' />
-          <path d='M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2' />
-          <path d='M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8' />
-          <path d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15' />
-        </svg>
-        <span class="cuartel-drag-hint__text">Desliza para explorar el cuartel</span>
-        <span class="cuartel-drag-hint__chevrons cuartel-drag-hint__chevrons--right">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"></polyline></svg>
-        </span>
-      </div>
-      <div class="cuartel-drag-hint__track">
-        <span class="cuartel-drag-hint__thumb"></span>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════
-         BIENVENIDA — SOBRE EL GENERAL (PARTE 2)
-    ═══════════════════════════════════════════ -->
-  <section class="sobre-general" id="sobre-general" aria-label="Recordemos Algo">
-    <div class="sobre-p2" id="sobre-p2">
-      <!-- Fondo: radial dorado rotado 180°, abajo derecha -->
-      <div class="sobre-p2-bg-radial" aria-hidden="true">
-        <img src="./dorado_radial.png" alt="" />
-      </div>
-
-      <!-- Header: "Recordemos Algo" + separador dorado -->
-      <div class="sobre-p2-header">
-        <span class="sobre-p2-recordemos arkipelago">Recordemos Algo</span>
-        <img src="./separador_dorado.png" alt="" class="sobre-p2-separador" />
-      </div>
-
-      <!-- Cuerpo: izquierda cards / derecha frase -->
-      <div class="sobre-p2-body">
-        <!-- Izquierda: stack de cards -->
-        <div class="sobre-p2-left">
-          <div class="sobre-cards-stack" id="sobre-cards-stack">
-            <div class="sobre-card" id="sobre-card-2" data-idx="2">
-              <img src="./sobre/general3.jpg" alt="Retrato de El General en la época dorada del reggae en español" />
-              <span class="sobre-card-label arkipelago">El General</span>
-            </div>
-            <div class="sobre-card" id="sobre-card-1" data-idx="1">
-              <img src="./sobre/general5.jpg" alt="El General, el pionero del reggae latino y dancehall en español" />
-              <span class="sobre-card-label arkipelago">El Pionero</span>
-            </div>
-            <div class="sobre-card" id="sobre-card-0" data-idx="0">
-              <img src="./sobre/general4.jpg" alt="Edgardo Franco, conocido artísticamente como El General" />
-              <span class="sobre-card-label arkipelago">Edgardo Franco</span>
-            </div>
+      <!-- Popup Central de Objetos Interactivos del Cuartel -->
+      <div class="cuartel-popup-overlay" id="cuartel-popup-overlay" role="dialog" aria-modal="true" aria-hidden="true"
+        aria-labelledby="cuartel-popup-title">
+        <div class="cuartel-popup" id="cuartel-popup">
+          <div class="cuartel-popup__icon-wrap">
+            <img src="./cuartel/ico-discografia.svg" alt="" class="cuartel-popup__icon" id="cuartel-popup-icon"
+              aria-hidden="true" />
+          </div>
+          <h2 class="cuartel-popup__title" id="cuartel-popup-title">Discografía</h2>
+          <p class="cuartel-popup__desc" id="cuartel-popup-desc"></p>
+          <div class="cuartel-popup__actions">
+            <button type="button" class="cuartel-popup__btn cuartel-popup__btn--cancel" id="cuartel-popup-cancel"
+              aria-label="Cancelar y cerrar ventana">
+              <span>Cancelar</span>
+              <kbd class="cuartel-popup__kbd">Esc</kbd>
+            </button>
+            <a href="#" class="cuartel-popup__btn cuartel-popup__btn--go" id="cuartel-popup-go">
+              <span>Ir</span>
+              <svg class="cuartel-popup__go-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none"
+                stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
           </div>
         </div>
-
-        <!-- Derecha: frase grande Bebas Neue -->
-        <div class="sobre-p2-right" id="sobre-p2-right">
-          <div class="sobre-frase" id="sobre-frase">
-            <p class="sobre-frase-linea bebas" data-fline="0">La <span class="arkipelago accent">Energía</span> de esa
-            </p>
-            <p class="sobre-frase-linea bebas" data-fline="1">Generación, <span class="arkipelago accent">Cada
-                Baile</span></p>
-            <p class="sobre-frase-linea bebas" data-fline="2"><span class="arkipelago accent">y Alegría</span>, hizo
-              posible</p>
-            <p class="sobre-frase-linea bebas" data-fline="3">un movimiento musical</p>
-            <p class="sobre-frase-linea bebas" data-fline="4">que aún vive en</p>
-            <p class="sobre-frase-linea bebas" data-fline="5">el <span class="arkipelago accent">Ritmo Latino</span></p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════
-         ESPACIADOR — BIENVENIDA → ANÉCDOTAS
-    ═══════════════════════════════════════════ -->
-  <div class="section-spacer" aria-hidden="true"></div>
-
-  <!-- ═══════════════════════════════════════════
-         ANÉCDOTAS — Tu Historia con El General
-    ═══════════════════════════════════════════ -->
-  <section class="anecdotas-section" id="anecdotas" aria-label="Tu Historia con El General">
-
-    <!-- MURAL CALLEJERO DE FONDO (detrás de vault-background) -->
-    <div class="anecdotas-mural-bg" aria-hidden="true">
-      <picture class="anecdotas-mural-picture">
-        <source srcset="./reestructuracion/01-mural/fondo-mural.webp" type="image/webp" />
-        <img src="./reestructuracion/01-mural/fondo-mural.jpg" alt="" class="anecdotas-mural-img" loading="lazy"
-          decoding="async" />
-      </picture>
-      <div class="anecdotas-mural-scrim"></div>
-    </div>
-
-    <!-- HEADER -->
-    <div class="anecdotas-header">
-      <div class="anecdotas-live-pill bebas" id="anecdotas-live-pill">
-        <span class="anecdotas-live-dot" aria-hidden="true"></span>
-        <span>MURAL EN VIVO · <strong id="anec-total-count">+100</strong> RECUERDOS DE SEGUIDORES</span>
-      </div>
-      <p class="anecdotas-subtitulo bebas">TU HISTORIA CON EL GENERAL</p>
-      <h2 class="anecdotas-titulo lusitana">Mural de Seguidores</h2>
-
-      <a href="./anecdota.html" class="anecdotas-cta-btn" id="btn-compartir-historia">
-        <span class="anecdotas-cta-sheen" aria-hidden="true"></span>
-        <svg class="anecdotas-cta-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
-          stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M12 20h9"></path>
-          <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
-        </svg>
-        <span>COMPARTE TU HISTORIA</span>
-        <svg class="anecdotas-cta-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
-          stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <line x1="5" y1="12" x2="19" y2="12"></line>
-          <polyline points="12 5 19 12 12 19"></polyline>
-        </svg>
-      </a>
-    </div>
-
-    <!-- CAPA DE FONDO (VaultBackground) -->
-    <div class="vault-background" id="vault-background" aria-hidden="true">
-      <div class="vault-grid" id="vault-grid"></div>
-      <div class="vault-overlay"></div>
-    </div>
-
-    <!-- CAPA ACTIVA (FeatureGrid) -->
-    <div class="feature-grid-wrapper">
-      <div class="feature-grid" id="feature-grid"></div>
-
-      <!-- Paginación -->
-      <div class="anecdotas-pagination" id="anecdotas-pagination">
-        <button class="anec-page-btn" id="anec-prev" aria-label="Ver historias anteriores">&#8592; Anteriores</button>
-        <div class="anec-page-center">
-          <span class="anec-page-info" id="anec-page-info"></span>
-          <span class="anec-rotation-status" id="anec-rotation-status" aria-live="polite">Pasa el cursor sobre una
-            historia para pausar</span>
-        </div>
-        <button class="anec-page-btn" id="anec-next" aria-label="Ver más historias">Siguientes &#8594;</button>
       </div>
 
-      <!-- Invitación inferior tras leer historias -->
-      <div class="anecdotas-bottom-cta">
-        <div class="anecdotas-bottom-cta__copy">
-          <p class="anecdotas-bottom-cta__title bebas">¿TAMBIÉN TIENES UN RECUERDO CON EL GENERAL?</p>
-          <p class="anecdotas-bottom-cta__desc roboto-regular">
-            Sube tu anécdota o foto y forma parte del mural oficial del legado.
-          </p>
+      <!-- Barra rápida interactiva de los 7 rincones del Cuartel -->
+      <nav class="cuartel-dock" id="cuartel-dock" aria-label="Accesos rápidos del Cuartel Musical">
+        <span class="cuartel-dock__hint bebas" aria-hidden="true">EXPLORA EL CUARTEL</span>
+        <div class="cuartel-dock__pills">
+          <button type="button" class="cuartel-dock__pill" data-dock-item="anecdotas">Anécdotas</button>
+          <button type="button" class="cuartel-dock__pill" data-dock-item="discografia">Discografía</button>
+          <button type="button" class="cuartel-dock__pill" data-dock-item="archivos">Archivos</button>
+          <button type="button" class="cuartel-dock__pill" data-dock-item="historia">Historia</button>
+          <button type="button" class="cuartel-dock__pill" data-dock-item="galeria">Galería</button>
+          <button type="button" class="cuartel-dock__pill" data-dock-item="curiosidades">Curiosidades</button>
+          <button type="button" class="cuartel-dock__pill" data-dock-item="contacto">Contáctanos</button>
         </div>
-        <a href="./anecdota.html" class="anecdotas-bottom-cta__btn bebas">
-          <span>PUBLICAR MI ANÉCDOTA</span>
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
+      </nav>
+
+      <!-- Indicador dinámico de deslizamiento para pantallas verticales -->
+      <div class="cuartel-drag-hint" id="cuartel-drag-hint" aria-hidden="true">
+        <div class="cuartel-drag-hint__row">
+          <span class="cuartel-drag-hint__chevrons cuartel-drag-hint__chevrons--left">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </span>
+          <svg class="cuartel-drag-hint__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d='M18 11V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v0' />
+            <path d='M14 10V4a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v2' />
+            <path d='M10 10.5V6a2 2 0 0 0-2-2v0a2 2 0 0 0-2 2v8' />
+            <path
+              d='M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15' />
           </svg>
-        </a>
-      </div>
-    </div>
-
-    <!-- MODAL DE DETALLE -->
-    <div class="anec-modal-overlay" id="anec-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
-      <div class="anec-modal" id="anec-modal">
-        <button class="anec-modal-close" id="anec-modal-close" aria-label="Cerrar historia">✕</button>
-        <div class="anec-modal-content" id="anec-modal-content"></div>
-      </div>
-    </div>
-
-  </section>
-
-  <div class="section-spacer" aria-hidden="true"></div>
-
-  <!-- ═══════════════════════════════════════════
-         GALERÍA (HOME — Animación Polaroid con Scroll)
-    ═══════════════════════════════════════════ -->
-  <div class="galeria-home-scroll-wrapper" id="galeria-home-scroll-wrapper">
-    <section class="galeria-home-section" id="galeria-home" aria-label="Galería Visual">
-      <!-- Escenario de Polaroids animadas desde el fondo hacia izquierda/derecha -->
-      <div class="galeria-home-stage" id="galeria-home-stage" aria-hidden="true"></div>
-
-      <!-- Tarjeta central interactiva con CTA hacia galeria.html -->
-      <div class="galeria-home-card" id="galeria-home-card">
-        <!-- Esquinas tipo visor fotográfico -->
-        <span class="galeria-viewfinder galeria-viewfinder--tl" aria-hidden="true"></span>
-        <span class="galeria-viewfinder galeria-viewfinder--tr" aria-hidden="true"></span>
-        <span class="galeria-viewfinder galeria-viewfinder--bl" aria-hidden="true"></span>
-        <span class="galeria-viewfinder galeria-viewfinder--br" aria-hidden="true"></span>
-
-        <!-- Resplandor dinámico que sigue al cursor -->
-        <div class="galeria-card-spotlight" aria-hidden="true"></div>
-
-        <!-- Barra superior: etiqueta + contador sincronizado con el scroll -->
-        <div class="galeria-card-topbar">
-          <span class="galeria-home-badge bebas">
-            <span class="galeria-badge-dot" aria-hidden="true"></span>
-            UN LEGADO VISUAL
-          </span>
-          <span class="galeria-frame-counter bebas" id="galeria-frame-counter" aria-label="Fotografía actual">
-            <span id="galeria-frame-current">01</span>
-            <span class="galeria-frame-sep">/</span>
-            <span id="galeria-frame-total">20</span>
-          </span>
-        </div>
-
-        <h2 class="galeria-home-titulo lusitana gold-gradient-text">Galería</h2>
-        <p class="galeria-home-desc roboto-regular">
-          Revive conciertos, momentos inéditos y el archivo fotográfico oficial de El General.
-        </p>
-
-        <!-- Tira interactiva de miniaturas (poblada por galeria-home.js) -->
-        <div class="galeria-preview-strip" id="galeria-preview-strip" aria-label="Vista previa de fotografías"></div>
-
-        <!-- Botón CTA principal con brillo y micro-interacción -->
-        <div class="galeria-cta-wrap">
-          <a href="./galeria.html" class="galeria-home-cta" id="galeria-home-cta">
-            <span class="galeria-home-cta__sheen" aria-hidden="true"></span>
-            <span class="galeria-home-cta__label">Explorar Galería</span>
-            <svg class="galeria-home-cta__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none"
-              stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
-              aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
+          <span class="cuartel-drag-hint__text">Desliza para explorar el cuartel</span>
+          <span class="cuartel-drag-hint__chevrons cuartel-drag-hint__chevrons--right">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
             </svg>
-          </a>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"
+              stroke-linejoin="round">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </span>
         </div>
-
-        <!-- Barra de progreso sincronizada con el scroll del túnel de Polaroids -->
-        <div class="galeria-scroll-progress" aria-hidden="true">
-          <span class="galeria-scroll-progress__bar" id="galeria-scroll-progress-bar"></span>
+        <div class="cuartel-drag-hint__track">
+          <span class="cuartel-drag-hint__thumb"></span>
         </div>
       </div>
     </section>
-  </div>
 
-  <!-- ═══════════════════════════════════════════
-         ESPACIADOR — GALERÍA → TRANSICIÓN 2
+    <!-- ═══════════════════════════════════════════
+         BIENVENIDA — SOBRE EL GENERAL (PARTE 2)
     ═══════════════════════════════════════════ -->
-  <div class="section-spacer" aria-hidden="true"></div>
-
-  <!-- ═══════════════════════════════════════════
-         TRANSICIÓN 2
-    ═══════════════════════════════════════════ -->
-  <section class="transicion-2" id="transicion-2" aria-label="Transición 2">
-
-    <!-- Fondo: degradado dorado radial rotado 180 (abajo derecha) -->
-    <div class="t2-bg-radial" aria-hidden="true">
-      <img src="./dorado_radial.png" alt="" />
-    </div>
-
-    <!-- Textos de fondo SVG (SIGUE EL LEGADO) con 40% opacidad -->
-    <div class="t2-bg-text" aria-hidden="true">
-      <img src="./sigueel.svg" alt="Sigue el" class="t2-svg-sigue" />
-      <img src="./ritmo.svg" alt="Ritmo" class="t2-svg-legado" />
-    </div>
-
-    <!-- Cuerpo principal: textos animados e imágenes -->
-    <div class="t2-body" id="t2-body">
-
-      <!-- Línea 1 (Top Left) -->
-      <div class="t2-part t2-top-left" data-part="1">
-        <p class="bebas t2-text">Y NADIE</p>
-        <img src="./transicion2/01.jpg" alt="Fotografía de archivo de El General durante su trayectoria musical" class="t2-img t2-img-1" />
-      </div>
-
-      <!-- Línea 2 (Center) -->
-      <div class="t2-part t2-center" data-part="2">
-        <p class="bebas t2-text">LO PUEDE</p>
-      </div>
-
-      <!-- Línea 3 (Bottom Right) -->
-      <div class="t2-part t2-bottom-right" data-part="3">
-        <p class="bebas t2-text">PARAR...aa</p>
-        <img src="./transicion2/02.jpg" alt="Imagen emblemática de la energía y el legado latino de El General" class="t2-img t2-img-2" />
-      </div>
-
-    </div>
-
-    <!-- Indicador interactivo para continuar hacia Historia -->
-    <a href="#historia-home" class="t2-scroll-cue bebas" aria-label="Continuar a la sección Historia">
-      <span>SIGUE LA HISTORIA</span>
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
-        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <line x1="12" y1="5" x2="12" y2="19"></line>
-        <polyline points="19 12 12 19 5 12"></polyline>
-      </svg>
-    </a>
-  </section>
-
-  <!-- ═══════════════════════════════════════════
-         ESPACIADOR — TRANSICIÓN 2 → HISTORIA
-    ═══════════════════════════════════════════ -->
-  <div class="section-spacer" aria-hidden="true"></div>
-
-  <!-- ═══════════════════════════════════════════
-         HISTORIA
-    ═══════════════════════════════════════════ -->
-  <section class="historia-home-section" id="historia-home" aria-label="Historia de El General">
-    <!-- Spotlight interactivo que sigue al cursor -->
-    <div class="historia-cursor-glow" aria-hidden="true"></div>
-
-    <!-- Fondo disco reutilizado de transicion-1 (sin SVG ni GIF) -->
-    <div class="t1-fondo1" aria-hidden="true">
-      <picture>
-        <source srcset="./disco.webp" type="image/webp" />
-        <img src="./disco.png" alt="" class="t1-disco-img" />
-      </picture>
-    </div>
-    <div class="t1-fondo2" aria-hidden="true"></div>
-
-    <div class="historia-home-header">
-      <p class="historia-home-subtitulo bebas">SIGUE SU</p>
-      <h2 class="historia-home-titulo lusitana gold-gradient-text">Historia</h2>
-    </div>
-
-    <div class="historia-home-main">
-      <!-- Texto izquierdo usando los mismos estilos de .redes-body / .redes-left -->
-      <div class="historia-home-left redes-left">
-        <p class="redes-line line-1 bebas">Conoce cada</p>
-        <p class="redes-line line-2 bebas">detalle</p>
-        <p class="redes-line line-3 bebas">de el</p>
-        <p class="redes-line line-4 arkipelago accent">General</p>
-
-        <div class="historia-era-stats" aria-label="Logros destacados">
-          <div class="historia-stat-pill">
-            <span class="historia-stat-pill__num bebas">32</span>
-            <span class="historia-stat-pill__lbl roboto-regular">Discos de Oro</span>
-          </div>
-          <div class="historia-stat-pill">
-            <span class="historia-stat-pill__num bebas">17</span>
-            <span class="historia-stat-pill__lbl roboto-regular">Discos de Platino</span>
-          </div>
+    <section class="sobre-general" id="sobre-general" aria-label="Recordemos Algo">
+      <div class="sobre-p2" id="sobre-p2">
+        <!-- Fondo: radial dorado rotado 180°, abajo derecha -->
+        <div class="sobre-p2-bg-radial" aria-hidden="true">
+          <img src="./dorado_radial.png" alt="" />
         </div>
-      </div>
 
-      <!-- Secuencia central interactiva de imágenes sobre el disco -->
-      <div class="historia-home-stage" id="historia-home-stage" role="button" tabindex="0"
-        aria-label="Cambiar etapa de la historia de El General">
-        <div class="historia-stage-ring" aria-hidden="true"></div>
-        <div class="historia-stage-glow" aria-hidden="true"></div>
-        <span class="historia-stage-badge bebas" id="historia-stage-badge" aria-hidden="true">01</span>
+        <!-- Header: "Recordemos Algo" + separador dorado -->
+        <div class="sobre-p2-header">
+          <span class="sobre-p2-recordemos arkipelago">Recordemos Algo</span>
+          <img src="./separador_dorado.png" alt="" class="sobre-p2-separador" />
+        </div>
 
-        <picture class="historia-seq-frame is-active" data-era="0">
-          <source srcset="./reestructuracion/03-historia/historia1.webp" type="image/webp" />
-          <img src="./reestructuracion/03-historia/historia1.png" alt="El General — 1985 Los Inicios"
-            class="historia-seq-img" />
-        </picture>
-        <picture class="historia-seq-frame" data-era="1">
-          <source srcset="./reestructuracion/03-historia/historia2.webp" type="image/webp" />
-          <img src="./reestructuracion/03-historia/historia2.png" alt="El General — 1990 El Despegue"
-            class="historia-seq-img" loading="lazy" />
-        </picture>
-        <picture class="historia-seq-frame" data-era="2">
-          <source srcset="./reestructuracion/03-historia/historia3.webp" type="image/webp" />
-          <img src="./reestructuracion/03-historia/historia3.png" alt="El General — 1991 Fenómeno Mundial"
-            class="historia-seq-img" loading="lazy" />
-        </picture>
-        <picture class="historia-seq-frame" data-era="3">
-          <source srcset="./reestructuracion/03-historia/historia4.webp" type="image/webp" />
-          <img src="./reestructuracion/03-historia/historia4.png" alt="El General — 2004 El Retiro"
-            class="historia-seq-img" loading="lazy" />
-        </picture>
-        <picture class="historia-seq-frame" data-era="4">
-          <source srcset="./reestructuracion/03-historia/historia5.webp" type="image/webp" />
-          <img src="./reestructuracion/03-historia/historia5.png" alt="El General — 2026 Legado Eterno"
-            class="historia-seq-img" loading="lazy" />
-        </picture>
-
-        <span class="historia-stage-hint roboto-regular" aria-hidden="true">Clic para explorar etapa</span>
-      </div>
-
-      <!-- Panel derecho interactivo: Línea de tiempo viva -->
-      <div class="historia-era-panel" id="historia-era-panel">
-        <div class="historia-era-card" aria-live="polite">
-          <div class="historia-era-card__top">
-            <span class="historia-era-card__year lusitana gold-gradient-text" id="historia-era-year">01</span>
-            <span class="historia-era-card__step bebas" id="historia-era-step">01 / 05</span>
-          </div>
-          <h3 class="historia-era-card__title bebas" id="historia-era-title">LOS INICIOS</h3>
-          <p class="historia-era-card__desc roboto-regular" id="historia-era-desc">
-            De Río Abajo, Panamá, a New York en la Academia de Arte y Música Erasmus Hall.
-          </p>
-          <div class="historia-era-card__controls">
-            <button type="button" class="historia-era-arrow" id="historia-era-prev"
-              aria-label="Etapa anterior">&larr;</button>
-            <div class="historia-era-progress" aria-hidden="true">
-              <span class="historia-era-progress__bar" id="historia-era-progress-bar"></span>
+        <!-- Cuerpo: izquierda cards / derecha frase -->
+        <div class="sobre-p2-body">
+          <!-- Izquierda: stack de cards -->
+          <div class="sobre-p2-left">
+            <div class="sobre-cards-stack" id="sobre-cards-stack">
+              <div class="sobre-card" id="sobre-card-2" data-idx="2">
+                <img src="./sobre/general3.jpg" alt="Retrato de El General en la época dorada del reggae en español" />
+                <span class="sobre-card-label arkipelago">El General</span>
+              </div>
+              <div class="sobre-card" id="sobre-card-1" data-idx="1">
+                <img src="./sobre/general5.jpg" alt="El General, el pionero del reggae latino y dancehall en español" />
+                <span class="sobre-card-label arkipelago">El Pionero</span>
+              </div>
+              <div class="sobre-card" id="sobre-card-0" data-idx="0">
+                <img src="./sobre/general4.jpg" alt="Edgardo Franco, conocido artísticamente como El General" />
+                <span class="sobre-card-label arkipelago">Edgardo Franco</span>
+              </div>
             </div>
-            <button type="button" class="historia-era-arrow" id="historia-era-next"
-              aria-label="Siguiente etapa">&rarr;</button>
+          </div>
+
+          <!-- Derecha: frase grande Bebas Neue -->
+          <div class="sobre-p2-right" id="sobre-p2-right">
+            <div class="sobre-frase" id="sobre-frase">
+              <p class="sobre-frase-linea bebas" data-fline="0">La <span class="arkipelago accent">Energía</span> de esa
+              </p>
+              <p class="sobre-frase-linea bebas" data-fline="1">Generación, <span class="arkipelago accent">Cada
+                  Baile</span></p>
+              <p class="sobre-frase-linea bebas" data-fline="2"><span class="arkipelago accent">y Alegría</span>, hizo
+                posible</p>
+              <p class="sobre-frase-linea bebas" data-fline="3">un movimiento musical</p>
+              <p class="sobre-frase-linea bebas" data-fline="4">que aún vive en</p>
+              <p class="sobre-frase-linea bebas" data-fline="5">el <span class="arkipelago accent">Ritmo Latino</span>
+              </p>
+            </div>
           </div>
         </div>
-
-        <div class="historia-era-tabs" role="tablist" aria-label="Seleccionar etapa histórica">
-          <button type="button" class="historia-era-tab is-active" role="tab" aria-selected="true" data-era-index="0">
-            <span class="historia-era-tab__dot"></span>
-            <span class="historia-era-tab__year bebas">01</span>
-          </button>
-          <button type="button" class="historia-era-tab" role="tab" aria-selected="false" data-era-index="1">
-            <span class="historia-era-tab__dot"></span>
-            <span class="historia-era-tab__year bebas">02</span>
-          </button>
-          <button type="button" class="historia-era-tab" role="tab" aria-selected="false" data-era-index="2">
-            <span class="historia-era-tab__dot"></span>
-            <span class="historia-era-tab__year bebas">03</span>
-          </button>
-          <button type="button" class="historia-era-tab" role="tab" aria-selected="false" data-era-index="3">
-            <span class="historia-era-tab__dot"></span>
-            <span class="historia-era-tab__year bebas">04</span>
-          </button>
-          <button type="button" class="historia-era-tab" role="tab" aria-selected="false" data-era-index="4">
-            <span class="historia-era-tab__dot"></span>
-            <span class="historia-era-tab__year bebas">05</span>
-          </button>
-        </div>
       </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONECTOR — BIENVENIDA → ANÉCDOTAS
+    ═══════════════════════════════════════════ -->
+    <div class="chapter-divider" aria-hidden="true">
+      <span class="chapter-divider__line chapter-divider__line--left"></span>
+      <span class="chapter-divider__seal bebas">01 · MURAL</span>
+      <span class="chapter-divider__line chapter-divider__line--right"></span>
     </div>
 
-    <!-- 4 Cards abajo al centro -->
-    <div class="historia-home-cards">
-      <a href="./historia.html#sobre-el-general" class="historia-nav-card">
-        <img src="./reestructuracion/03-historia/01-sobre.svg" alt="" class="historia-nav-card__icon"
-          aria-hidden="true" />
-        <div class="historia-nav-card__body">
-          <span class="historia-nav-card__title">Sobre el General</span>
-          <span class="historia-nav-card__more">Ver Más <span class="historia-nav-card__arrow"
-              aria-hidden="true">&rarr;</span></span>
-        </div>
-      </a>
-
-      <a href="./historia.html#timeline" class="historia-nav-card">
-        <img src="./reestructuracion/03-historia/02-timeline.svg" alt="" class="historia-nav-card__icon"
-          aria-hidden="true" />
-        <div class="historia-nav-card__body">
-          <span class="historia-nav-card__title">Línea de Tiempo</span>
-          <span class="historia-nav-card__more">Ver Más <span class="historia-nav-card__arrow"
-              aria-hidden="true">&rarr;</span></span>
-        </div>
-      </a>
-
-      <a href="./historia.html#curiosidades" class="historia-nav-card">
-        <img src="./reestructuracion/03-historia/03-curiosidad.svg" alt="" class="historia-nav-card__icon"
-          aria-hidden="true" />
-        <div class="historia-nav-card__body">
-          <span class="historia-nav-card__title">Curiosidades</span>
-          <span class="historia-nav-card__more">Ver Más <span class="historia-nav-card__arrow"
-              aria-hidden="true">&rarr;</span></span>
-        </div>
-      </a>
-
-      <a href="./historia.html#biografia" class="historia-nav-card">
-        <img src="./reestructuracion/03-historia/04-biografia.svg" alt="" class="historia-nav-card__icon"
-          aria-hidden="true" />
-        <div class="historia-nav-card__body">
-          <span class="historia-nav-card__title">Biografía</span>
-          <span class="historia-nav-card__more">Ver Más <span class="historia-nav-card__arrow"
-              aria-hidden="true">&rarr;</span></span>
-        </div>
-      </a>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════
-         ESPACIADOR — HISTORIA → MÚSICA
+    <!-- ═══════════════════════════════════════════
+         ANÉCDOTAS — Tu Historia con El General
     ═══════════════════════════════════════════ -->
-  <div class="section-spacer" aria-hidden="true"></div>
+    <section class="anecdotas-section" id="anecdotas" aria-label="Tu Historia con El General">
 
-  <!-- ═══════════════════════════════════════════
-         MÚSICA (Repositorio y Discografía)
-    ═══════════════════════════════════════════ -->
-  <section class="musica-home-section" id="musica-home" aria-label="Música — Discografía y Archivos">
-    <!-- Fondo izquierdo con video WebM y parallax -->
-    <div class="musica-home-bg" aria-hidden="true">
-      <div class="musica-home-picture">
-        <video class="musica-home-video" autoplay loop muted playsinline preload="metadata"
-          poster="./reestructuracion/04-musica/fondo2.webp">
-          <source src="./reestructuracion/04-musica/musica.webm" type="video/webm" />
-        </video>
+      <!-- MURAL CALLEJERO DE FONDO (detrás de vault-background) -->
+      <div class="anecdotas-mural-bg" aria-hidden="true">
+        <picture class="anecdotas-mural-picture">
+          <source srcset="./reestructuracion/01-mural/fondo-mural.webp" type="image/webp" />
+          <img src="./reestructuracion/01-mural/fondo-mural.jpg" alt="" class="anecdotas-mural-img" loading="lazy"
+            decoding="async" />
+        </picture>
+        <div class="anecdotas-mural-scrim"></div>
       </div>
-      <div class="musica-home-scrim"></div>
-    </div>
 
-    <!-- Header centrado -->
-    <div class="musica-home-header">
-      <h2 class="musica-home-titulo lusitana gold-gradient-text">Música</h2>
-      <p class="musica-home-subtitulo lusitana">Descubre el Legado de El General</p>
-    </div>
-
-    <!-- Contenido: Lo Más Sonado (izquierda) + Sonido Original (centro) + 2 cards interactivas (derecha) -->
-    <div class="musica-home-body">
-      <!-- Izquierda: Reproductor preview "Lo Más Sonado" -->
-      <div class="musica-top-panel" id="musica-top-panel" aria-label="Lo Más Sonado — Clásicos de El General">
-        <div class="musica-top-panel__head">
-          <div class="musica-top-panel__title-wrap">
-            <span class="musica-top-badge bebas">
-              <span class="musica-top-badge__dot" aria-hidden="true"></span>
-              PREVIEW DE DISCOGRAFÍA
-            </span>
-            <h3 class="musica-top-title bebas gold-gradient-text">LO MÁS SONADO</h3>
-          </div>
-          <span class="musica-top-count bebas" aria-hidden="true">06 TEMAS</span>
+      <!-- HEADER -->
+      <div class="anecdotas-header">
+        <div class="anecdotas-live-pill bebas" id="anecdotas-live-pill">
+          <span class="anecdotas-live-dot" aria-hidden="true"></span>
+          <span>MURAL EN VIVO · <strong id="anec-total-count">+100</strong> RECUERDOS DE SEGUIDORES</span>
         </div>
+        <p class="anecdotas-subtitulo bebas">TU HISTORIA CON EL GENERAL</p>
+        <h2 class="anecdotas-titulo lusitana">Mural de Seguidores</h2>
 
-        <div class="musica-top-list" id="musica-top-list" role="list">
-          <div class="musica-top-loading roboto-regular">Cargando clásicos de El General...</div>
-        </div>
-
-        <a href="./discografia.html" class="musica-top-footer-link bebas">
-          <span>EXPLORAR TODOS LOS DISCOS</span>
-          <svg class="musica-cta-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+        <a href="./anecdota.html" class="anecdotas-cta-btn" id="btn-compartir-historia">
+          <span class="anecdotas-cta-sheen" aria-hidden="true"></span>
+          <svg class="anecdotas-cta-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor"
+            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 20h9"></path>
+            <path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"></path>
+          </svg>
+          <span>COMPARTE TU HISTORIA</span>
+          <svg class="anecdotas-cta-arrow" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor"
             stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <line x1="5" y1="12" x2="19" y2="12"></line>
             <polyline points="12 5 19 12 12 19"></polyline>
@@ -963,468 +588,897 @@
         </a>
       </div>
 
-      <!-- Centro: Espacio libre para el tocadisco del video + barra "Sonido Original" -->
-      <div class="musica-home-center">
-        <div class="musica-ambient-tag" aria-hidden="true">
-          <div class="musica-eq-bars">
-            <span></span><span></span><span></span><span></span><span></span>
+      <!-- CAPA DE FONDO (VaultBackground) -->
+      <div class="vault-background" id="vault-background" aria-hidden="true">
+        <div class="vault-grid" id="vault-grid"></div>
+        <div class="vault-overlay"></div>
+      </div>
+
+      <!-- CAPA ACTIVA (FeatureGrid) -->
+      <div class="feature-grid-wrapper">
+        <div class="feature-grid" id="feature-grid"></div>
+
+        <!-- Paginación -->
+        <div class="anecdotas-pagination" id="anecdotas-pagination">
+          <button class="anec-page-btn" id="anec-prev" aria-label="Ver historias anteriores">&#8592; Anteriores</button>
+          <div class="anec-page-center">
+            <span class="anec-page-info" id="anec-page-info"></span>
+            <span class="anec-rotation-status" id="anec-rotation-status" aria-live="polite">Pasa el cursor sobre una
+              historia para pausar</span>
           </div>
-          <div class="musica-ambient-copy">
-            <span class="musica-ambient-kicker bebas">SONIDO ORIGINAL</span>
-            <span class="musica-ambient-meta roboto-regular">Reggae en Español · 1988 — 2004</span>
-          </div>
+          <button class="anec-page-btn" id="anec-next" aria-label="Ver más historias">Siguientes &#8594;</button>
         </div>
-      </div>
 
-      <div class="musica-home-cards">
-        <a href="./archivo.html" class="musica-home-card musica-home-card--archivo">
-          <div class="musica-card-spotlight" aria-hidden="true"></div>
-
-          <div class="musica-card-top">
-            <span class="musica-card-badge bebas">ARCHIVO HISTÓRICO</span>
-            <span class="musica-card-eq" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </span>
+        <!-- Invitación inferior tras leer historias -->
+        <div class="anecdotas-bottom-cta">
+          <div class="anecdotas-bottom-cta__copy">
+            <p class="anecdotas-bottom-cta__title bebas">¿TAMBIÉN TIENES UN RECUERDO CON EL GENERAL?</p>
+            <p class="anecdotas-bottom-cta__desc roboto-regular">
+              Sube tu anécdota o foto y forma parte del mural oficial del legado.
+            </p>
           </div>
-
-          <span class="musica-home-card__title bebas">REPOSITORIO Y ARCHIVOS</span>
-
-          <div class="musica-home-card__icon-wrap">
-            <span class="musica-icon-ring musica-icon-ring--1" aria-hidden="true"></span>
-            <span class="musica-icon-ring musica-icon-ring--2" aria-hidden="true"></span>
-            <img src="./reestructuracion/04-musica/repositorio.svg" alt="" class="musica-home-card__icon"
-              aria-hidden="true" />
-          </div>
-
-          <span class="musica-home-card__desc roboto-regular">
-            Museo histórico y piezas que nos recuerdan aquella época.
-          </span>
-
-          <span class="musica-home-card__cta bebas">
-            <span>VER ARCHIVOS</span>
-            <svg class="musica-cta-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </span>
-        </a>
-
-        <a href="./discografia.html" class="musica-home-card musica-home-card--discografia">
-          <div class="musica-card-spotlight" aria-hidden="true"></div>
-
-          <div class="musica-card-top">
-            <span class="musica-card-badge bebas">ÁLBUMES OFICIALES</span>
-            <span class="musica-card-eq" aria-hidden="true">
-              <span></span><span></span><span></span><span></span>
-            </span>
-          </div>
-
-          <span class="musica-home-card__title bebas">DISCOGRAFÍA</span>
-
-          <div class="musica-home-card__icon-wrap">
-            <span class="musica-icon-ring musica-icon-ring--1" aria-hidden="true"></span>
-            <span class="musica-icon-ring musica-icon-ring--2" aria-hidden="true"></span>
-            <img src="./reestructuracion/04-musica/discografia.svg" alt="" class="musica-home-card__icon"
-              aria-hidden="true" />
-          </div>
-
-          <span class="musica-home-card__desc roboto-regular">
-            Álbumes completos, clásicos de los 90 y los éxitos que marcaron una era.
-          </span>
-
-          <span class="musica-home-card__cta bebas">
-            <span>VER DISCOS</span>
-            <svg class="musica-cta-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
-              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <line x1="5" y1="12" x2="19" y2="12"></line>
-              <polyline points="12 5 19 12 12 19"></polyline>
-            </svg>
-          </span>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════
-         ESPACIADOR — MÚSICA → BLOG
-    ═══════════════════════════════════════════ -->
-  <div class="section-spacer" aria-hidden="true"></div>
-
-  <!-- ═══════════════════════════════════════════
-         BLOG / NOTICIAS DEL LEGADO
-    ═══════════════════════════════════════════ -->
-  <section class="blog-home-section" id="blog-section" aria-label="Noticias del Legado">
-    <div class="blog-home-bg-radial" aria-hidden="true">
-      <img src="./dorado_radial.png" alt="" />
-    </div>
-
-    <div class="blog-home-container">
-      <div class="blog-home-header">
-        <p class="blog-home-subtitulo bebas">HISTORIAS & NOVEDADES</p>
-        <h2 class="blog-home-titulo lusitana gold-gradient-text">Noticias del Legado</h2>
-        <p class="blog-home-desc roboto-regular">Descubre los momentos más memorables, lanzamientos exclusivos y
-          testimonios de la trayectoria del Rey del Reggae en Español.</p>
-      </div>
-
-      <div class="blog-cards-grid" id="blog-cards-grid">
-        <!-- Renderizado dinámico por blog-section.js -->
-      </div>
-
-      <div class="blog-home-cta-wrap">
-        <a href="./blog.html" class="blog-home-all-btn">
-          VER TODAS LAS NOTICIAS
-          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
-            stroke-linecap="round" stroke-linejoin="round">
-            <line x1="5" y1="12" x2="19" y2="12"></line>
-            <polyline points="12 5 19 12 12 19"></polyline>
-          </svg>
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════
-         ESPACIADOR — BLOG → COMENTARIOS
-    ═══════════════════════════════════════════ -->
-  <div class="section-spacer" aria-hidden="true"></div>
-
-  <!-- ═══════════════════════════════════════════
-         COMENTARIOS DE SEGUIDORES (GENERAL)
-    ═══════════════════════════════════════════ -->
-  <section class="home-comments-section" id="home-comments-section" aria-label="Comentarios de Seguidores">
-    <div class="home-comments-container">
-      <div class="home-comments-header">
-        <div class="home-comments-pill bebas">
-          <span class="home-comments-pill__dot" aria-hidden="true"></span>
-          <span>COMUNIDAD OFICIAL</span>
-        </div>
-        <p class="blog-home-subtitulo bebas">CADA OPINIÓN ES UN LEGADO</p>
-        <h2 class="blog-home-titulo lusitana gold-gradient-text">Comentarios de Seguidores</h2>
-        <a href="#home-comment-form" class="home-comments-jump-btn bebas">
-          <span>DEJAR MI COMENTARIO</span>
-          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"
-            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19"></line>
-            <polyline points="19 12 12 19 5 12"></polyline>
-          </svg>
-        </a>
-      </div>
-
-      <div class="home-comments-list" id="home-comments-list">
-        <div class="home-comments-empty">Cargando comentarios...</div>
-      </div>
-
-      <div class="home-comment-form-wrap">
-        <form class="home-comment-form" id="home-comment-form">
-          <div class="home-comment-form-head">
-            <h3 class="home-comment-form-title">Deja tu comentario</h3>
-            <span class="home-comment-char-count" id="home-comment-char-count">0 / 1000</span>
-          </div>
-          <p class="home-comment-moderation-note">
-            Tu comentario será revisado y aprobado por nuestro equipo antes de publicarse.
-          </p>
-
-          <div class="home-comment-inputs-row">
-            <input type="text" id="home-comment-author" class="home-comment-input" placeholder="Tu nombre *"
-              maxlength="80" required />
-
-            <input type="email" id="home-comment-email" class="home-comment-input"
-              placeholder="Tu email (opcional, para recibir notificación)" maxlength="120" />
-          </div>
-
-          <textarea id="home-comment-text" class="home-comment-textarea"
-            placeholder="Comparte tu recuerdo, opinión o historia sobre El General... *" maxlength="1000"
-            required></textarea>
-
-          <div class="home-comment-pending-banner" id="home-comment-pending-banner" style="display: none;">
-            ✅ ¡Gracias por tu comentario! Ha sido enviado y será visible públicamente una vez sea aprobado en el panel
-            de administración.
-          </div>
-
-          <button type="submit" class="home-comment-submit-btn" id="home-comment-submit-btn">
-            <span class="home-comment-submit-sheen" aria-hidden="true"></span>
-            <span class="home-comment-submit-label">ENVIAR COMENTARIO</span>
+          <a href="./anecdota.html" class="anecdotas-bottom-cta__btn bebas">
+            <span>PUBLICAR MI ANÉCDOTA</span>
             <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
-          </button>
-        </form>
+          </a>
+        </div>
       </div>
+
+      <!-- MODAL DE DETALLE -->
+      <div class="anec-modal-overlay" id="anec-modal-overlay" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="anec-modal" id="anec-modal">
+          <button class="anec-modal-close" id="anec-modal-close" aria-label="Cerrar historia">✕</button>
+          <div class="anec-modal-content" id="anec-modal-content"></div>
+        </div>
+      </div>
+
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true">
+      <span class="chapter-divider__line chapter-divider__line--left"></span>
+      <span class="chapter-divider__seal bebas">02 · GALERÍA</span>
+      <span class="chapter-divider__line chapter-divider__line--right"></span>
     </div>
-  </section>
 
-  <div class="section-spacer" aria-hidden="true"></div>
-
-  <!-- ═══════════════════════════════════════════
-         HERO SECTION (Slider de Videos — movido antes del Footer)
+    <!-- ═══════════════════════════════════════════
+         GALERÍA (HOME — Animación Polaroid con Scroll)
     ═══════════════════════════════════════════ -->
-  <section class="hero-section" id="hero-section" aria-label="Videos musicales de El General">
+    <div class="galeria-home-scroll-wrapper" id="galeria-home-scroll-wrapper">
+      <section class="galeria-home-section" id="galeria-home" aria-label="Galería Visual">
+        <!-- Escenario de Polaroids animadas desde el fondo hacia izquierda/derecha -->
+        <div class="galeria-home-stage" id="galeria-home-stage" aria-hidden="true"></div>
 
-    <!-- TEXTOS SUPERPUESTOS (Capa 1) -->
-    <div class="hero-texts" id="hero-texts">
-      <div class="hero-text-top">
-        <span class="text-nuestra bebas">NUESTRA</span>
-        <span class="text-musica bebas accent">Música</span>
-      </div>
-      <div class="hero-text-bottom">
-        <span class="text-legado arkipelago">Legado</span>
-        <span class="text-latino arkipelago">Latino</span>
-      </div>
-    </div>
+        <!-- Tarjeta central interactiva con CTA hacia galeria.html -->
+        <div class="galeria-home-card" id="galeria-home-card">
+          <!-- Esquinas tipo visor fotográfico -->
+          <span class="galeria-viewfinder galeria-viewfinder--tl" aria-hidden="true"></span>
+          <span class="galeria-viewfinder galeria-viewfinder--tr" aria-hidden="true"></span>
+          <span class="galeria-viewfinder galeria-viewfinder--bl" aria-hidden="true"></span>
+          <span class="galeria-viewfinder galeria-viewfinder--br" aria-hidden="true"></span>
 
-    <!-- STACK DE CARDS (Capas 2–7) -->
-    <div class="cards-stack" id="cards-stack">
-      <div class="card" id="card-0" data-index="0" data-video="./01.mp4">
-        <video class="card-preview" muted playsinline preload="none">
-          <source src="./01.mp4" type="video/mp4" />
-        </video>
-        <img src="./01.png" alt="Miniatura del video musical destacado 1 de El General" class="card-thumb" />
-        <button class="card-play-btn" aria-label="Reproducir video 1">
-          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
-            <polygon points="24,18 46,30 24,42" fill="white" />
-          </svg>
-        </button>
-      </div>
-      <div class="card" id="card-1" data-index="1" data-video="./02.mp4">
-        <video class="card-preview" muted playsinline preload="none">
-          <source src="./02.mp4" type="video/mp4" />
-        </video>
-        <img src="./02.png" alt="Miniatura del video musical destacado 2 de El General" class="card-thumb" />
-        <button class="card-play-btn" aria-label="Reproducir video 2">
-          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
-            <polygon points="24,18 46,30 24,42" fill="white" />
-          </svg>
-        </button>
-      </div>
-      <div class="card" id="card-2" data-index="2" data-video="./03.mp4">
-        <video class="card-preview" muted playsinline preload="none">
-          <source src="./03.mp4" type="video/mp4" />
-        </video>
-        <img src="./03.png" alt="Miniatura del video musical destacado 3 de El General" class="card-thumb" />
-        <button class="card-play-btn" aria-label="Reproducir video 3">
-          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
-            <polygon points="24,18 46,30 24,42" fill="white" />
-          </svg>
-        </button>
-      </div>
-      <div class="card" id="card-3" data-index="3" data-video="./04.mp4">
-        <video class="card-preview" muted playsinline preload="none">
-          <source src="./04.mp4" type="video/mp4" />
-        </video>
-        <img src="./04.png" alt="Miniatura del video musical destacado 4 de El General" class="card-thumb" />
-        <button class="card-play-btn" aria-label="Reproducir video 4">
-          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
-            <polygon points="24,18 46,30 24,42" fill="white" />
-          </svg>
-        </button>
-      </div>
-      <div class="card" id="card-4" data-index="4" data-video="./05.mp4">
-        <video class="card-preview" muted playsinline preload="none">
-          <source src="./05.mp4" type="video/mp4" />
-        </video>
-        <img src="./05.png" alt="Miniatura del video musical destacado 5 de El General" class="card-thumb" />
-        <button class="card-play-btn" aria-label="Reproducir video 5">
-          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
-            <polygon points="24,18 46,30 24,42" fill="white" />
-          </svg>
-        </button>
-      </div>
-      <div class="card" id="card-5" data-index="5" data-video="./06.mp4">
-        <video class="card-preview" muted playsinline preload="none">
-          <source src="./06.mp4" type="video/mp4" />
-        </video>
-        <img src="./06.png" alt="Miniatura del video musical destacado 6 de El General" class="card-thumb" />
-        <button class="card-play-btn" aria-label="Reproducir video 6">
-          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
-            <polygon points="24,18 46,30 24,42" fill="white" />
-          </svg>
-        </button>
-      </div>
-    </div>
+          <!-- Resplandor dinámico que sigue al cursor -->
+          <div class="galeria-card-spotlight" aria-hidden="true"></div>
 
-    <!-- FLECHAS DE NAVEGACIÓN -->
-    <button class="nav-arrow nav-arrow-left" id="nav-left" aria-label="Card anterior">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
-        <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-          stroke-linejoin="round" />
-      </svg>
-    </button>
-    <button class="nav-arrow nav-arrow-right" id="nav-right" aria-label="Card siguiente">
-      <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
-        <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
-          stroke-linejoin="round" />
-      </svg>
-    </button>
-
-    <!-- VIDEO PLAYER (Capa 0 - Fondo al activar Play) -->
-    <div class="video-overlay" id="video-overlay">
-      <video class="video-player" id="video-player" playsinline controls>
-        <source src="" type="video/mp4" />
-      </video>
-      <button class="video-close-btn" id="video-close-btn" aria-label="Cerrar video">✕</button>
-    </div>
-
-    <!-- Indicador de video activo y navegación rápida por puntos -->
-    <div class="hero-slider-hud" id="hero-slider-hud" aria-label="Selector de videos">
-      <span class="hero-slider-counter bebas" id="hero-slider-counter">01 / 06</span>
-      <div class="hero-slider-dots" id="hero-slider-dots" role="tablist" aria-label="Elegir video">
-        <button type="button" class="hero-slider-dot is-active" data-slide="0" aria-label="Video 1"
-          aria-selected="true"></button>
-        <button type="button" class="hero-slider-dot" data-slide="1" aria-label="Video 2"
-          aria-selected="false"></button>
-        <button type="button" class="hero-slider-dot" data-slide="2" aria-label="Video 3"
-          aria-selected="false"></button>
-        <button type="button" class="hero-slider-dot" data-slide="3" aria-label="Video 4"
-          aria-selected="false"></button>
-        <button type="button" class="hero-slider-dot" data-slide="4" aria-label="Video 5"
-          aria-selected="false"></button>
-        <button type="button" class="hero-slider-dot" data-slide="5" aria-label="Video 6"
-          aria-selected="false"></button>
-      </div>
-      <span class="hero-slider-hint roboto-regular">Haz clic en el video para ver con sonido</span>
-    </div>
-
-    <!-- FOOTER / BOTTOM BAR -->
-    <div class="hero-footer" id="hero-footer">
-      <img src="./huella.svg" alt="Huella" class="footer-huella" />
-      <p class="footer-text">Orgullosos de dejar una huella musical,<br>para las nuevas generaciones</p>
-    </div>
-  </section>
-
-  <!-- ═══════════════════════════════════════════
-         ESPACIADOR — HERO → CONTÁCTENOS
-    ═══════════════════════════════════════════ -->
-  <div class="section-spacer" aria-hidden="true"></div>
-
-  <!-- ═══════════════════════════════════════════
-         CONTÁCTENOS (Línea directa con El General)
-    ═══════════════════════════════════════════ -->
-  <section class="contactenos-home-section" id="contactenos-home"
-    aria-label="Contáctenos — Línea directa con El General">
-    <div class="contactenos-home-bg" aria-hidden="true">
-      <video class="contactenos-home-video" autoplay loop muted playsinline preload="metadata"
-        poster="./reestructuracion/05-contactenos/fondo listo.jpg">
-        <source src="./reestructuracion/05-contactenos/contactenos.webm" type="video/webm" />
-      </video>
-      <div class="contactenos-home-scrim"></div>
-    </div>
-
-    <div class="contactenos-home-body">
-      <div class="contactenos-home-spacer">
-        <div class="contactenos-signal-panel" aria-hidden="true">
-          <div class="contactenos-signal-top">
-            <span class="contactenos-ambient-dot"></span>
-            <span class="contactenos-signal-kicker bebas">CONEXIÓN GLOBAL</span>
-            <span class="contactenos-signal-bars">
-              <span></span><span></span><span></span><span></span><span></span>
+          <!-- Barra superior: etiqueta + contador sincronizado con el scroll -->
+          <div class="galeria-card-topbar">
+            <span class="galeria-home-badge bebas">
+              <span class="galeria-badge-dot" aria-hidden="true"></span>
+              UN LEGADO VISUAL
+            </span>
+            <span class="galeria-frame-counter bebas" id="galeria-frame-counter" aria-label="Fotografía actual">
+              <span id="galeria-frame-current">01</span>
+              <span class="galeria-frame-sep">/</span>
+              <span id="galeria-frame-total">20</span>
             </span>
           </div>
-          <p class="contactenos-signal-headline bebas">PANAMÁ AL MUNDO · CUARTEL OFICIAL</p>
-          <div class="contactenos-signal-tags roboto-regular">
-            <span>Respuesta Oficial</span>
-            <span>Prensa &amp; Legado</span>
+
+          <h2 class="galeria-home-titulo lusitana gold-gradient-text">Galería</h2>
+          <p class="galeria-home-desc roboto-regular">
+            Revive conciertos, momentos inéditos y el archivo fotográfico oficial de El General.
+          </p>
+
+          <!-- Tira interactiva de miniaturas (poblada por galeria-home.js) -->
+          <div class="galeria-preview-strip" id="galeria-preview-strip" aria-label="Vista previa de fotografías"></div>
+
+          <!-- Botón CTA principal con brillo y micro-interacción -->
+          <div class="galeria-cta-wrap">
+            <a href="./galeria.html" class="galeria-home-cta" id="galeria-home-cta">
+              <span class="galeria-home-cta__sheen" aria-hidden="true"></span>
+              <span class="galeria-home-cta__label">Explorar Galería</span>
+              <svg class="galeria-home-cta__arrow" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+          </div>
+
+          <!-- Barra de progreso sincronizada con el scroll del túnel de Polaroids -->
+          <div class="galeria-scroll-progress" aria-hidden="true">
+            <span class="galeria-scroll-progress__bar" id="galeria-scroll-progress-bar"></span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         CONECTOR — GALERÍA → TRANSICIÓN 2
+    ═══════════════════════════════════════════ -->
+    <div class="chapter-divider chapter-divider--subtle" aria-hidden="true">
+      <span class="chapter-divider__line chapter-divider__line--full"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         TRANSICIÓN 2
+    ═══════════════════════════════════════════ -->
+    <section class="transicion-2" id="transicion-2" aria-label="Transición 2">
+
+      <!-- Fondo: degradado dorado radial rotado 180 (abajo derecha) -->
+      <div class="t2-bg-radial" aria-hidden="true">
+        <img src="./dorado_radial.png" alt="" />
+      </div>
+
+      <!-- Textos de fondo SVG (SIGUE EL LEGADO) con 40% opacidad -->
+      <div class="t2-bg-text" aria-hidden="true">
+        <img src="./sigueel.svg" alt="Sigue el" class="t2-svg-sigue" />
+        <img src="./ritmo.svg" alt="Ritmo" class="t2-svg-legado" />
+      </div>
+
+      <!-- Cuerpo principal: textos animados e imágenes -->
+      <div class="t2-body" id="t2-body">
+
+        <!-- Línea 1 (Top Left) -->
+        <div class="t2-part t2-top-left" data-part="1">
+          <p class="bebas t2-text">Y NADIE</p>
+          <img src="./transicion2/01.jpg" alt="Fotografía de archivo de El General durante su trayectoria musical"
+            class="t2-img t2-img-1" />
+        </div>
+
+        <!-- Línea 2 (Center) -->
+        <div class="t2-part t2-center" data-part="2">
+          <p class="bebas t2-text">LO PUEDE</p>
+        </div>
+
+        <!-- Línea 3 (Bottom Right) -->
+        <div class="t2-part t2-bottom-right" data-part="3">
+          <p class="bebas t2-text">PARAR...aa</p>
+          <img src="./transicion2/02.jpg" alt="Imagen emblemática de la energía y el legado latino de El General"
+            class="t2-img t2-img-2" />
+        </div>
+
+      </div>
+
+      <!-- Indicador interactivo para continuar hacia Historia -->
+      <a href="#historia-home" class="t2-scroll-cue bebas" aria-label="Continuar a la sección Historia">
+        <span>SIGUE LA HISTORIA</span>
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="12" y1="5" x2="12" y2="19"></line>
+          <polyline points="19 12 12 19 5 12"></polyline>
+        </svg>
+      </a>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONECTOR — TRANSICIÓN 2 → HISTORIA
+    ═══════════════════════════════════════════ -->
+    <div class="chapter-divider" aria-hidden="true">
+      <span class="chapter-divider__line chapter-divider__line--left"></span>
+      <span class="chapter-divider__seal bebas">03 · HISTORIA</span>
+      <span class="chapter-divider__line chapter-divider__line--right"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         HISTORIA
+    ═══════════════════════════════════════════ -->
+    <section class="historia-home-section" id="historia-home" aria-label="Historia de El General">
+      <!-- Spotlight interactivo que sigue al cursor -->
+      <div class="historia-cursor-glow" aria-hidden="true"></div>
+
+      <!-- Fondo disco reutilizado de transicion-1 (sin SVG ni GIF) -->
+      <div class="t1-fondo1" aria-hidden="true">
+        <picture>
+          <source srcset="./disco.webp" type="image/webp" />
+          <img src="./disco.png" alt="" class="t1-disco-img" />
+        </picture>
+      </div>
+      <div class="t1-fondo2" aria-hidden="true"></div>
+
+      <div class="historia-home-header">
+        <p class="historia-home-subtitulo bebas">SIGUE SU</p>
+        <h2 class="historia-home-titulo lusitana gold-gradient-text">Historia</h2>
+      </div>
+
+      <div class="historia-home-main">
+        <!-- Texto izquierdo usando los mismos estilos de .redes-body / .redes-left -->
+        <div class="historia-home-left redes-left">
+          <p class="redes-line line-1 bebas">Conoce cada</p>
+          <p class="redes-line line-2 bebas">detalle</p>
+          <p class="redes-line line-3 bebas">de el</p>
+          <p class="redes-line line-4 arkipelago accent">General</p>
+
+          <div class="historia-era-stats" aria-label="Logros destacados">
+            <div class="historia-stat-pill">
+              <span class="historia-stat-pill__num bebas">32</span>
+              <span class="historia-stat-pill__lbl roboto-regular">Discos de Oro</span>
+            </div>
+            <div class="historia-stat-pill">
+              <span class="historia-stat-pill__num bebas">17</span>
+              <span class="historia-stat-pill__lbl roboto-regular">Discos de Platino</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Secuencia central interactiva de imágenes sobre el disco -->
+        <div class="historia-home-stage" id="historia-home-stage" role="button" tabindex="0"
+          aria-label="Cambiar etapa de la historia de El General">
+          <div class="historia-stage-ring" aria-hidden="true"></div>
+          <div class="historia-stage-glow" aria-hidden="true"></div>
+          <span class="historia-stage-badge bebas" id="historia-stage-badge" aria-hidden="true">01</span>
+
+          <picture class="historia-seq-frame is-active" data-era="0">
+            <source srcset="./reestructuracion/03-historia/historia1.webp" type="image/webp" />
+            <img src="./reestructuracion/03-historia/historia1.png" alt="El General — 1985 Los Inicios"
+              class="historia-seq-img" />
+          </picture>
+          <picture class="historia-seq-frame" data-era="1">
+            <source srcset="./reestructuracion/03-historia/historia2.webp" type="image/webp" />
+            <img src="./reestructuracion/03-historia/historia2.png" alt="El General — 1990 El Despegue"
+              class="historia-seq-img" loading="lazy" />
+          </picture>
+          <picture class="historia-seq-frame" data-era="2">
+            <source srcset="./reestructuracion/03-historia/historia3.webp" type="image/webp" />
+            <img src="./reestructuracion/03-historia/historia3.png" alt="El General — 1991 Fenómeno Mundial"
+              class="historia-seq-img" loading="lazy" />
+          </picture>
+          <picture class="historia-seq-frame" data-era="3">
+            <source srcset="./reestructuracion/03-historia/historia4.webp" type="image/webp" />
+            <img src="./reestructuracion/03-historia/historia4.png" alt="El General — 2004 El Retiro"
+              class="historia-seq-img" loading="lazy" />
+          </picture>
+          <picture class="historia-seq-frame" data-era="4">
+            <source srcset="./reestructuracion/03-historia/historia5.webp" type="image/webp" />
+            <img src="./reestructuracion/03-historia/historia5.png" alt="El General — 2026 Legado Eterno"
+              class="historia-seq-img" loading="lazy" />
+          </picture>
+
+          <span class="historia-stage-hint roboto-regular" aria-hidden="true">Clic para explorar etapa</span>
+        </div>
+
+        <!-- Panel derecho interactivo: Línea de tiempo viva -->
+        <div class="historia-era-panel" id="historia-era-panel">
+          <div class="historia-era-card" aria-live="polite">
+            <div class="historia-era-card__top">
+              <span class="historia-era-card__year lusitana gold-gradient-text" id="historia-era-year">01</span>
+              <span class="historia-era-card__step bebas" id="historia-era-step">01 / 05</span>
+            </div>
+            <h3 class="historia-era-card__title bebas" id="historia-era-title">LOS INICIOS</h3>
+            <p class="historia-era-card__desc roboto-regular" id="historia-era-desc">
+              De Río Abajo, Panamá, a New York en la Academia de Arte y Música Erasmus Hall.
+            </p>
+            <div class="historia-era-card__controls">
+              <button type="button" class="historia-era-arrow" id="historia-era-prev"
+                aria-label="Etapa anterior">&larr;</button>
+              <div class="historia-era-progress" aria-hidden="true">
+                <span class="historia-era-progress__bar" id="historia-era-progress-bar"></span>
+              </div>
+              <button type="button" class="historia-era-arrow" id="historia-era-next"
+                aria-label="Siguiente etapa">&rarr;</button>
+            </div>
+          </div>
+
+          <div class="historia-era-tabs" role="tablist" aria-label="Seleccionar etapa histórica">
+            <button type="button" class="historia-era-tab is-active" role="tab" aria-selected="true" data-era-index="0">
+              <span class="historia-era-tab__dot"></span>
+              <span class="historia-era-tab__year bebas">01</span>
+            </button>
+            <button type="button" class="historia-era-tab" role="tab" aria-selected="false" data-era-index="1">
+              <span class="historia-era-tab__dot"></span>
+              <span class="historia-era-tab__year bebas">02</span>
+            </button>
+            <button type="button" class="historia-era-tab" role="tab" aria-selected="false" data-era-index="2">
+              <span class="historia-era-tab__dot"></span>
+              <span class="historia-era-tab__year bebas">03</span>
+            </button>
+            <button type="button" class="historia-era-tab" role="tab" aria-selected="false" data-era-index="3">
+              <span class="historia-era-tab__dot"></span>
+              <span class="historia-era-tab__year bebas">04</span>
+            </button>
+            <button type="button" class="historia-era-tab" role="tab" aria-selected="false" data-era-index="4">
+              <span class="historia-era-tab__dot"></span>
+              <span class="historia-era-tab__year bebas">05</span>
+            </button>
           </div>
         </div>
       </div>
 
-      <div class="contactenos-home-card" id="contactenos-home-card">
-        <div class="contactenos-card-spotlight" aria-hidden="true"></div>
-
-        <!-- Emblema de Línea Directa con ondas radar -->
-        <div class="contactenos-card-emblem-row">
-          <div class="contactenos-hotline-emblem" aria-hidden="true">
-            <span class="contactenos-radar-ring contactenos-radar-ring--1"></span>
-            <span class="contactenos-radar-ring contactenos-radar-ring--2"></span>
-            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <path
-                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
-              </path>
-            </svg>
+      <!-- 4 Cards abajo al centro -->
+      <div class="historia-home-cards">
+        <a href="./historia.html#sobre-el-general" class="historia-nav-card">
+          <img src="./reestructuracion/03-historia/01-sobre.svg" alt="" class="historia-nav-card__icon"
+            aria-hidden="true" />
+          <div class="historia-nav-card__body">
+            <span class="historia-nav-card__title">Sobre el General</span>
+            <span class="historia-nav-card__more">Ver Más <span class="historia-nav-card__arrow"
+                aria-hidden="true">&rarr;</span></span>
           </div>
-          <span class="contactenos-live-badge bebas">
-            <span class="contactenos-live-dot" aria-hidden="true"></span>
-            LÍNEA DIRECTA ACTIVA
-          </span>
+        </a>
+
+        <a href="./historia.html#timeline" class="historia-nav-card">
+          <img src="./reestructuracion/03-historia/02-timeline.svg" alt="" class="historia-nav-card__icon"
+            aria-hidden="true" />
+          <div class="historia-nav-card__body">
+            <span class="historia-nav-card__title">Línea de Tiempo</span>
+            <span class="historia-nav-card__more">Ver Más <span class="historia-nav-card__arrow"
+                aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+
+        <a href="./historia.html#curiosidades" class="historia-nav-card">
+          <img src="./reestructuracion/03-historia/03-curiosidad.svg" alt="" class="historia-nav-card__icon"
+            aria-hidden="true" />
+          <div class="historia-nav-card__body">
+            <span class="historia-nav-card__title">Curiosidades</span>
+            <span class="historia-nav-card__more">Ver Más <span class="historia-nav-card__arrow"
+                aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+
+        <a href="./historia.html#biografia" class="historia-nav-card">
+          <img src="./reestructuracion/03-historia/04-biografia.svg" alt="" class="historia-nav-card__icon"
+            aria-hidden="true" />
+          <div class="historia-nav-card__body">
+            <span class="historia-nav-card__title">Biografía</span>
+            <span class="historia-nav-card__more">Ver Más <span class="historia-nav-card__arrow"
+                aria-hidden="true">&rarr;</span></span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONECTOR — HISTORIA → MÚSICA
+    ═══════════════════════════════════════════ -->
+    <div class="chapter-divider" aria-hidden="true">
+      <span class="chapter-divider__line chapter-divider__line--left"></span>
+      <span class="chapter-divider__seal bebas">04 · MÚSICA</span>
+      <span class="chapter-divider__line chapter-divider__line--right"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         MÚSICA (Repositorio y Discografía)
+    ═══════════════════════════════════════════ -->
+    <section class="musica-home-section" id="musica-home" aria-label="Música — Discografía y Archivos">
+      <!-- Fondo izquierdo con video WebM y parallax -->
+      <div class="musica-home-bg" aria-hidden="true">
+        <div class="musica-home-picture">
+          <video class="musica-home-video" autoplay loop muted playsinline preload="metadata"
+            poster="./reestructuracion/04-musica/fondo2.webp">
+            <source src="./reestructuracion/04-musica/musica.webm" type="video/webm" />
+          </video>
         </div>
+        <div class="musica-home-scrim"></div>
+      </div>
 
-        <h2 class="contactenos-home-title bebas gold-gradient-text">TIENES UNA LÍNEA DIRECTA<br />CON EL GENERAL</h2>
+      <!-- Header centrado -->
+      <div class="musica-home-header">
+        <h2 class="musica-home-titulo lusitana gold-gradient-text">Música</h2>
+        <p class="musica-home-subtitulo lusitana">Descubre el Legado de El General</p>
+      </div>
 
-        <!-- Selector interactivo de motivo de contacto -->
-        <div class="contactenos-topics" role="tablist" aria-label="Motivo de contacto">
-          <button type="button" class="contactenos-topic-chip is-active" role="tab" aria-selected="true"
-            data-topic="fan">
-            <span aria-hidden="true">💛</span> Mensaje de Fan
-          </button>
-          <button type="button" class="contactenos-topic-chip" role="tab" aria-selected="false"
-            data-topic="prensa">
-            <span aria-hidden="true">🎙️</span> Prensa &amp; Medios
-          </button>
-          <button type="button" class="contactenos-topic-chip" role="tab" aria-selected="false"
-            data-topic="colaboracion">
-            <span aria-hidden="true">🤝</span> Colaboraciones
-          </button>
-        </div>
+      <!-- Contenido: Lo Más Sonado (izquierda) + Sonido Original (centro) + 2 cards interactivas (derecha) -->
+      <div class="musica-home-body">
+        <!-- Izquierda: Reproductor preview "Lo Más Sonado" -->
+        <div class="musica-top-panel" id="musica-top-panel" aria-label="Lo Más Sonado — Clásicos de El General">
+          <div class="musica-top-panel__head">
+            <div class="musica-top-panel__title-wrap">
+              <span class="musica-top-badge bebas">
+                <span class="musica-top-badge__dot" aria-hidden="true"></span>
+                PREVIEW DE DISCOGRAFÍA
+              </span>
+              <h3 class="musica-top-title bebas gold-gradient-text">LO MÁS SONADO</h3>
+            </div>
+            <span class="musica-top-count bebas" aria-hidden="true">06 TEMAS</span>
+          </div>
 
-        <p class="contactenos-home-desc roboto-regular" id="contactenos-home-desc" aria-live="polite">
-          El Cuartel Musical está abierto para ti. Envía tu saludo, comparte cómo la música de El General marcó tu vida
-          o deja tu mensaje para el equipo oficial.
-        </p>
+          <div class="musica-top-list" id="musica-top-list" role="list">
+            <div class="musica-top-loading roboto-regular">Cargando clásicos de El General...</div>
+          </div>
 
-        <!-- Acciones principales -->
-        <div class="contactenos-actions">
-          <a href="./contactanos.html?motivo=fan" class="contactenos-home-cta bebas" id="contactenos-home-cta">
-            <span class="contactenos-cta-sheen" aria-hidden="true"></span>
-            <span class="contactenos-cta-label" id="contactenos-cta-label">ENVIAR MENSAJE AL CUARTEL</span>
-            <svg class="contactenos-cta-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none"
-              stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <a href="./discografia.html" class="musica-top-footer-link bebas">
+            <span>EXPLORAR TODOS LOS DISCOS</span>
+            <svg class="musica-cta-arrow" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+              stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <line x1="5" y1="12" x2="19" y2="12"></line>
               <polyline points="12 5 19 12 12 19"></polyline>
             </svg>
           </a>
-          <button type="button" class="contactenos-subscribe-btn bebas" id="contactenos-subscribe-trigger">
-            SUSCRIBIRME AL LEGADO
-          </button>
         </div>
 
-        <!-- Canales oficiales -->
-        <div class="contactenos-socials-wrap">
-          <span class="contactenos-socials-label bebas">CANALES OFICIALES</span>
-          <nav class="contactenos-socials" aria-label="Canales oficiales de El General">
-            <a href="https://www.youtube.com/@elgeneral-oficial" target="_blank" rel="noopener noreferrer"
-              class="contactenos-social-pill" aria-label="YouTube oficial">
-              <img src="./youtube.svg" alt="YouTube" />
-            </a>
-            <a href="https://www.instagram.com/elgeneraloficial/" target="_blank" rel="noopener noreferrer"
-              class="contactenos-social-pill" aria-label="Instagram oficial">
-              <img src="./instagram.svg" alt="Instagram" />
-            </a>
-            <a href="https://www.tiktok.com/@el_general.oficial" target="_blank" rel="noopener noreferrer"
-              class="contactenos-social-pill" aria-label="TikTok oficial">
-              <img src="./tiktok.svg" alt="TikTok" />
-            </a>
-            <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" target="_blank"
-              rel="noopener noreferrer" class="contactenos-social-pill" aria-label="Spotify oficial">
-              <img src="./spotify.svg" alt="Spotify" />
-            </a>
-            <a href="https://music.apple.com/us/artist/el-general/332027" target="_blank" rel="noopener noreferrer"
-              class="contactenos-social-pill" aria-label="Apple Music oficial">
-              <img src="./apple.svg" alt="Apple Music" />
-            </a>
-          </nav>
+        <!-- Centro: Espacio libre para el tocadisco del video + barra "Sonido Original" -->
+        <div class="musica-home-center">
+          <div class="musica-ambient-tag" aria-hidden="true">
+            <div class="musica-eq-bars">
+              <span></span><span></span><span></span><span></span><span></span>
+            </div>
+            <div class="musica-ambient-copy">
+              <span class="musica-ambient-kicker bebas">SONIDO ORIGINAL</span>
+              <span class="musica-ambient-meta roboto-regular">Reggae en Español · 1988 — 2004</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="musica-home-cards">
+          <a href="./archivo.html" class="musica-home-card musica-home-card--archivo">
+            <div class="musica-card-spotlight" aria-hidden="true"></div>
+
+            <div class="musica-card-top">
+              <span class="musica-card-badge bebas">ARCHIVO HISTÓRICO</span>
+              <span class="musica-card-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </span>
+            </div>
+
+            <span class="musica-home-card__title bebas">REPOSITORIO Y ARCHIVOS</span>
+
+            <div class="musica-home-card__icon-wrap">
+              <span class="musica-icon-ring musica-icon-ring--1" aria-hidden="true"></span>
+              <span class="musica-icon-ring musica-icon-ring--2" aria-hidden="true"></span>
+              <img src="./reestructuracion/04-musica/repositorio.svg" alt="" class="musica-home-card__icon"
+                aria-hidden="true" />
+            </div>
+
+            <span class="musica-home-card__desc roboto-regular">
+              Museo histórico y piezas que nos recuerdan aquella época.
+            </span>
+
+            <span class="musica-home-card__cta bebas">
+              <span>VER ARCHIVOS</span>
+              <svg class="musica-cta-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
+
+          <a href="./discografia.html" class="musica-home-card musica-home-card--discografia">
+            <div class="musica-card-spotlight" aria-hidden="true"></div>
+
+            <div class="musica-card-top">
+              <span class="musica-card-badge bebas">ÁLBUMES OFICIALES</span>
+              <span class="musica-card-eq" aria-hidden="true">
+                <span></span><span></span><span></span><span></span>
+              </span>
+            </div>
+
+            <span class="musica-home-card__title bebas">DISCOGRAFÍA</span>
+
+            <div class="musica-home-card__icon-wrap">
+              <span class="musica-icon-ring musica-icon-ring--1" aria-hidden="true"></span>
+              <span class="musica-icon-ring musica-icon-ring--2" aria-hidden="true"></span>
+              <img src="./reestructuracion/04-musica/discografia.svg" alt="" class="musica-home-card__icon"
+                aria-hidden="true" />
+            </div>
+
+            <span class="musica-home-card__desc roboto-regular">
+              Álbumes completos, clásicos de los 90 y los éxitos que marcaron una era.
+            </span>
+
+            <span class="musica-home-card__cta bebas">
+              <span>VER DISCOS</span>
+              <svg class="musica-cta-arrow" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor"
+                stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
+          </a>
         </div>
       </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONECTOR — MÚSICA → BLOG
+    ═══════════════════════════════════════════ -->
+    <div class="chapter-divider" aria-hidden="true">
+      <span class="chapter-divider__line chapter-divider__line--left"></span>
+      <span class="chapter-divider__seal bebas">05 · NOTICIAS</span>
+      <span class="chapter-divider__line chapter-divider__line--right"></span>
     </div>
-  </section>
+
+    <!-- ═══════════════════════════════════════════
+         BLOG / NOTICIAS DEL LEGADO
+    ═══════════════════════════════════════════ -->
+    <section class="blog-home-section" id="blog-section" aria-label="Noticias del Legado">
+      <div class="blog-home-bg-radial" aria-hidden="true">
+        <img src="./dorado_radial.png" alt="" />
+      </div>
+
+      <div class="blog-home-container">
+        <div class="blog-home-header">
+          <p class="blog-home-subtitulo bebas">HISTORIAS & NOVEDADES</p>
+          <h2 class="blog-home-titulo lusitana gold-gradient-text">Noticias del Legado</h2>
+          <p class="blog-home-desc roboto-regular">Descubre los momentos más memorables, lanzamientos exclusivos y
+            testimonios de la trayectoria del Rey del Reggae en Español.</p>
+        </div>
+
+        <div class="blog-cards-grid" id="blog-cards-grid">
+          <!-- Renderizado dinámico por blog-section.js -->
+        </div>
+
+        <div class="blog-home-cta-wrap">
+          <a href="./blog.html" class="blog-home-all-btn">
+            VER TODAS LAS NOTICIAS
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONECTOR — BLOG → COMENTARIOS
+    ═══════════════════════════════════════════ -->
+    <div class="chapter-divider" aria-hidden="true">
+      <span class="chapter-divider__line chapter-divider__line--left"></span>
+      <span class="chapter-divider__seal bebas">06 · COMUNIDAD</span>
+      <span class="chapter-divider__line chapter-divider__line--right"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         COMENTARIOS DE SEGUIDORES (GENERAL)
+    ═══════════════════════════════════════════ -->
+    <section class="home-comments-section" id="home-comments-section" aria-label="Comentarios de Seguidores">
+      <div class="home-comments-container">
+        <div class="home-comments-header">
+          <div class="home-comments-pill bebas">
+            <span class="home-comments-pill__dot" aria-hidden="true"></span>
+            <span>COMUNIDAD OFICIAL</span>
+          </div>
+          <p class="blog-home-subtitulo bebas">CADA OPINIÓN ES UN LEGADO</p>
+          <h2 class="blog-home-titulo lusitana gold-gradient-text">Comentarios de Seguidores</h2>
+          <a href="#home-comment-form" class="home-comments-jump-btn bebas">
+            <span>DEJAR MI COMENTARIO</span>
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <polyline points="19 12 12 19 5 12"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="home-comments-list" id="home-comments-list">
+          <div class="home-comments-empty">Cargando comentarios...</div>
+        </div>
+
+        <div class="home-comment-form-wrap">
+          <form class="home-comment-form" id="home-comment-form">
+            <div class="home-comment-form-head">
+              <h3 class="home-comment-form-title">Deja tu comentario</h3>
+              <span class="home-comment-char-count" id="home-comment-char-count">0 / 1000</span>
+            </div>
+            <p class="home-comment-moderation-note">
+              Tu comentario será revisado y aprobado por nuestro equipo antes de publicarse.
+            </p>
+
+            <div class="home-comment-inputs-row">
+              <input type="text" id="home-comment-author" class="home-comment-input" placeholder="Tu nombre *"
+                maxlength="80" required />
+
+              <input type="email" id="home-comment-email" class="home-comment-input"
+                placeholder="Tu email (opcional, para recibir notificación)" maxlength="120" />
+            </div>
+
+            <textarea id="home-comment-text" class="home-comment-textarea"
+              placeholder="Comparte tu recuerdo, opinión o historia sobre El General... *" maxlength="1000"
+              required></textarea>
+
+            <div class="home-comment-pending-banner" id="home-comment-pending-banner" style="display: none;">
+              ✅ ¡Gracias por tu comentario! Ha sido enviado y será visible públicamente una vez sea aprobado en el panel
+              de administración.
+            </div>
+
+            <button type="submit" class="home-comment-submit-btn" id="home-comment-submit-btn">
+              <span class="home-comment-submit-sheen" aria-hidden="true"></span>
+              <span class="home-comment-submit-label">ENVIAR COMENTARIO</span>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4"
+                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <div class="chapter-divider" aria-hidden="true">
+      <span class="chapter-divider__line chapter-divider__line--left"></span>
+      <span class="chapter-divider__seal bebas">07 · VIDEOS</span>
+      <span class="chapter-divider__line chapter-divider__line--right"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         HERO SECTION (Slider de Videos — movido antes del Footer)
+    ═══════════════════════════════════════════ -->
+    <section class="hero-section" id="hero-section" aria-label="Videos musicales de El General">
+
+      <!-- TEXTOS SUPERPUESTOS (Capa 1) -->
+      <div class="hero-texts" id="hero-texts">
+        <div class="hero-text-top">
+          <span class="text-nuestra bebas">NUESTRA</span>
+          <span class="text-musica bebas accent">Música</span>
+        </div>
+        <div class="hero-text-bottom">
+          <span class="text-legado arkipelago">Legado</span>
+          <span class="text-latino arkipelago">Latino</span>
+        </div>
+      </div>
+
+      <!-- STACK DE CARDS (Capas 2–7) -->
+      <div class="cards-stack" id="cards-stack">
+        <div class="card" id="card-0" data-index="0" data-video="./01.mp4">
+          <video class="card-preview" muted playsinline preload="none">
+            <source src="./01.mp4" type="video/mp4" />
+          </video>
+          <img src="./01.png" alt="Miniatura del video musical destacado 1 de El General" class="card-thumb" />
+          <button class="card-play-btn" aria-label="Reproducir video 1">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+              <polygon points="24,18 46,30 24,42" fill="white" />
+            </svg>
+          </button>
+        </div>
+        <div class="card" id="card-1" data-index="1" data-video="./02.mp4">
+          <video class="card-preview" muted playsinline preload="none">
+            <source src="./02.mp4" type="video/mp4" />
+          </video>
+          <img src="./02.png" alt="Miniatura del video musical destacado 2 de El General" class="card-thumb" />
+          <button class="card-play-btn" aria-label="Reproducir video 2">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+              <polygon points="24,18 46,30 24,42" fill="white" />
+            </svg>
+          </button>
+        </div>
+        <div class="card" id="card-2" data-index="2" data-video="./03.mp4">
+          <video class="card-preview" muted playsinline preload="none">
+            <source src="./03.mp4" type="video/mp4" />
+          </video>
+          <img src="./03.png" alt="Miniatura del video musical destacado 3 de El General" class="card-thumb" />
+          <button class="card-play-btn" aria-label="Reproducir video 3">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+              <polygon points="24,18 46,30 24,42" fill="white" />
+            </svg>
+          </button>
+        </div>
+        <div class="card" id="card-3" data-index="3" data-video="./04.mp4">
+          <video class="card-preview" muted playsinline preload="none">
+            <source src="./04.mp4" type="video/mp4" />
+          </video>
+          <img src="./04.png" alt="Miniatura del video musical destacado 4 de El General" class="card-thumb" />
+          <button class="card-play-btn" aria-label="Reproducir video 4">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+              <polygon points="24,18 46,30 24,42" fill="white" />
+            </svg>
+          </button>
+        </div>
+        <div class="card" id="card-4" data-index="4" data-video="./05.mp4">
+          <video class="card-preview" muted playsinline preload="none">
+            <source src="./05.mp4" type="video/mp4" />
+          </video>
+          <img src="./05.png" alt="Miniatura del video musical destacado 5 de El General" class="card-thumb" />
+          <button class="card-play-btn" aria-label="Reproducir video 5">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+              <polygon points="24,18 46,30 24,42" fill="white" />
+            </svg>
+          </button>
+        </div>
+        <div class="card" id="card-5" data-index="5" data-video="./06.mp4">
+          <video class="card-preview" muted playsinline preload="none">
+            <source src="./06.mp4" type="video/mp4" />
+          </video>
+          <img src="./06.png" alt="Miniatura del video musical destacado 6 de El General" class="card-thumb" />
+          <button class="card-play-btn" aria-label="Reproducir video 6">
+            <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="30" cy="30" r="28" stroke="white" stroke-width="2" fill="rgba(0,0,0,0.4)" />
+              <polygon points="24,18 46,30 24,42" fill="white" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- FLECHAS DE NAVEGACIÓN -->
+      <button class="nav-arrow nav-arrow-left" id="nav-left" aria-label="Card anterior">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+          <path d="M15 18l-6-6 6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+      <button class="nav-arrow nav-arrow-right" id="nav-right" aria-label="Card siguiente">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
+          <path d="M9 18l6-6-6-6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" />
+        </svg>
+      </button>
+
+      <!-- VIDEO PLAYER (Capa 0 - Fondo al activar Play) -->
+      <div class="video-overlay" id="video-overlay">
+        <video class="video-player" id="video-player" playsinline controls>
+          <source src="" type="video/mp4" />
+        </video>
+        <button class="video-close-btn" id="video-close-btn" aria-label="Cerrar video">✕</button>
+      </div>
+
+      <!-- Indicador de video activo y navegación rápida por puntos -->
+      <div class="hero-slider-hud" id="hero-slider-hud" aria-label="Selector de videos">
+        <span class="hero-slider-counter bebas" id="hero-slider-counter">01 / 06</span>
+        <div class="hero-slider-dots" id="hero-slider-dots" role="tablist" aria-label="Elegir video">
+          <button type="button" class="hero-slider-dot is-active" data-slide="0" aria-label="Video 1"
+            aria-selected="true"></button>
+          <button type="button" class="hero-slider-dot" data-slide="1" aria-label="Video 2"
+            aria-selected="false"></button>
+          <button type="button" class="hero-slider-dot" data-slide="2" aria-label="Video 3"
+            aria-selected="false"></button>
+          <button type="button" class="hero-slider-dot" data-slide="3" aria-label="Video 4"
+            aria-selected="false"></button>
+          <button type="button" class="hero-slider-dot" data-slide="4" aria-label="Video 5"
+            aria-selected="false"></button>
+          <button type="button" class="hero-slider-dot" data-slide="5" aria-label="Video 6"
+            aria-selected="false"></button>
+        </div>
+        <span class="hero-slider-hint roboto-regular">Haz clic en el video para ver con sonido</span>
+      </div>
+
+      <!-- FOOTER / BOTTOM BAR -->
+      <div class="hero-footer" id="hero-footer">
+        <img src="./huella.svg" alt="Huella" class="footer-huella" />
+        <p class="footer-text">Orgullosos de dejar una huella musical,<br>para las nuevas generaciones</p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════
+         CONECTOR — HERO → CONTÁCTENOS
+    ═══════════════════════════════════════════ -->
+    <div class="chapter-divider" aria-hidden="true">
+      <span class="chapter-divider__line chapter-divider__line--left"></span>
+      <span class="chapter-divider__seal bebas">08 · LÍNEA DIRECTA</span>
+      <span class="chapter-divider__line chapter-divider__line--right"></span>
+    </div>
+
+    <!-- ═══════════════════════════════════════════
+         CONTÁCTENOS (Línea directa con El General)
+    ═══════════════════════════════════════════ -->
+    <section class="contactenos-home-section" id="contactenos-home"
+      aria-label="Contáctenos — Línea directa con El General">
+      <div class="contactenos-home-bg" aria-hidden="true">
+        <video class="contactenos-home-video" autoplay loop muted playsinline preload="metadata"
+          poster="./reestructuracion/05-contactenos/fondo listo.jpg">
+          <source src="./reestructuracion/05-contactenos/contactenos.webm" type="video/webm" />
+        </video>
+        <div class="contactenos-home-scrim"></div>
+      </div>
+
+      <div class="contactenos-home-body">
+        <div class="contactenos-home-spacer">
+          <div class="contactenos-signal-panel" aria-hidden="true">
+            <div class="contactenos-signal-top">
+              <span class="contactenos-ambient-dot"></span>
+              <span class="contactenos-signal-kicker bebas">CONEXIÓN GLOBAL</span>
+              <span class="contactenos-signal-bars">
+                <span></span><span></span><span></span><span></span><span></span>
+              </span>
+            </div>
+            <p class="contactenos-signal-headline bebas">PANAMÁ AL MUNDO · CUARTEL OFICIAL</p>
+            <div class="contactenos-signal-tags roboto-regular">
+              <span>Respuesta Oficial</span>
+              <span>Prensa &amp; Legado</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contactenos-home-card" id="contactenos-home-card">
+          <div class="contactenos-card-spotlight" aria-hidden="true"></div>
+
+          <!-- Emblema de Línea Directa con ondas radar -->
+          <div class="contactenos-card-emblem-row">
+            <div class="contactenos-hotline-emblem" aria-hidden="true">
+              <span class="contactenos-radar-ring contactenos-radar-ring--1"></span>
+              <span class="contactenos-radar-ring contactenos-radar-ring--2"></span>
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path
+                  d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z">
+                </path>
+              </svg>
+            </div>
+            <span class="contactenos-live-badge bebas">
+              <span class="contactenos-live-dot" aria-hidden="true"></span>
+              LÍNEA DIRECTA ACTIVA
+            </span>
+          </div>
+
+          <h2 class="contactenos-home-title bebas gold-gradient-text">TIENES UNA LÍNEA DIRECTA<br />CON EL GENERAL</h2>
+
+          <!-- Selector interactivo de motivo de contacto -->
+          <div class="contactenos-topics" role="tablist" aria-label="Motivo de contacto">
+            <button type="button" class="contactenos-topic-chip is-active" role="tab" aria-selected="true"
+              data-topic="fan">
+              <span aria-hidden="true">💛</span> Mensaje de Fan
+            </button>
+            <button type="button" class="contactenos-topic-chip" role="tab" aria-selected="false" data-topic="prensa">
+              <span aria-hidden="true">🎙️</span> Prensa &amp; Medios
+            </button>
+            <button type="button" class="contactenos-topic-chip" role="tab" aria-selected="false"
+              data-topic="colaboracion">
+              <span aria-hidden="true">🤝</span> Colaboraciones
+            </button>
+          </div>
+
+          <p class="contactenos-home-desc roboto-regular" id="contactenos-home-desc" aria-live="polite">
+            El Cuartel Musical está abierto para ti. Envía tu saludo, comparte cómo la música de El General marcó tu
+            vida
+            o deja tu mensaje para el equipo oficial.
+          </p>
+
+          <!-- Acciones principales -->
+          <div class="contactenos-actions">
+            <a href="./contactanos.html?motivo=fan" class="contactenos-home-cta bebas" id="contactenos-home-cta">
+              <span class="contactenos-cta-sheen" aria-hidden="true"></span>
+              <span class="contactenos-cta-label" id="contactenos-cta-label">ENVIAR MENSAJE AL CUARTEL</span>
+              <svg class="contactenos-cta-arrow" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"
+                aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+            <button type="button" class="contactenos-subscribe-btn bebas" id="contactenos-subscribe-trigger">
+              SUSCRIBIRME AL LEGADO
+            </button>
+          </div>
+
+          <!-- Canales oficiales -->
+          <div class="contactenos-socials-wrap">
+            <span class="contactenos-socials-label bebas">CANALES OFICIALES</span>
+            <nav class="contactenos-socials" aria-label="Canales oficiales de El General">
+              <a href="https://www.youtube.com/@elgeneral-oficial" target="_blank" rel="noopener noreferrer"
+                class="contactenos-social-pill" aria-label="YouTube oficial">
+                <img src="./youtube.svg" alt="YouTube" />
+              </a>
+              <a href="https://www.instagram.com/elgeneraloficial/" target="_blank" rel="noopener noreferrer"
+                class="contactenos-social-pill" aria-label="Instagram oficial">
+                <img src="./instagram.svg" alt="Instagram" />
+              </a>
+              <a href="https://www.tiktok.com/@el_general.oficial" target="_blank" rel="noopener noreferrer"
+                class="contactenos-social-pill" aria-label="TikTok oficial">
+                <img src="./tiktok.svg" alt="TikTok" />
+              </a>
+              <a href="https://open.spotify.com/intl-es/artist/1fqHLAKthJsVYcukjFrroK" target="_blank"
+                rel="noopener noreferrer" class="contactenos-social-pill" aria-label="Spotify oficial">
+                <img src="./spotify.svg" alt="Spotify" />
+              </a>
+              <a href="https://music.apple.com/us/artist/el-general/332027" target="_blank" rel="noopener noreferrer"
+                class="contactenos-social-pill" aria-label="Apple Music oficial">
+                <img src="./apple.svg" alt="Apple Music" />
+              </a>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ═══════════════════════════════════════════
@@ -1456,36 +1510,12 @@
   <div class="modal-overlay" id="subscribe-modal-overlay">
     <div class="subscribe-modal" id="subscribe-modal" role="dialog" aria-modal="true"
       aria-label="Suscríbete a El General">
-      <button class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
+      <button type="button" class="modal-close" id="modal-close" aria-label="Cerrar">✕</button>
       <div class="modal-logo">
-        <img src="./Logo.svg" alt="El General Legacy" />
+        <img src="./logo_general.png" alt="El General Legacy" />
       </div>
       <h2 class="modal-title">Únete al <span class="accent">Legado</span></h2>
-      <p class="modal-subtitle">Elige cómo quieres mantenerte conectado</p>
-
-      <div class="subscribe-options">
-        <div class="subscribe-option" id="option-email">
-          <div class="option-icon">✉</div>
-          <h3>Por Email</h3>
-          <p>Recibe noticias y contenido exclusivo en tu correo</p>
-          <div class="option-form" id="email-form">
-            <input type="email" placeholder="tu@email.com" class="subscribe-input" id="subscribe-email" />
-            <button class="subscribe-submit-btn" id="submit-email">Suscribirme</button>
-          </div>
-        </div>
-
-        <div class="subscribe-divider">ó</div>
-
-        <div class="subscribe-option" id="option-phone">
-          <div class="option-icon">📱</div>
-          <h3>Por WhatsApp / Telegram</h3>
-          <p>Únete a nuestros canales y grupos oficiales</p>
-          <div class="option-form" id="phone-form">
-            <input type="tel" placeholder="+1 (000) 000-0000" class="subscribe-input" id="subscribe-phone" />
-            <button class="subscribe-submit-btn" id="submit-phone">Unirme</button>
-          </div>
-        </div>
-      </div>
+      <p class="modal-subtitle">Recibe noticias oficiales, lanzamientos y novedades de la comunidad</p>
     </div>
   </div>
 
@@ -1527,26 +1557,26 @@
   </button>
 
   <!-- ── Panel deslizante izquierdo (máx 300px) ── -->
-  <div class="side-panel side-panel--left side-panel--tienda" id="panel-tienda" aria-hidden="true"
-    role="region" aria-label="Promoción Tienda El General">
+  <div class="side-panel side-panel--left side-panel--tienda" id="panel-tienda" aria-hidden="true" role="region"
+    aria-label="Promoción Tienda El General">
     <button class="side-panel__close" id="close-tienda" aria-label="Cerrar panel Tienda">✕</button>
     <h2 class="side-panel__title bebas">TIENDA EL GENERAL</h2>
     <p class="side-panel__subtitle roboto-italic accent">Merchandising Oficial</p>
 
     <div class="tienda-panel__video-wrap">
-      <video class="tienda-panel__video" id="tienda-video" data-src="./tienda/tienda.webm"
-        playsinline loop muted preload="none"></video>
+      <video class="tienda-panel__video" id="tienda-video" data-src="./tienda/tienda.webm" playsinline loop muted
+        preload="none"></video>
 
       <button type="button" class="tienda-video-ctrl tienda-video-ctrl--audio" id="tienda-audio-toggle"
         aria-label="Activar audio" aria-pressed="false" title="Activar audio">
-        <svg class="icon-muted" viewBox="0 0 24 24" width="15" height="15" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon-muted" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <line x1="23" y1="9" x2="17" y2="15"></line>
           <line x1="17" y1="9" x2="23" y2="15"></line>
         </svg>
-        <svg class="icon-unmuted" viewBox="0 0 24 24" width="15" height="15" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="icon-unmuted" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor"
+          stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
           <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
           <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
@@ -1555,13 +1585,14 @@
 
       <button type="button" class="tienda-video-ctrl tienda-video-ctrl--expand" id="tienda-expand-btn"
         aria-label="Ver comercial en tamaño completo" title="Ver en tamaño completo">
-        <svg viewBox="0 0 24 24" width="15" height="15" fill="none"
-          stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2"
+          stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <polyline points="15 3 21 3 21 9"></polyline>
           <polyline points="9 21 3 21 3 15"></polyline>
           <line x1="21" y1="3" x2="14" y2="10"></line>
           <line x1="3" y1="21" x2="10" y2="14"></line>
         </svg>
+        <span class="tienda-video-ctrl__label">Ver en grande</span>
       </button>
     </div>
 
@@ -1571,14 +1602,14 @@
   </div>
 
   <!-- ── Modal video completo Tienda (480p) ── -->
-  <div class="tienda-modal-overlay" id="tienda-video-modal" aria-hidden="true" role="dialog"
-    aria-modal="true" aria-label="Comercial Tienda El General en tamaño completo">
+  <div class="tienda-modal-overlay" id="tienda-video-modal" aria-hidden="true" role="dialog" aria-modal="true"
+    aria-label="Comercial Tienda El General en tamaño completo">
     <div class="tienda-modal">
       <button type="button" class="tienda-modal__close" id="tienda-modal-close"
         aria-label="Cerrar video de Tienda">✕</button>
       <div class="tienda-modal__video-wrap">
-        <video class="tienda-modal__video" id="tienda-modal-video" data-src="./tienda/tienda480.mp4"
-          controls playsinline preload="none"></video>
+        <video class="tienda-modal__video" id="tienda-modal-video" data-src="./tienda/tienda480.mp4" controls
+          playsinline preload="none"></video>
       </div>
       <div class="tienda-modal__footer">
         <span class="tienda-modal__title bebas">TIENDA EL GENERAL</span>
@@ -1610,8 +1641,10 @@
       </div>
     </div>
     <div class="side-panel__actions">
-      <a href="https://interceptmusic.lnk.to/ElGeneralVamosAGanar" target="_blank" rel="noopener noreferrer" class="side-panel__cta">Escuchar</a>
-      <a href="https://www.youtube.com/watch?v=gInzfz5GNaY" target="_blank" rel="noopener noreferrer" class="side-panel__cta">Ver Video</a>
+      <a href="https://interceptmusic.lnk.to/ElGeneralVamosAGanar" target="_blank" rel="noopener noreferrer"
+        class="side-panel__cta">Escuchar</a>
+      <a href="https://www.youtube.com/watch?v=gInzfz5GNaY" target="_blank" rel="noopener noreferrer"
+        class="side-panel__cta">Ver Video</a>
     </div>
   </div>
 
@@ -1665,6 +1698,15 @@
       </div>
     </div>
   </div>
+
+  <!-- ── Botón discreto Subir al inicio ───────── -->
+  <button type="button" class="btn-subir" id="btn-subir" aria-label="Subir al inicio" title="Subir">
+    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2"
+      stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <line x1="12" y1="19" x2="12" y2="5"></line>
+      <polyline points="5 12 12 5 19 12"></polyline>
+    </svg>
+  </button>
 
   <script type="module" src="./src/main.js"></script>
 </body>

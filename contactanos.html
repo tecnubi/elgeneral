@@ -14,6 +14,7 @@
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Lusitana:wght@400;700&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
     rel="stylesheet" />
   <link rel="stylesheet" href="./src/discografia.css" />
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 
 <body class="blog-page-body">
@@ -140,79 +141,79 @@
   </div>
 
   <!-- COMENTARIOS -->
-  <section class="comentarios-section" id="comentarios" aria-label="Sección de Comentarios">
-    <div class="comentarios-header">
-      <p class="comentarios-subtitulo bebas">DEJA TU HUELLA</p>
-      <h2 class="comentarios-titulo lusitana gold-gradient-text">Comentarios</h2>
+  <section class="contact-page-comments" id="comentarios" aria-label="Sección de Mensajería Directa">
+    <div class="contact-section-header">
+      <h2 class="contact-section-title">Mensajería Directa</h2>
+      <p class="contact-section-lead">Deja tu mensaje para el equipo oficial de El General Legacy.</p>
     </div>
 
-    <div class="tablet-container">
-      <div class="tablet-sensor"></div>
+    <div class="contact-card">
+      <div class="contact-card-head">
+        <h3 class="contact-card-title">VIP Backstage</h3>
+        <span class="contact-card-meta">Campos obligatorios *</span>
+      </div>
 
-      <div class="tablet-screen">
-        <p class="form-subtitulo bebas">ESCRIBE TU MENSAJE</p>
-        <hr class="form-divider" />
-        <h3 class="form-titulo lusitana gold-text">VIP BACKSTAGE</h3>
+      <form class="contact-form" id="contactForm" novalidate>
+        <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
+          <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" />
+        </div>
 
-        <form class="comentarios-form" id="contactForm" novalidate>
-          <div style="position:absolute;left:-9999px;opacity:0;height:0;overflow:hidden;" aria-hidden="true">
-            <input type="text" name="website" id="website" tabindex="-1" autocomplete="off" />
+        <div class="contact-row">
+          <div class="contact-field">
+            <label for="nombre">Nombre<span class="contact-required" aria-hidden="true">*</span></label>
+            <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" class="contact-input"
+              maxlength="100" autocomplete="name" required aria-describedby="err-nombre" />
+            <span class="form-error" id="err-nombre" role="alert"></span>
           </div>
 
-          <label for="nombre" class="roboto-regular">Nombre</label>
-          <input type="text" id="nombre" name="nombre" placeholder="Escribe tu Nombre" class="form-input"
-            maxlength="100" />
-          <span class="form-error" id="err-nombre"></span>
+          <div class="contact-field">
+            <label for="email">Email<span class="contact-required" aria-hidden="true">*</span></label>
+            <input type="email" id="email" name="email" placeholder="tu@correo.com" class="contact-input"
+              maxlength="254" autocomplete="email" required aria-describedby="err-email" />
+            <span class="form-error" id="err-email" role="alert"></span>
+          </div>
+        </div>
 
-          <label for="email" class="roboto-regular">Email</label>
-          <input type="email" id="email" name="email" placeholder="Escribe tu Email" class="form-input"
-            maxlength="254" />
-          <span class="form-error" id="err-email"></span>
+        <div class="contact-field">
+          <div class="contact-label-row">
+            <label for="mensaje">Mensaje<span class="contact-required" aria-hidden="true">*</span></label>
+            <span class="contact-char-count" id="mensajeCount" aria-live="polite">0 / 2000</span>
+          </div>
+          <textarea id="mensaje" name="mensaje" placeholder="Escribe tu mensaje (mínimo 10 caracteres)"
+            class="contact-textarea" rows="4" maxlength="2000" required aria-describedby="err-mensaje"></textarea>
+          <span class="form-error" id="err-mensaje" role="alert"></span>
+        </div>
 
-          <label for="mensaje" class="roboto-regular">Mensaje</label>
-          <textarea id="mensaje" name="mensaje" placeholder="Escribe tu Mensaje" class="form-textarea" rows="2"
-            maxlength="2000"></textarea>
-          <span class="form-error" id="err-mensaje"></span>
+        <div class="contact-turnstile-wrap">
+          <div class="contact-turnstile-frame">
+            <div class="cf-turnstile" data-sitekey="0x4AAAAAAHIjGK2lfQyN9D-o" data-theme="dark"></div>
+          </div>
+          <span class="form-error" id="err-turnstile" role="alert"></span>
+        </div>
 
-          <button type="submit" class="form-submit" id="submitBtn">Enviar</button>
-        </form>
-      </div>
+        <div class="contact-actions">
+          <button type="submit" class="contact-submit" id="submitBtn">
+            <svg class="contact-submit-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="22" y1="2" x2="11" y2="13"></line>
+              <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+            </svg>
+            <span class="contact-submit-label">Enviar mensaje</span>
+          </button>
+          <p class="contact-privacy-note">Tus datos solo se usan para responder tu mensaje.</p>
+        </div>
+      </form>
     </div>
   </section>
 
   <!-- Alert personalizado -->
-  <div id="customAlert" style="
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.7);
-  z-index:9999;
-  align-items:center;
-  justify-content:center;
-">
-    <div style="
-    background:#111;
-    border:1px solid #c9a84c;
-    border-radius:12px;
-    padding:36px 40px;
-    max-width:420px;
-    width:90%;
-    text-align:center;
-    box-shadow:0 0 40px rgba(201,168,76,0.3);
-  ">
-      <div id="alertIcon" style="font-size:48px;margin-bottom:12px;">✅</div>
-      <p id="alertTitle" style="color:#c9a84c;font-size:20px;font-weight:bold;margin:0 0 8px;"></p>
-      <p id="alertMessage" style="color:#eee;font-size:15px;margin:0 0 24px;line-height:1.5;"></p>
-      <button onclick="document.getElementById('customAlert').style.display='none'" style="
-      background:linear-gradient(135deg,#c9a84c,#f0d080);
-      color:#111;
-      border:none;
-      padding:10px 32px;
-      border-radius:6px;
-      font-weight:bold;
-      cursor:pointer;
-      font-size:15px;
-    ">Cerrar</button>
+  <div id="customAlert" class="contact-alert" role="dialog" aria-modal="true" aria-labelledby="alertTitle"
+    aria-describedby="alertMessage">
+    <div class="contact-alert-dialog">
+      <div id="alertIcon" class="contact-alert-icon" aria-hidden="true"></div>
+      <p id="alertTitle" class="contact-alert-title"></p>
+      <p id="alertMessage" class="contact-alert-message"></p>
+      <button type="button" id="alertCloseBtn" class="contact-alert-close">Cerrar</button>
     </div>
   </div>
 

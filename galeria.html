@@ -42,7 +42,7 @@
     </div>
   </header>
 
-  <!-- NUEVA GALERÍA DE ARTE 3D (Pasillo en perspectiva + Slider horizontal) -->
+  <!-- NUEVA GALERÍA DE ARTE 3D (Pasillo en perspectiva + Visor individual) -->
   <main class="galeria-art-scroll" id="galeria-art-scroll">
     <section class="galeria-art-stage" id="galeria-art-stage" aria-label="Galería de Arte 3D">
       <div class="galeria-art-header">
@@ -62,7 +62,7 @@
         <h2 class="galeria-guide-card__title">Explora la Galería</h2>
         <p class="galeria-guide-card__text">
           Haz <strong>scroll</strong> para adentrarte en el pasillo.<br />
-          Pasa el cursor sobre un cuadro para ver sus detalles o <strong>haz clic</strong> para abrir el visor horizontal.
+          Pasa el cursor sobre un cuadro para ver sus detalles o <strong>haz clic</strong> para abrir la imagen en grande.
         </p>
         <button type="button" class="galeria-guide-card__btn" id="galeria-guide-dismiss">
           Entendido
@@ -74,15 +74,35 @@
         <button type="button" class="galeria-ctrl-btn" id="galeria-prev-btn" aria-label="Obra anterior">&#8592;</button>
         <span class="galeria-ctrl-counter" id="galeria-counter">1 / 23</span>
         <button type="button" class="galeria-ctrl-btn" id="galeria-next-btn" aria-label="Siguiente obra">&#8594;</button>
-        <button type="button" class="galeria-back-corridor-btn" id="galeria-back-corridor-btn">
-          Ver galería completa
-        </button>
         <button type="button" class="galeria-comments-jump-btn" id="galeria-comments-jump-btn" title="Ir a los comentarios">
           💬 Comentarios
         </button>
       </div>
     </section>
   </main>
+
+  <!-- POPUP / VISOR INDIVIDUAL DE IMAGEN -->
+  <div class="galeria-lightbox" id="galeria-lightbox" role="dialog" aria-modal="true" aria-hidden="true"
+    aria-labelledby="galeria-lightbox-nombre">
+    <button type="button" class="galeria-lightbox__close" id="galeria-lightbox-close" aria-label="Cerrar visor">
+      &times;
+    </button>
+
+    <div class="galeria-lightbox__content" id="galeria-lightbox-content">
+      <div class="galeria-lightbox__image-wrap" id="galeria-lightbox-image-wrap">
+        <picture id="galeria-lightbox-picture"></picture>
+        <span class="galeria-lightbox__zoom-hint" id="galeria-lightbox-zoom-hint">
+          Clic para pantalla completa
+        </span>
+      </div>
+
+      <div class="galeria-lightbox__caption" id="galeria-lightbox-caption">
+        <p class="galeria-lightbox__nombre" id="galeria-lightbox-nombre"></p>
+        <p class="galeria-lightbox__titulo" id="galeria-lightbox-titulo"></p>
+        <p class="galeria-lightbox__derechos" id="galeria-lightbox-derechos"></p>
+      </div>
+    </div>
+  </div>
 
   <!-- SECCIÓN DE COMENTARIOS DE LA GALERÍA -->
   <section class="galeria-comments-section" aria-label="Comentarios de la galería">

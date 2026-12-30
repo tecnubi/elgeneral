@@ -28,6 +28,7 @@ import './blog-section.js';
 import './home-comments.js';
 import './avatar.js';
 import './page-transition.js';
+import { initSubscribeModal, closeSubscribeModal } from './subscribe-modal.js';
 
 
 /* ─────────────────────────────────────────────
@@ -37,12 +38,6 @@ const hamburgerBtn      = document.getElementById('hamburger-btn');
 const drawer            = document.getElementById('drawer');
 const drawerOverlay     = document.getElementById('drawer-overlay');
 const drawerClose       = document.getElementById('drawer-close');
-
-const subscribeBtn      = document.getElementById('subscribe-btn');
-const modalOverlay      = document.getElementById('subscribe-modal-overlay');
-const modalClose        = document.getElementById('modal-close');
-const submitEmail       = document.getElementById('submit-email');
-const submitPhone       = document.getElementById('submit-phone');
 
 const heroTexts         = document.getElementById('hero-texts');
 const heroFooter        = document.getElementById('hero-footer');
@@ -91,47 +86,9 @@ document.addEventListener('keydown', (e) => {
 });
 
 /* ─────────────────────────────────────────────
-   MODAL SUSCRÍBETE
+   MODAL SUSCRÍBETE (Módulo unificado + Supabase + Turnstile)
 ───────────────────────────────────────────── */
-function openSubscribeModal() {
-  modalOverlay.classList.add('active');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeSubscribeModal() {
-  modalOverlay.classList.remove('active');
-  document.body.style.overflow = '';
-}
-
-subscribeBtn.addEventListener('click', openSubscribeModal);
-modalClose.addEventListener('click', closeSubscribeModal);
-modalOverlay.addEventListener('click', (e) => {
-  if (e.target === modalOverlay) closeSubscribeModal();
-});
-
-submitEmail.addEventListener('click', () => {
-  const input = document.getElementById('subscribe-email');
-  if (!input.value || !input.value.includes('@')) {
-    input.style.borderColor = '#e74c3c';
-    setTimeout(() => (input.style.borderColor = ''), 1500);
-    return;
-  }
-  submitEmail.textContent = '✓ ¡Suscrito!';
-  submitEmail.style.background = '#27ae60';
-  setTimeout(closeSubscribeModal, 1500);
-});
-
-submitPhone.addEventListener('click', () => {
-  const input = document.getElementById('subscribe-phone');
-  if (!input.value || input.value.length < 7) {
-    input.style.borderColor = '#e74c3c';
-    setTimeout(() => (input.style.borderColor = ''), 1500);
-    return;
-  }
-  submitPhone.textContent = '✓ ¡Unido!';
-  submitPhone.style.background = '#27ae60';
-  setTimeout(closeSubscribeModal, 1500);
-});
+initSubscribeModal();
 
 /* ─────────────────────────────────────────────
    PREVIEW DE VIDEO EN CARD FRONTAL
@@ -315,7 +272,7 @@ function runLoadSequence() {
   /* PASO 1 (~200ms): Textos aparecen centrados + footer */
   setTimeout(() => {
     [textNuestra, textMusica, textLegado, textLatino].forEach((el, i) => {
-      el.style.transition = 'opacity 0.7s ease, transform 1s cubic-bezier(0.34,1.26,0.64,1)';
+      el.style.transition = 'opacity 0.7s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1)';
       setTimeout(() => { el.style.opacity = '1'; }, i * 100);
     });
     heroFooter.classList.add('visible');
@@ -348,7 +305,7 @@ function runLoadSequence() {
   setTimeout(() => {
     [textNuestra, textMusica, textLegado, textLatino].forEach(el => {
       el.style.transition =
-        'opacity 0.6s ease, transform 1s cubic-bezier(0.34,1.26,0.64,1)';
+        'opacity 0.6s ease, transform 0.85s cubic-bezier(0.16, 1, 0.3, 1)';
     });
     heroTexts.classList.add('texts-split');
   }, 2700);
@@ -414,7 +371,6 @@ const contactenosCard      = document.getElementById('contactenos-home-card');
 const contactenosCta       = document.getElementById('contactenos-home-cta');
 const contactenosCtaLabel  = document.getElementById('contactenos-cta-label');
 const contactenosDesc      = document.getElementById('contactenos-home-desc');
-const contactenosSubBtn    = document.getElementById('contactenos-subscribe-trigger');
 const contactenosTopics    = [...document.querySelectorAll('.contactenos-topic-chip[data-topic]')];
 
 const CONTACT_TOPICS_DATA = {
@@ -460,10 +416,6 @@ contactenosTopics.forEach((chip) => {
   });
 });
 
-if (contactenosSubBtn) {
-  contactenosSubBtn.addEventListener('click', openSubscribeModal);
-}
-
 if (contactenosHomeEl && contactenosCta) {
   const setCtaHover = (active) => contactenosHomeEl.classList.toggle('is-cta-hover', active);
   contactenosCta.addEventListener('mouseenter', () => setCtaHover(true));
@@ -496,4 +448,40 @@ if (
     contactenosCard.classList.remove('is-tilting');
     contactenosCard.style.transform = '';
   });
+}
+
+/* ─────────────────────────────────────────────
+   BOTÓN DISCRETO SUBIR AL INICIO
+───────────────────────────────────────────── */
+const btnSubir = document.getElementById('btn-subir');
+const cuartelHomeSection = document.getElementById('cuartel-home');
+
+if (btnSubir) {
+  let scrollStopTimer = null;
+
+  const isPastHomeScene = () => {
+    if (!cuartelHomeSection) return window.scrollY > 300;
+    return cuartelHomeSection.getBoundingClientRect().bottom <= window.innerHeight * 0.35;
+  };
+
+  const updateSubirVisibility = () => {
+    if (isPastHomeScene()) {
+      btnSubir.classList.add('is-visible');
+    } else {
+      btnSubir.classList.remove('is-visible');
+    }
+  };
+
+  window.addEventListener('scroll', () => {
+    btnSubir.classList.remove('is-visible');
+    if (scrollStopTimer) clearTimeout(scrollStopTimer);
+    scrollStopTimer = setTimeout(updateSubirVisibility, 250);
+  }, { passive: true });
+
+  btnSubir.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // Estado inicial (por si se recarga la página ya desplazada)
+  updateSubirVisibility();
 }
